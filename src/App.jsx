@@ -10,6 +10,32 @@ import ArchitectRoadmap from './ArchitectRoadmap.jsx'
 import ArchitectReference from './ArchitectReference.jsx'
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 
+const TAB_ROUTES = {
+  roadmap: '/roadmap.html',
+  reference: '/reference.html',
+  patterns: '/patterns.html',
+  journey: '/journey.html',
+  scenarios: '/cta-cases.html',
+  interview: '/interview.html',
+  library: '/workbooks.html'
+}
+
+const routeToTab = (pathname) => {
+  const route = decodeURIComponent(pathname.replace(/\/+/g, '/').toLowerCase())
+  if (route === '/reference.html') return 'reference'
+  if (route === '/patterns.html') return 'patterns'
+  if (route === '/journey.html') return 'journey'
+  if (route === '/cta-cases.html' || route === '/scenarios.html') return 'scenarios'
+  if (route === '/interview.html') return 'interview'
+  if (route === '/workbooks.html' || route.startsWith('/workbooks/')) return 'library'
+  return 'roadmap'
+}
+
+const workbookIdFromRoute = (pathname) => {
+  const match = decodeURIComponent(pathname).match(/^\/workbooks\/([^/]+)\.html$/i)
+  return match ? match[1] : null
+}
+
 const SECTION_ORDER = [
   'Problem Statement',
   'Apex, SOQL & Async Spine',
@@ -246,14 +272,62 @@ const App = () => {
   const [selectedProject, setSelectedProject] = useState(null)
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
-  const [activeTab, setActiveTab] = useState('roadmap')
+  const [activeTab, setActiveTab] = useState(() => routeToTab(window.location.pathname))
   const [navIntent, setNavIntent] = useState(null)
   const librarySearchRef = useRef(null)
   const progress = useArchitectProgress(projects)
 
+  const pushRoute = useCallback((path, replace = false) => {
+    if (window.location.pathname !== path) {
+      window.history[replace ? 'replaceState' : 'pushState']({}, '', path)
+    }
+  }, [])
+
+  const selectRouteTab = useCallback((tab, replace = false) => {
+    setActiveTab(tab)
+    if (tab === 'library') setSelectedProject(null)
+    pushRoute(TAB_ROUTES[tab] || TAB_ROUTES.roadmap, replace)
+  }, [pushRoute])
+
   useEffect(() => {
     fetchProjects()
   }, [])
+
+  useEffect(() => {
+    const initialPath = window.location.pathname
+    if (initialPath === '/' || !initialPath.toLowerCase().endsWith('.html')) {
+      pushRoute(initialPath === '/' ? '/index.html' : '/index.html', true)
+    }
+
+    const onPopState = () => {
+      const tab = routeToTab(window.location.pathname)
+      setActiveTab(tab)
+      setNavIntent(null)
+      const workbookId = workbookIdFromRoute(window.location.pathname)
+      if (workbookId) {
+        const match = projects.find(p => p.id === workbookId || p.id.startsWith(workbookId))
+        setSelectedProject(match || null)
+      } else {
+        setSelectedProject(null)
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [projects, pushRoute])
+
+  useEffect(() => {
+    if (!projects.length) return
+    const workbookId = workbookIdFromRoute(window.location.pathname)
+    if (!workbookId) return
+    const match = projects.find(p => p.id === workbookId || p.id.startsWith(workbookId))
+    if (match) {
+      setSelectedProject(match)
+      setActiveTab('library')
+    } else {
+      selectRouteTab('library', true)
+    }
+  }, [projects, selectRouteTab])
 
   const fetchProjects = async () => {
     try {
@@ -271,14 +345,16 @@ const App = () => {
     setActiveTab('library')
     setSelectedProject(project)
     setQuery('')
+    pushRoute(`/workbooks/${project.id}.html`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [])
+  }, [pushRoute])
 
   const backToLibrary = useCallback(() => {
     setActiveTab('library')
     setSelectedProject(null)
+    pushRoute(TAB_ROUTES.library)
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [])
+  }, [pushRoute])
 
   const navigateTo = useCallback((tab, intent = {}) => {
     const targetTab = tab || 'roadmap'
@@ -294,16 +370,18 @@ const App = () => {
     }
     setActiveTab(targetTab)
     setNavIntent({ tab: targetTab, ...intent, nonce: Date.now() })
+    pushRoute(TAB_ROUTES[targetTab] || TAB_ROUTES.roadmap)
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [projects, selectProject])
+  }, [projects, selectProject, pushRoute])
 
   const focusWorkbookSearch = useCallback(() => {
     setSelectedProject(null)
     setActiveTab('library')
+    pushRoute(TAB_ROUTES.library)
     setTimeout(() => {
       librarySearchRef.current?.focus()
     }, 60)
-  }, [])
+  }, [pushRoute])
 
   const availableIds = useMemo(() => new Set(projects.map(p => p.id)), [projects])
 
@@ -313,13 +391,16 @@ const App = () => {
         onBrandClick={() => {
           setSelectedProject(null)
           setActiveTab('roadmap')
+          pushRoute('/index.html')
           window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
         onSearchTrigger={focusWorkbookSearch}
         activeTab={activeTab}
         setActiveTab={(tab) => {
           if (tab === 'library') setSelectedProject(null)
+          else setSelectedProject(null)
           setActiveTab(tab)
+          pushRoute(TAB_ROUTES[tab] || TAB_ROUTES.roadmap)
           window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
         readinessPercent={progress.summary.overallPercent}
