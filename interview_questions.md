@@ -16,247 +16,247 @@
 14. [x] How do you balance architecture responsibilities and hands-on development?
 15. [x] How would you rate your expertise in Apex, LWC, Flow, and Integration on a scale of 1–5?
 1.2 Requirements gathering and solution design
-16. How do you gather business requirements from product owners and stakeholders?
-17. How do you translate high-level business requirements into scalable technical solutions?
-18. How do you convert business requirements into technical architecture?
-19. Do you prepare technical designs for every user story or only complex requirements?
-20. How do you document and validate a proposed solution before implementation?
-21. How do you get your solution design reviewed and approved?
-22. What information should be included in a technical solution design document?
-23. What is an Architecture Review Board (ARB)?
-24. Who typically participates in an Architecture Review Board meeting?
-25. What is the difference between backlog refinement meetings and architecture review meetings?
-26. How do you present a solution to an Architecture Review Board?
-27. How do you explain architectural trade-offs to senior architects?
-28. How do you evaluate multiple possible solutions before finalizing an architecture?
-29. How do you document technical decisions using Architectural Decision Records (ADRs)?
-30. How do you prioritize technical improvements against business requirements?
+16. [x] How do you gather business requirements from product owners and stakeholders?
+17. [x] How do you translate high-level business requirements into scalable technical solutions?
+18. [x] How do you convert business requirements into technical architecture?
+19. [x] Do you prepare technical designs for every user story or only complex requirements?
+20. [x] How do you document and validate a proposed solution before implementation?
+21. [x] How do you get your solution design reviewed and approved?
+22. [x] What information should be included in a technical solution design document?
+23. [x] What is an Architecture Review Board (ARB)?
+24. [x] Who typically participates in an Architecture Review Board meeting?
+25. [x] What is the difference between backlog refinement meetings and architecture review meetings?
+26. [x] How do you present a solution to an Architecture Review Board?
+27. [x] How do you explain architectural trade-offs to senior architects?
+28. [x] How do you evaluate multiple possible solutions before finalizing an architecture?
+29. [x] How do you document technical decisions using Architectural Decision Records (ADRs)?
+30. [x] How do you prioritize technical improvements against business requirements?
 1.3 Enterprise architecture scenarios
-31. How do you decide between a Single Salesforce Org and a Multi-Org architecture?
-32. In which business scenarios would you recommend a Single Org?
-33. In which scenarios would you recommend a Multi-Org architecture?
-34. How do you handle GDPR compliance and regional data residency requirements in a Multi-Org architecture?
-35. How would you consolidate two Salesforce Orgs following a company acquisition?
-36. How do you design a Global Unique Identifier (GUID) for customers across multiple Salesforce Orgs?
-37. How do you identify and resolve duplicate customer records across multiple systems?
-38. How do you implement customer matching using Social Security Number, email, and phone number?
-39. How would you implement confidence scoring for customer record matching?
-40. How do you handle records with low confidence scores during deduplication?
-41. How would you design a manual review and approval process for unmatched customer records?
-42. How do you integrate multiple brands, dealer portals, and consumer portals into a unified Salesforce architecture?
-43. How do you design an architecture where some business systems remain external instead of migrating into Salesforce?
-44. How do you assess an existing Salesforce implementation before making architectural changes?
-45. How do you identify technical debt, unnecessary customizations, and architectural issues?
-46. How do you identify dependencies and potential impacts before modifying existing functionality?
-47. How do you perform root cause analysis in an existing implementation?
-48. How do you ensure that fixing one issue does not break existing functionality?
-49. How do you recommend long-term architectural solutions instead of temporary fixes?
-50. Describe the most challenging Salesforce architecture problem you have solved.
+31. [x] How do you decide between a Single Salesforce Org and a Multi-Org architecture?
+32. [x] In which business scenarios would you recommend a Single Org?
+33. [x] In which scenarios would you recommend a Multi-Org architecture?
+34. [x] How do you handle GDPR compliance and regional data residency requirements in a Multi-Org architecture?
+35. [x] How would you consolidate two Salesforce Orgs following a company acquisition?
+36. [x] How do you design a Global Unique Identifier (GUID) for customers across multiple Salesforce Orgs?
+37. [x] How do you identify and resolve duplicate customer records across multiple systems?
+38. [x] How do you implement customer matching using Social Security Number, email, and phone number?
+39. [x] How would you implement confidence scoring for customer record matching?
+40. [x] How do you handle records with low confidence scores during deduplication?
+41. [x] How would you design a manual review and approval process for unmatched customer records?
+42. [x] How do you integrate multiple brands, dealer portals, and consumer portals into a unified Salesforce architecture?
+43. [x] How do you design an architecture where some business systems remain external instead of migrating into Salesforce?
+44. [x] How do you assess an existing Salesforce implementation before making architectural changes?
+45. [x] How do you identify technical debt, unnecessary customizations, and architectural issues?
+46. [x] How do you identify dependencies and potential impacts before modifying existing functionality?
+47. [x] How do you perform root cause analysis in an existing implementation?
+48. [x] How do you ensure that fixing one issue does not break existing functionality?
+49. [x] How do you recommend long-term architectural solutions instead of temporary fixes?
+50. [x] Describe the most challenging Salesforce architecture problem you have solved.
 
 2. Integration Architecture – Deep Dive
 Highest priority
 This section combines all integration questions from your interview transcripts and previous question lists.
 2.1 Integration fundamentals and architecture
-1. Can you describe a complex enterprise integration you personally designed or implemented between Salesforce and external systems?
-2. Explain the end-to-end architecture of an integration project you have worked on.
-3. What was the business requirement behind the integration?
-4. Which external systems were involved?
-5. What was your personal contribution to the integration architecture?
-6. Approximately how many integrations existed in that environment?
-7. How many records were exchanged between Salesforce and external systems?
-8. How frequently was data exchanged?
-9. How did you decide whether an integration should be inbound or outbound?
-10. What are the different integration patterns available in Salesforce?
-11. What factors influence the selection of an integration pattern?
-12. How do data volume, frequency, latency, and number of systems influence integration architecture?
-13. How do you coordinate with dedicated integration teams?
-14. How do you expose Salesforce APIs to external systems?
-15. How do you build custom integrations when middleware is unavailable?
-16. Why did you choose REST APIs for your integration?
-17. What is the difference between REST and SOAP?
-18. What is the difference between synchronous and asynchronous integration?
-19. What are the limitations of direct Apex callouts?
-20. When would you choose MuleSoft instead of direct Salesforce REST integration?
+1. [x] Can you describe a complex enterprise integration you personally designed or implemented between Salesforce and external systems?
+2. [x] Explain the end-to-end architecture of an integration project you have worked on.
+3. [x] What was the business requirement behind the integration?
+4. [x] Which external systems were involved?
+5. [x] What was your personal contribution to the integration architecture?
+6. [x] Approximately how many integrations existed in that environment?
+7. [x] How many records were exchanged between Salesforce and external systems?
+8. [x] How frequently was data exchanged?
+9. [x] How did you decide whether an integration should be inbound or outbound?
+10. [x] What are the different integration patterns available in Salesforce?
+11. [x] What factors influence the selection of an integration pattern?
+12. [x] How do data volume, frequency, latency, and number of systems influence integration architecture?
+13. [x] How do you coordinate with dedicated integration teams?
+14. [x] How do you expose Salesforce APIs to external systems?
+15. [x] How do you build custom integrations when middleware is unavailable?
+16. [x] Why did you choose REST APIs for your integration?
+17. [x] What is the difference between REST and SOAP?
+18. [x] What is the difference between synchronous and asynchronous integration?
+19. [x] What are the limitations of direct Apex callouts?
+20. [x] When would you choose MuleSoft instead of direct Salesforce REST integration?
 2.2 Salesforce integration design patterns
-1. Explain the Fire-and-Forget pattern.
-2. Explain the Request-and-Reply pattern.
-3. What is Remote Process Invocation?
-4. What is the difference between Remote Process Invocation and Request-and-Reply?
-5. What is the difference between Remote Process Invocation and Fire-and-Forget?
-6. Explain the Publish-and-Subscribe integration pattern.
-7. Explain the Batch Data Synchronization pattern.
-8. When would you use synchronous integration?
-9. When would you use asynchronous integration?
-10. Give a real-world business scenario for each integration pattern.
-11. How would you select the appropriate integration pattern for a banking application?
-12. How would you design an integration where Salesforce must immediately receive a response from an external system?
-13. How would you design an integration where the external system does not need to return an immediate response?
-14. How would you synchronize millions of records between Salesforce and an external ERP?
-15. How do you ensure data consistency between Salesforce and external systems?
+1. [x] Explain the Fire-and-Forget pattern.
+2. [x] Explain the Request-and-Reply pattern.
+3. [x] What is Remote Process Invocation?
+4. [x] What is the difference between Remote Process Invocation and Request-and-Reply?
+5. [x] What is the difference between Remote Process Invocation and Fire-and-Forget?
+6. [x] Explain the Publish-and-Subscribe integration pattern.
+7. [x] Explain the Batch Data Synchronization pattern.
+8. [x] When would you use synchronous integration?
+9. [x] When would you use asynchronous integration?
+10. [x] Give a real-world business scenario for each integration pattern.
+11. [x] How would you select the appropriate integration pattern for a banking application?
+12. [x] How would you design an integration where Salesforce must immediately receive a response from an external system?
+13. [x] How would you design an integration where the external system does not need to return an immediate response?
+14. [x] How would you synchronize millions of records between Salesforce and an external ERP?
+15. [x] How do you ensure data consistency between Salesforce and external systems?
 2.3 REST, SOAP and Salesforce APIs
-1. What is Salesforce REST API?
-2. What is Salesforce SOAP API?
-3. What is the difference between REST API and SOAP API?
-4. What is Salesforce Composite API, and when would you use it?
-5. What configurations are required in Salesforce to implement a callout?
-6. How do you implement an HTTP callout from Apex?
-7. What is the difference between an Apex REST service and an Apex HTTP callout?
-8. What is the difference between inbound and outbound API integrations?
-9. What is Salesforce Bulk API?
-10. What is the difference between Bulk API 1.0 and Bulk API 2.0?
-11. What is Salesforce Connect?
-12. When would you use Salesforce Connect instead of storing data directly in Salesforce?
-13. What is the Salesforce Pub/Sub API?
-14. How do you use Salesforce APIs to integrate with SAP or Oracle?
-15. How do you handle API limits and processing limits?
-16. What is the difference between Salesforce REST API, Platform Events, and Change Data Capture?
-17. How do you expose custom Salesforce functionality through Apex REST services?
+1. [x] What is Salesforce REST API?
+2. [x] What is Salesforce SOAP API?
+3. [x] What is the difference between REST API and SOAP API?
+4. [x] What is Salesforce Composite API, and when would you use it?
+5. [x] What configurations are required in Salesforce to implement a callout?
+6. [x] How do you implement an HTTP callout from Apex?
+7. [x] What is the difference between an Apex REST service and an Apex HTTP callout?
+8. [x] What is the difference between inbound and outbound API integrations?
+9. [x] What is Salesforce Bulk API?
+10. [x] What is the difference between Bulk API 1.0 and Bulk API 2.0?
+11. [x] What is Salesforce Connect?
+12. [x] When would you use Salesforce Connect instead of storing data directly in Salesforce?
+13. [x] What is the Salesforce Pub/Sub API?
+14. [x] How do you use Salesforce APIs to integrate with SAP or Oracle?
+15. [x] How do you handle API limits and processing limits?
+16. [x] What is the difference between Salesforce REST API, Platform Events, and Change Data Capture?
+17. [x] How do you expose custom Salesforce functionality through Apex REST services?
 2.4 Platform Events and Change Data Capture
-1. What are Platform Events?
-2. Why would you use Platform Events instead of REST API?
-3. What is Change Data Capture (CDC)?
-4. What is the difference between Platform Events and CDC?
-5. When would you choose Platform Events over REST APIs and CDC?
-6. Can Platform Events be published automatically when a particular field is updated?
-7. What configurations and Apex methods are required to publish Platform Events?
-8. How long are Platform Event messages retained?
-9. What is Replay ID?
-10. How does an external system know which Platform Event messages it has already processed?
-11. How can an external system replay missed Platform Events?
-12. How do you implement event-driven architecture using Salesforce?
-13. How would you integrate Salesforce with SAP using Pub/Sub API?
-14. What is a Dead Letter Queue (DLQ)?
-15. How do you use a DLQ in integration architecture?
-16. How do you handle missed events and duplicate event processing?
+1. [x] What are Platform Events?
+2. [x] Why would you use Platform Events instead of REST API?
+3. [x] What is Change Data Capture (CDC)?
+4. [x] What is the difference between Platform Events and CDC?
+5. [x] When would you choose Platform Events over REST APIs and CDC?
+6. [x] Can Platform Events be published automatically when a particular field is updated?
+7. [x] What configurations and Apex methods are required to publish Platform Events?
+8. [x] How long are Platform Event messages retained?
+9. [x] What is Replay ID?
+10. [x] How does an external system know which Platform Event messages it has already processed?
+11. [x] How can an external system replay missed Platform Events?
+12. [x] How do you implement event-driven architecture using Salesforce?
+13. [x] How would you integrate Salesforce with SAP using Pub/Sub API?
+14. [x] What is a Dead Letter Queue (DLQ)?
+15. [x] How do you use a DLQ in integration architecture?
+16. [x] How do you handle missed events and duplicate event processing?
 2.5 Integration security and authentication
-1. What is authentication?
-2. What is authorization?
-3. What is OAuth 2.0?
-4. What are the different OAuth 2.0 authentication flows supported by Salesforce?
-5. Explain OAuth Client Credentials Flow.
-6. Explain JWT Bearer Flow.
-7. What is Username-Password Flow?
-8. Explain Authorization Code Flow.
-9. What is PKCE, and why is it used?
-10. How do you select the appropriate OAuth flow for an integration?
-11. What is a JWT?
-12. What is the difference between JWT and OAuth?
-13. What is Mutual TLS (mTLS)?
-14. What is the difference between TLS and Mutual TLS?
-15. How do you secure communication between Salesforce and external systems?
-16. What is a Named Credential?
-17. What information is stored in a Named Credential?
-18. What are External Credentials?
-19. What is the difference between Named Credentials and External Credentials?
-20. What is the difference between Named Principal and Per User authentication?
-21. When would you use Named Principal authentication?
-22. When would you use Per User authentication?
-23. What is the difference between Named Credentials and Remote Site Settings?
-24. Why should you use Named Credentials instead of hardcoding endpoints and credentials?
-25. How do you securely store authentication details, URLs, usernames, and passwords?
-26. How do you implement authentication and authorization for outbound API requests?
+1. [x] What is authentication?
+2. [x] What is authorization?
+3. [x] What is OAuth 2.0?
+4. [x] What are the different OAuth 2.0 authentication flows supported by Salesforce?
+5. [x] Explain OAuth Client Credentials Flow.
+6. [x] Explain JWT Bearer Flow.
+7. [x] What is Username-Password Flow?
+8. [x] Explain Authorization Code Flow.
+9. [x] What is PKCE, and why is it used?
+10. [x] How do you select the appropriate OAuth flow for an integration?
+11. [x] What is a JWT?
+12. [x] What is the difference between JWT and OAuth?
+13. [x] What is Mutual TLS (mTLS)?
+14. [x] What is the difference between TLS and Mutual TLS?
+15. [x] How do you secure communication between Salesforce and external systems?
+16. [x] What is a Named Credential?
+17. [x] What information is stored in a Named Credential?
+18. [x] What are External Credentials?
+19. [x] What is the difference between Named Credentials and External Credentials?
+20. [x] What is the difference between Named Principal and Per User authentication?
+21. [x] When would you use Named Principal authentication?
+22. [x] When would you use Per User authentication?
+23. [x] What is the difference between Named Credentials and Remote Site Settings?
+24. [x] Why should you use Named Credentials instead of hardcoding endpoints and credentials?
+25. [x] How do you securely store authentication details, URLs, usernames, and passwords?
+26. [x] How do you implement authentication and authorization for outbound API requests?
 2.6 Integration reliability, failures and retry mechanisms
-1. How do you handle integration failures?
-2. How do you implement retry mechanisms for failed integrations?
-3. How do you confirm that an external system successfully received the data?
-4. How do you design centralized integration error logging?
-5. How do you implement integration monitoring?
-6. How do you capture failed records during Batch Apex execution?
-7. How do you identify successful and failed records independently?
-8. How do you implement partial success using Database.insert() or Database.update()?
-9. How do you prevent duplicate processing during retry operations?
-10. What is idempotency, and why is it important?
-11. How do you store failed integration payloads?
-12. Would you use a custom object to store failed records?
-13. Can you store processing information in JSON instead of individual Salesforce records?
-14. How would you design a mechanism to track total successful and failed records?
-15. How do you reprocess failed integration records?
-16. How do you design integration recovery without MuleSoft?
-17. How do you handle API timeout and rate-limit exceptions?
-18. How do you maintain data consistency when one system succeeds and another fails?
-19. How do you design monitoring, recovery, and reprocessing for an enterprise integration?
+1. [x] How do you handle integration failures?
+2. [x] How do you implement retry mechanisms for failed integrations?
+3. [x] How do you confirm that an external system successfully received the data?
+4. [x] How do you design centralized integration error logging?
+5. [x] How do you implement integration monitoring?
+6. [x] How do you capture failed records during Batch Apex execution?
+7. [x] How do you identify successful and failed records independently?
+8. [x] How do you implement partial success using Database.insert() or Database.update()?
+9. [x] How do you prevent duplicate processing during retry operations?
+10. [x] What is idempotency, and why is it important?
+11. [x] How do you store failed integration payloads?
+12. [x] Would you use a custom object to store failed records?
+13. [x] Can you store processing information in JSON instead of individual Salesforce records?
+14. [x] How would you design a mechanism to track total successful and failed records?
+15. [x] How do you reprocess failed integration records?
+16. [x] How do you design integration recovery without MuleSoft?
+17. [x] How do you handle API timeout and rate-limit exceptions?
+18. [x] How do you maintain data consistency when one system succeeds and another fails?
+19. [x] How do you design monitoring, recovery, and reprocessing for an enterprise integration?
 2.7 MuleSoft and middleware
-1. Have you worked with MuleSoft or other middleware platforms?
-2. What is the role of middleware in enterprise integration?
-3. What are the advantages of using MuleSoft?
-4. When would you choose direct Apex integration instead of MuleSoft?
-5. How does MuleSoft connect Salesforce with external systems?
-6. How do you distribute responsibilities between Salesforce and middleware?
-7. How do you handle failures, retries, and message recovery in MuleSoft?
-8. How do you coordinate integration development with a dedicated middleware team?
+1. [x] Have you worked with MuleSoft or other middleware platforms?
+2. [x] What is the role of middleware in enterprise integration?
+3. [x] What are the advantages of using MuleSoft?
+4. [x] When would you choose direct Apex integration instead of MuleSoft?
+5. [x] How does MuleSoft connect Salesforce with external systems?
+6. [x] How do you distribute responsibilities between Salesforce and middleware?
+7. [x] How do you handle failures, retries, and message recovery in MuleSoft?
+8. [x] How do you coordinate integration development with a dedicated middleware team?
 2.8 Practical enterprise integration scenarios
-1. Design a Salesforce-to-Oracle integration for customer, asset, and service data.
-2. Design a Salesforce-to-SAP integration using event-driven architecture.
-3. How would you process 20 million records from a banking system into Salesforce?
-4. How would you segregate or distribute data-processing operations after loading the records?
-5. How would you process millions of records from an external system through REST APIs?
-6. How would you send Salesforce record information to an external system immediately after creation?
-7. How would you initiate an outbound REST API callout when a Salesforce record is inserted?
-8. Can you perform a synchronous callout directly from a trigger?
-9. Why do you need asynchronous Apex for callouts initiated from triggers?
-10. How would you design a trigger handler architecture for outbound integrations?
-11. How would you integrate an external REST API with an LWC address-search component?
-12. How would you retrieve external address information and display it in a Lightning Data Table?
-13. How would you implement an integration where an external AI platform processes Salesforce Case information?
-14. How would you design a secure distributed architecture involving Salesforce, external AI platforms, and enterprise data platforms?
+1. [x] Design a Salesforce-to-Oracle integration for customer, asset, and service data.
+2. [x] Design a Salesforce-to-SAP integration using event-driven architecture.
+3. [x] How would you process 20 million records from a banking system into Salesforce?
+4. [x] How would you segregate or distribute data-processing operations after loading the records?
+5. [x] How would you process millions of records from an external system through REST APIs?
+6. [x] How would you send Salesforce record information to an external system immediately after creation?
+7. [x] How would you initiate an outbound REST API callout when a Salesforce record is inserted?
+8. [x] Can you perform a synchronous callout directly from a trigger?
+9. [x] Why do you need asynchronous Apex for callouts initiated from triggers?
+10. [x] How would you design a trigger handler architecture for outbound integrations?
+11. [x] How would you integrate an external REST API with an LWC address-search component?
+12. [x] How would you retrieve external address information and display it in a Lightning Data Table?
+13. [x] How would you implement an integration where an external AI platform processes Salesforce Case information?
+14. [x] How would you design a secure distributed architecture involving Salesforce, external AI platforms, and enterprise data platforms?
 
 3. Sales Cloud – Sales Process & Architecture
 High priority
 3.1 Sales process fundamentals
 1. [x] What is a Sales Process in Salesforce?
-2. What is a Support Process?
-3. What is the difference between Sales Process and Support Process?
-4. What are Record Types in Salesforce?
-5. Why do we use multiple Record Types?
-6. How do Record Types support different business processes?
-7. What is a Sales Path?
-8. What is the Opportunity lifecycle?
-9. Explain the end-to-end Salesforce Sales Cloud process.
-10. How would you design a sales process for multiple regions or business units?
+2. [x] What is a Support Process?
+3. [x] What is the difference between Sales Process and Support Process?
+4. [x] What are Record Types in Salesforce?
+5. [x] Why do we use multiple Record Types?
+6. [x] How do Record Types support different business processes?
+7. [x] What is a Sales Path?
+8. [x] What is the Opportunity lifecycle?
+9. [x] Explain the end-to-end Salesforce Sales Cloud process.
+10. [x] How would you design a sales process for multiple regions or business units?
 3.2 Lead and Opportunity management
-1. Explain the Lead lifecycle in Salesforce.
-2. What happens during Lead conversion?
-3. How are Accounts, Contacts, and Opportunities created during Lead conversion?
-4. What is the difference between Lead and Contact?
-5. How do you implement lead assignment rules?
-6. How do you implement lead scoring?
-7. How do you manage duplicate Leads?
-8. What is the Opportunity lifecycle?
-9. How do you manage Opportunity stages?
-10. How do you automate Opportunity stage transitions?
-11. How do you implement approval processes for high-value Opportunities?
-12. What are Big Deal Alerts?
-13. How would you notify regional managers when an Opportunity exceeds a specified deal value?
-14. How do you manage multiple sales teams working on the same Opportunity?
+1. [x] Explain the Lead lifecycle in Salesforce.
+2. [x] What happens during Lead conversion?
+3. [x] How are Accounts, Contacts, and Opportunities created during Lead conversion?
+4. [x] What is the difference between Lead and Contact?
+5. [x] How do you implement lead assignment rules?
+6. [x] How do you implement lead scoring?
+7. [x] How do you manage duplicate Leads?
+8. [x] What is the Opportunity lifecycle?
+9. [x] How do you manage Opportunity stages?
+10. [x] How do you automate Opportunity stage transitions?
+11. [x] How do you implement approval processes for high-value Opportunities?
+12. [x] What are Big Deal Alerts?
+13. [x] How would you notify regional managers when an Opportunity exceeds a specified deal value?
+14. [x] How do you manage multiple sales teams working on the same Opportunity?
 3.3 Products, Price Books, Quotes and Orders
-1. What is the difference between Opportunity and Opportunity Line Item?
-2. What is the difference between Order and Order Line Item?
-3. What is the relationship between Opportunity, Quote, and Order?
-4. How are Order Line Items associated with Products?
-5. What is a Product in Salesforce?
-6. What is a Price Book?
-7. What is the difference between Standard and Custom Price Books?
-8. At what stage are Opportunity Line Items created?
-9. At what stage are Order Line Items created?
-10. How do you manage product configurations in Salesforce?
-11. How do you convert an Opportunity into an Order?
-12. How would you integrate Salesforce Orders with an ERP system?
+1. [x] What is the difference between Opportunity and Opportunity Line Item?
+2. [x] What is the difference between Order and Order Line Item?
+3. [x] What is the relationship between Opportunity, Quote, and Order?
+4. [x] How are Order Line Items associated with Products?
+5. [x] What is a Product in Salesforce?
+6. [x] What is a Price Book?
+7. [x] What is the difference between Standard and Custom Price Books?
+8. [x] At what stage are Opportunity Line Items created?
+9. [x] At what stage are Order Line Items created?
+10. [x] How do you manage product configurations in Salesforce?
+11. [x] How do you convert an Opportunity into an Order?
+12. [x] How would you integrate Salesforce Orders with an ERP system?
 3.4 Sales automation, reporting and analytics
-1. How do you automate sales processes using Flow?
-2. How do you implement approval processes?
-3. How do you implement sales notifications and alerts?
-4. How do you build reports and dashboards based on business requirements?
-5. What types of reports and dashboards have you developed?
-6. Have you worked with CRM Analytics?
-7. When would you use CRM Analytics instead of standard Salesforce Reports and Dashboards?
-8. How can CRM Analytics report on data residing in external systems?
+1. [x] How do you automate sales processes using Flow?
+2. [x] How do you implement approval processes?
+3. [x] How do you implement sales notifications and alerts?
+4. [x] How do you build reports and dashboards based on business requirements?
+5. [x] What types of reports and dashboards have you developed?
+6. [x] Have you worked with CRM Analytics?
+7. [x] When would you use CRM Analytics instead of standard Salesforce Reports and Dashboards?
+8. [x] How can CRM Analytics report on data residing in external systems?
 
 4. Service Cloud – Customer Support & Case Management
 High priority
 4.1 Service process and Case management
 1. [x] What is a Support Process in Salesforce?
-2. Explain the end-to-end Case Management process.
-3. What is the Case lifecycle?
+2. [x] Explain the end-to-end Case Management process.
+3. [x] What is the Case lifecycle?
 4. How do you configure Case Status values?
 5. How do you configure different Case statuses using Support Processes?
 6. How do you automatically assign Cases to appropriate users?
