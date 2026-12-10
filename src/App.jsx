@@ -2,6 +2,10 @@ import interviewQuestions from './interviewQuestions.js'
 import CASE_STUDIES from './caseStudies.js'
 import { PATTERN_CATEGORIES } from './architectPatterns.js'
 import { useArchitectProgress } from './progressStore.js'
+import {
+  INTERVIEW_CATEGORY_GROUPS,
+  normalizeInterviewCategory
+} from './interviewQuestionCategories.js'
 import ArchitectRoadmap from './ArchitectRoadmap.jsx'
 import ArchitectReference from './ArchitectReference.jsx'
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
@@ -915,12 +919,17 @@ const InterviewPreparation = ({ progress, initialFilter }) => {
   useEffect(() => {
     if (!initialFilter) return
     if (initialFilter.level) setLevel(initialFilter.level)
-    if (initialFilter.category) setCategory(initialFilter.category)
+    if (initialFilter.category) setCategory(normalizeInterviewCategory(initialFilter.category))
     setSearch('')
   }, [initialFilter])
 
   const categories = useMemo(
-    () => ['All', ...new Set(interviewQuestions.map(item => item.category))],
+    () => {
+      const availableCategories = new Set(
+        interviewQuestions.map(item => normalizeInterviewCategory(item.category))
+      )
+      return ['All', ...INTERVIEW_CATEGORY_GROUPS.filter(name => availableCategories.has(name))]
+    },
     []
   )
 
@@ -933,7 +942,7 @@ const InterviewPreparation = ({ progress, initialFilter }) => {
 
   const matchesCategoryAndSearch = useMemo(
     () => interviewQuestions.filter(item => {
-      if (category !== 'All' && item.category !== category) return false
+      if (category !== 'All' && normalizeInterviewCategory(item.category) !== category) return false
       if (!normalizedSearch) return true
       return (
         item.question.toLowerCase().includes(normalizedSearch) ||
@@ -955,9 +964,15 @@ const InterviewPreparation = ({ progress, initialFilter }) => {
   }, [matchesCategoryAndSearch])
 
   const visibleQuestions = useMemo(
-    () => level === 'All'
+    () => (level === 'All'
       ? matchesCategoryAndSearch
-      : matchesCategoryAndSearch.filter(item => (item.level || 'Pro') === level),
+      : matchesCategoryAndSearch.filter(item => (item.level || 'Pro') === level))
+      .slice()
+      .sort((a, b) =>
+        INTERVIEW_CATEGORY_GROUPS.indexOf(normalizeInterviewCategory(a.category)) -
+          INTERVIEW_CATEGORY_GROUPS.indexOf(normalizeInterviewCategory(b.category)) ||
+        a.question.localeCompare(b.question)
+      ),
     [matchesCategoryAndSearch, level]
   )
 
@@ -1054,7 +1069,7 @@ const InterviewPreparation = ({ progress, initialFilter }) => {
               <div className="interview-card-header">
                 <div className="interview-badge-group">
                   <span className={`interview-level-badge level-${itemLevel.toLowerCase()}`}>{itemLevel}</span>
-                  <span className="interview-category">{item.category}</span>
+                  <span className="interview-category">{normalizeInterviewCategory(item.category)}</span>
                 </div>
                 <div className="interview-card-actions">
                   <span className="interview-counter">Question {index + 1}</span>

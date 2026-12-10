@@ -3,6 +3,7 @@ import interviewQuestions from './interviewQuestions.js'
 import { PATTERN_CATEGORIES } from './architectPatterns.js'
 import CASE_STUDIES from './caseStudies.js'
 import { GOVERNOR_LIMITS } from './architectReferenceData.js'
+import { normalizeInterviewCategory } from './interviewQuestionCategories.js'
 import { ROADMAP_TRACKS } from './architectCurriculum.js'
 
 const MAX_PER_GROUP = 4
@@ -146,15 +147,16 @@ export const GlobalSearchModal = ({
 
     const interview = interviewQuestions.map((item, idx) => {
       const lvl = item.level || 'Pro'
+      const category = normalizeInterviewCategory(item.category)
       return {
         id: `int:${idx}:${lvl}:${item.category}`,
         group: 'interview',
         title: item.question,
-        subtitle: `${lvl} · ${item.category}`,
-        primary: `${item.question} ${item.category} ${lvl}`,
+        subtitle: `${lvl} · ${category}`,
+        primary: `${item.question} ${category} ${lvl}`,
         secondary: `${item.answer || ''} ${item.followUps || ''}`,
         tab: 'interview',
-        intent: { level: lvl, category: item.category }
+        intent: { level: lvl, category }
       }
     })
 
