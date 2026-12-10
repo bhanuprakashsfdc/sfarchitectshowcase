@@ -117,8 +117,32 @@ function categorizeFiles(files, projectPath) {
 
 function getFileCategory(file, projectPath) {
   const relative = path.relative(projectPath, file).toLowerCase()
-  
+  const projectName = path.basename(projectPath).toLowerCase()
+
   if (relative.includes('problem')) return 'Problem Statement'
+
+  if (projectName === 'sf-study-pack') {
+    if (/^0[1-4]-/.test(relative)) return 'Apex, SOQL & Async Spine'
+    if (/^0[5-8]-/.test(relative)) return 'Integrations, LWC, Security & Testing'
+    if (/^(09|10|11|12)-/.test(relative)) return 'Automation, DevOps, Domain & AI'
+  }
+
+  if (projectName === 'architecture-guides') {
+    if (relative.includes('apex') || relative.includes('trigger') || relative.includes('soql') || relative.includes('lwc')) {
+      return 'Apex, Triggers, Queries & LWC'
+    }
+    if (relative.includes('data-model') || relative.includes('integrations') || relative.includes('system-design') || relative.includes('url-shortener')) {
+      return 'System Design, Data & Integrations'
+    }
+    if (relative.includes('coding-round') || relative.includes('playbook') || relative.includes('agentforce')) {
+      return 'Playbooks, Coding & AI'
+    }
+  }
+
+  if (projectName === 'experience') {
+    return 'Experience Cloud Architecture'
+  }
+
   if (relative.includes('decision') || relative.includes('adr')) return 'Architecture Decisions'
   if (relative.includes('design')) return 'Solution Design'
   if (relative.includes('discovery') || relative.includes('requirement')) return 'Discovery & Requirements'

@@ -702,6 +702,197 @@
       ]
     },
     {
+      "id": "architecture-guides",
+      "name": "Architecture Guides",
+      "path": "architecture-guides",
+      "problemFile": "problem.md",
+      "problemSummary": "> Twelve comprehensive technical deep-dive guides covering Apex architecture patterns, asynchronous reliability, trigger frameworks, SOQL/SOSL/GraphQL querying, Lightning Web Components, data modeling...",
+      "problemContent": "# Architecture & Coding Guides — Deep-Dive Technical Reference\n\n> Twelve comprehensive technical deep-dive guides covering Apex architecture patterns, asynchronous reliability, trigger frameworks, SOQL/SOSL/GraphQL querying, Lightning Web Components, data modeling & security, integrations, system design rounds, coding question banks, enterprise implementation playbooks, and Agentforce AI engineering.\n\n---\n\n## Workbook Overview\n\nThis workbook contains **12 deep-dive engineering and architecture guides** structured for Principal/Senior Salesforce Architects and Technical Leads. Each guide pairs architectural decision trees and Mermaid diagrams with production-grade Apex, LWC, SOQL, and integration patterns.\n\n---\n\n## Guide Index\n\n| Category | Guide | File | Focus Areas |\n| --- | --- | --- | --- |\n| **Apex & Trigger Engineering** | Apex Development — Patterns, Principles & Practice | [apex-development-patterns.md](./apex-development-patterns.md) | Service / Domain / Selector / Unit of Work layering, dependency injection, error handling, testable design |\n| **Apex & Trigger Engineering** | Asynchronous Apex — Patterns, Reliability & Practice | [asynchronous-apex-patterns.md](./asynchronous-apex-patterns.md) | Queueable vs Batch vs `@future` vs Continuation, Finalizers, `BatchApexErrorEvent`, idempotency, observability |\n| **Apex & Trigger Engineering** | Salesforce Trigger Frameworks & Apex Triggers | [trigger-frameworks-lead-guide.md](./trigger-frameworks-lead-guide.md) | Lead-level trigger handler architecture, recursion prevention, chunking boundaries, order of execution |\n| **Data, Queries & Security** | SOQL, SOSL, Aggregates & GraphQL Query Guide | [soql-sosl-graphql-query-guide.md](./soql-sosl-graphql-query-guide.md) | Query selectivity, indexes, LDV optimization, aggregate queries, GraphQL wire adapter, injection prevention |\n| **Data, Queries & Security** | Data Model, Sharing & Security Architecture | [data-model-sharing-security-guide.md](./data-model-sharing-security-guide.md) | Relationship modeling, OWD, sharing calculation at scale, skew prevention, `WITH USER_MODE`, Shield |\n| **Frontend Engineering** | Lightning Web Components — Patterns & Practice | [lwc-patterns-and-practice.md](./lwc-patterns-and-practice.md) | Component lifecycle, reactive state, LDS vs GraphQL vs Apex, LMS, Shadow DOM / LWS, performance & Jest |\n| **Integrations & System Design** | Salesforce Integrations — Selection, Patterns & Practice | [salesforce-integrations-guide.md](./salesforce-integrations-guide.md) | Inbound/outbound selection tree, Named Credentials, Composite Graph, Bulk API 2.0, CDC & Platform Events |\n| **Integrations & System Design** | Salesforce System Design & Integration Round | [system-design-integration-round.md](./system-design-integration-round.md) | End-to-end architecture round methodology, NFR scoping, sequence diagrams, failure-mode trade-offs |\n| **Integrations & System Design** | Salesforce URL Shortener — System Design | [url-shortener-system-design.md](./url-shortener-system-design.md) | Full worked system design: bulk-first minting, SHA-256 + Base62 tokens, Platform Cache, Sites resolver, async click rollup |\n| **Delivery, Coding & AI** | Product-Based Salesforce Engineer — Coding Bank | [coding-round-question-bank.md](./coding-round-question-bank.md) | 9 topic banks (270 questions) from core Apex & async through LDV, LWC, sharing, integrations & CI/CD |\n| **Delivery, Coding & AI** | Salesforce Enterprise Implementation Playbook | [implementation-playbook.md](./implementation-playbook.md) | Discovery, licensing & cost modeling, sandbox strategy, GitFlow branching, GitHub Actions delta CI/CD, go-live checklist |\n| **Delivery, Coding & AI** | AI & Agentforce Technical Consultant Guide | [ai-agentforce-consultant-prep.md](./ai-agentforce-consultant-prep.md) | LLM fundamentals, MCP servers, RAG & Data Cloud grounding, eval harnesses, Agentforce topics/actions, AI SDLC gates |\n\n---\n\n## Recommended Reading Paths\n\n- **Core Platform Architecture:** `apex-development-patterns.md` → `trigger-frameworks-lead-guide.md` → `asynchronous-apex-patterns.md` → `soql-sosl-graphql-query-guide.md`\n- **Enterprise System Design:** `data-model-sharing-security-guide.md` → `salesforce-integrations-guide.md` → `system-design-integration-round.md` → `url-shortener-system-design.md`\n- **Full-Stack Delivery & AI:** `lwc-patterns-and-practice.md` → `implementation-playbook.md` → `ai-agentforce-consultant-prep.md` → `coding-round-question-bank.md`\n",
+      "fileCount": 13,
+      "categories": {
+        "Playbooks, Coding & AI": [
+          "ai-agentforce-consultant-prep",
+          "coding-round-question-bank",
+          "implementation-playbook"
+        ],
+        "Apex, Triggers, Queries & LWC": [
+          "apex-development-patterns",
+          "asynchronous-apex-patterns",
+          "lwc-patterns-and-practice",
+          "soql-sosl-graphql-query-guide",
+          "trigger-frameworks-lead-guide"
+        ],
+        "System Design, Data & Integrations": [
+          "data-model-sharing-security-guide",
+          "salesforce-integrations-guide",
+          "system-design-integration-round",
+          "url-shortener-system-design"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "ai-agentforce-consultant-prep",
+          "path": "architecture-guides/ai-agentforce-consultant-prep.md",
+          "category": "Playbooks, Coding & AI"
+        },
+        {
+          "name": "apex-development-patterns",
+          "path": "architecture-guides/apex-development-patterns.md",
+          "category": "Apex, Triggers, Queries & LWC"
+        },
+        {
+          "name": "asynchronous-apex-patterns",
+          "path": "architecture-guides/asynchronous-apex-patterns.md",
+          "category": "Apex, Triggers, Queries & LWC"
+        },
+        {
+          "name": "coding-round-question-bank",
+          "path": "architecture-guides/coding-round-question-bank.md",
+          "category": "Playbooks, Coding & AI"
+        },
+        {
+          "name": "data-model-sharing-security-guide",
+          "path": "architecture-guides/data-model-sharing-security-guide.md",
+          "category": "System Design, Data & Integrations"
+        },
+        {
+          "name": "implementation-playbook",
+          "path": "architecture-guides/implementation-playbook.md",
+          "category": "Playbooks, Coding & AI"
+        },
+        {
+          "name": "lwc-patterns-and-practice",
+          "path": "architecture-guides/lwc-patterns-and-practice.md",
+          "category": "Apex, Triggers, Queries & LWC"
+        },
+        {
+          "name": "problem",
+          "path": "architecture-guides/problem.md",
+          "category": "Problem Statement"
+        },
+        {
+          "name": "salesforce-integrations-guide",
+          "path": "architecture-guides/salesforce-integrations-guide.md",
+          "category": "System Design, Data & Integrations"
+        },
+        {
+          "name": "soql-sosl-graphql-query-guide",
+          "path": "architecture-guides/soql-sosl-graphql-query-guide.md",
+          "category": "Apex, Triggers, Queries & LWC"
+        },
+        {
+          "name": "system-design-integration-round",
+          "path": "architecture-guides/system-design-integration-round.md",
+          "category": "System Design, Data & Integrations"
+        },
+        {
+          "name": "trigger-frameworks-lead-guide",
+          "path": "architecture-guides/trigger-frameworks-lead-guide.md",
+          "category": "Apex, Triggers, Queries & LWC"
+        },
+        {
+          "name": "url-shortener-system-design",
+          "path": "architecture-guides/url-shortener-system-design.md",
+          "category": "System Design, Data & Integrations"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "name": "Experience",
+      "path": "experience",
+      "problemFile": "problem.md",
+      "problemSummary": "> End-to-end technical guide to Experience Cloud architecture: LWR vs Aura runtimes, external user licensing and role constraints, Sharing Sets vs Share Groups, guest user hardening, self-registration...",
+      "problemContent": "# Experience Cloud — Development & Architecture Workbook\n\n> End-to-end technical guide to Experience Cloud architecture: LWR vs Aura runtimes, external user licensing and role constraints, Sharing Sets vs Share Groups, guest user hardening, self-registration & SSO, SEO, performance caching, and real-world architecture scenarios.\n\n---\n\n## Architectural Premise\n\nExperience Cloud runs on the core Salesforce platform with external identities attached — and that single difference reshapes almost every technical decision:\n\n1. **Roleless external licences:** High-volume `Customer Community` users have **no role**, meaning role hierarchies and owner-based sharing rules do not apply; access relies on **Sharing Sets** and **Share Groups**.\n2. **Unauthenticated public surface:** `Guest User` sessions represent anonymous internet traffic; anything reachable by a guest profile or public `@AuraEnabled` method without server-side checks is exposed publicly.\n3. **Shared org boundary:** External users live inside the same org as internal users, making misconfigured OWD or `without sharing` Apex a direct external data-leakage risk.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-fundamentals-licensing-and-site-setup.md](./01-fundamentals-licensing-and-site-setup.md) | LWR vs Aura runtime trade-offs, licence matrix (`Customer Community`, `Plus`, `Partner`, `External Identity`, `Guest`), Account/Contact/User model, LWC `targetConfigs`, Theme Layouts, `--dxp-*` branding, CMS |\n| **02** | [02-security-sharing-and-identity.md](./02-security-sharing-and-identity.md) | External OWD (`Private` posture), Sharing Sets & Share Groups, Guest User security hardening, self-registration Apex patterns, SSO (`Auth.SamlJitHandler`), login flows, MFA & session policies |\n| **03** | [03-navigation-routing-and-personalization.md](./03-navigation-routing-and-personalization.md) | `NavigationMixin` in communities, URL parameters, custom domains, sitemaps & LWR SSR for SEO, Audiences & targeting, multi-language translation, search |\n| **04** | [04-performance-deployment-and-scenarios.md](./04-performance-deployment-and-scenarios.md) | Guest page & CDN caching, `@AuraEnabled(cacheable=true)` + `WITH USER_MODE`, `ExperienceBundle` deployment matrix, Apex `runAs` guest testing, common pitfalls & 4-tier architecture scenarios |\n",
+      "fileCount": 5,
+      "categories": {
+        "Experience Cloud Architecture": [
+          "01-fundamentals-licensing-and-site-setup",
+          "02-security-sharing-and-identity",
+          "03-navigation-routing-and-personalization",
+          "04-performance-deployment-and-scenarios"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-fundamentals-licensing-and-site-setup",
+          "path": "experience/01-fundamentals-licensing-and-site-setup.md",
+          "category": "Experience Cloud Architecture"
+        },
+        {
+          "name": "02-security-sharing-and-identity",
+          "path": "experience/02-security-sharing-and-identity.md",
+          "category": "Experience Cloud Architecture"
+        },
+        {
+          "name": "03-navigation-routing-and-personalization",
+          "path": "experience/03-navigation-routing-and-personalization.md",
+          "category": "Experience Cloud Architecture"
+        },
+        {
+          "name": "04-performance-deployment-and-scenarios",
+          "path": "experience/04-performance-deployment-and-scenarios.md",
+          "category": "Experience Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "experience/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
+      "id": "financial-cloud-us-bank",
+      "name": "Financial Cloud Us Bank",
+      "path": "financial-cloud-us-bank",
+      "problemFile": "",
+      "problemSummary": "No problem statement found",
+      "problemContent": "",
+      "fileCount": 5,
+      "categories": {
+        "Other": [
+          "README",
+          "enterprise-architecture",
+          "integration-patterns",
+          "business-case",
+          "interview-questions-100"
+        ]
+      },
+      "files": [
+        {
+          "name": "README",
+          "path": "financial-cloud-us-bank/README.md",
+          "category": "Other"
+        },
+        {
+          "name": "enterprise-architecture",
+          "path": "financial-cloud-us-bank/architecture/enterprise-architecture.md",
+          "category": "Other"
+        },
+        {
+          "name": "integration-patterns",
+          "path": "financial-cloud-us-bank/architecture/integration-patterns.md",
+          "category": "Other"
+        },
+        {
+          "name": "business-case",
+          "path": "financial-cloud-us-bank/docs/business-case.md",
+          "category": "Other"
+        },
+        {
+          "name": "interview-questions-100",
+          "path": "financial-cloud-us-bank/docs/interview-questions-100.md",
+          "category": "Other"
+        }
+      ]
+    },
+    {
       "id": "scenorio",
       "name": "Scenorio",
       "path": "scenorio",
@@ -959,16 +1150,104 @@
       ]
     },
     {
-      "id": "scenorio2",
-      "name": "Scenorio2",
-      "path": "scenorio2",
-      "problemFile": "",
-      "problemSummary": "No problem statement found",
-      "problemContent": "",
-      "fileCount": 0,
-      "categories": {},
-      "files": []
+      "id": "sf-study-pack",
+      "name": "Sf Study Pack",
+      "path": "sf-study-pack",
+      "problemFile": "problem.md",
+      "problemSummary": "> Comprehensive 12-module technical study pack covering Apex core, SOLID design patterns, SOQL/data performance, asynchronous processing, integrations & event-driven architecture, LWC, security & shar...",
+      "problemContent": "# SF Study Pack — Senior & Principal Salesforce Architect Reference\n\n> Comprehensive 12-module technical study pack covering Apex core, SOLID design patterns, SOQL/data performance, asynchronous processing, integrations & event-driven architecture, LWC, security & sharing, testing, Flows, DevOps, industry domains (OMS, Service Cloud, NPSP), and Agentforce / AI-assisted development.\n\n---\n\n## How to Use This Study Pack\n\nEach numbered module (`01` through `12`) is designed as a **skim-friendly concept & architecture refresher** with decision tables, production-ready code patterns, governor-limit gotchas, and real-world enterprise scenarios.\n\n- **Fast revision:** Scan the comparison tables and `⚠️ Gotcha` callouts in each guide first.\n- **Deep dive:** Trace the code idioms and design trade-offs, then test yourself against real architecture scenarios.\n- **Core spine (`01` → `04`):** Almost every technical architecture round starts with Apex Core, SOLID Design Patterns, SOQL Performance, and Async Apex.\n\n---\n\n## Module Index\n\n| # | Module | File | Key Topics |\n| --- | --- | --- | --- |\n| 01 | Apex Core, Limits & Order of Execution | [01-apex-core-limits-execution.md](./01-apex-core-limits-execution.md) | Data types, collections, DML & Savepoints, governor limits, 20-step Order of Execution, recursion guards |\n| 02 | OOP, SOLID & Design Patterns | [02-oop-solid-design-patterns.md](./02-oop-solid-design-patterns.md) | SOLID in Apex, Service / Domain / Selector / UoW layers, Strategy, Factory, Metadata-driven dispatch |\n| 03 | SOQL, SOSL & Data Performance | [03-soql-sosl-data-performance.md](./03-soql-sosl-data-performance.md) | Selectivity, skinny tables, LDV strategies, Big Objects, keyset pagination, SOQL injection defence |\n| 04 | Asynchronous Apex | [04-asynchronous-apex.md](./04-asynchronous-apex.md) | `@future`, Queueable & Finalizers, Batch & `BatchApexErrorEvent`, Schedulable, Apex Cursors, Platform Events |\n| 05 | Integrations & Event-Driven Architecture | [05-integrations-event-driven.md](./05-integrations-event-driven.md) | Named Credentials & External Credentials, REST/SOAP, CDC, Platform Events, MuleSoft, idempotency & retries |\n| 06 | Lightning Web Components | [06-lightning-web-components.md](./06-lightning-web-components.md) | Lifecycle hooks, directives (`lwc:if`, `lwc:ref`), LDS & GraphQL wire, LMS, LWS security, Jest testing |\n| 07 | Security & Sharing Model | [07-security-sharing-model.md](./07-security-sharing-model.md) | OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, `WITH USER_MODE`, Permission Set Groups |\n| 08 | Testing, Mocking & Code Quality | [08-testing-mocking-code-quality.md](./08-testing-mocking-code-quality.md) | Test Data Factories, `HttpCalloutMock`, `System.StubProvider`, `Assert` class, PMD/Scanner quality gates |\n| 09 | Flows, Automation & Apex–Flow Boundary | [09-flows-automation-apex-flow.md](./09-flows-automation-apex-flow.md) | Before-Save vs After-Save Flows, Invocable Apex, bulkification in Flow, Orchestrator, legacy migration |\n| 10 | DevOps, Deployments & Release Management | [10-devops-release-management.md](./10-devops-release-management.md) | Source-driven SFDX, Git branching, delta deployments (`sfdx-git-delta`), CI/CD gates, SandboxPostCopy |\n| 11 | Domain: OMS, Service Cloud & NPSP | [11-oms-service-npsp-domain.md](./11-oms-service-npsp-domain.md) | Salesforce OMS lifecycle & `ConnectApi`, Service Cloud & Omni-Channel, NPSP TDTM vs Nonprofit Cloud |\n| 12 | Agentforce, Einstein & AI Development | [12-agentforce-ai-development.md](./12-agentforce-ai-development.md) | Agentforce topics/actions/guardrails, Prompt Builder, Data Cloud RAG grounding, AI-assisted SDLC governance |\n\n---\n\n## Callout Legend\n\n| Callout | Meaning |\n| --- | --- |\n| **💡 Remember** | Core architectural principle or crisp rule of thumb expected in lead/architect reviews |\n| **⚠️ Gotcha** | Subtle platform limit, transaction boundary trap, or anti-pattern that breaks in production |\n| **🎯 In Practice** | Real-world enterprise scenario pattern across OMS, regulated life sciences, public sector, and non-profit orgs |\n| **🆕 Recent Release** | Modern Salesforce platform capability (e.g., `WITH USER_MODE`, `??`, Apex Cursors, LWS, Agentforce) |\n\n---\n\n## Suggested 7-Day Intensive Study Plan\n\n| Day | Focus Modules | Primary Objective |\n| --- | --- | --- |\n| **Day 1** | `01` Apex Core & `02` OOP / SOLID | Master the 20-step Order of Execution, governor limits, and Service/Selector/Domain layering |\n| **Day 2** | `03` SOQL / LDV & `04` Async Apex | Review query selectivity, keyset pagination, Queueable Finalizers, and Batch error handling |\n| **Day 3** | `05` Integrations & Event-Driven | Drill Named/External Credentials, Platform Events vs CDC, retry/DLQ patterns, and idempotency |\n| **Day 4** | `06` Lightning Web Components | Refresh lifecycle order, LDS vs GraphQL vs Apex, LMS communication, and Jest mocking |\n| **Day 5** | `07` Security & `08` Testing | Review `WITH USER_MODE`, sharing recalculation at scale, `StubProvider`, and `TestDataFactory` |\n| **Day 6** | `09` Flows & `10` DevOps | Clarify the Flow-vs-Apex boundary, invocable actions, delta CI/CD, and release validation |\n| **Day 7** | `11` Domains & `12` Agentforce AI | Synthesize OMS/Service/NPSP architectures, Agentforce topics/actions, and end-to-end system stories |\n",
+      "fileCount": 13,
+      "categories": {
+        "Apex, SOQL & Async Spine": [
+          "01-apex-core-limits-execution",
+          "02-oop-solid-design-patterns",
+          "03-soql-sosl-data-performance",
+          "04-asynchronous-apex"
+        ],
+        "Integrations, LWC, Security & Testing": [
+          "05-integrations-event-driven",
+          "06-lightning-web-components",
+          "07-security-sharing-model",
+          "08-testing-mocking-code-quality"
+        ],
+        "Automation, DevOps, Domain & AI": [
+          "09-flows-automation-apex-flow",
+          "10-devops-release-management",
+          "11-oms-service-npsp-domain",
+          "12-agentforce-ai-development"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-apex-core-limits-execution",
+          "path": "sf-study-pack/01-apex-core-limits-execution.md",
+          "category": "Apex, SOQL & Async Spine"
+        },
+        {
+          "name": "02-oop-solid-design-patterns",
+          "path": "sf-study-pack/02-oop-solid-design-patterns.md",
+          "category": "Apex, SOQL & Async Spine"
+        },
+        {
+          "name": "03-soql-sosl-data-performance",
+          "path": "sf-study-pack/03-soql-sosl-data-performance.md",
+          "category": "Apex, SOQL & Async Spine"
+        },
+        {
+          "name": "04-asynchronous-apex",
+          "path": "sf-study-pack/04-asynchronous-apex.md",
+          "category": "Apex, SOQL & Async Spine"
+        },
+        {
+          "name": "05-integrations-event-driven",
+          "path": "sf-study-pack/05-integrations-event-driven.md",
+          "category": "Integrations, LWC, Security & Testing"
+        },
+        {
+          "name": "06-lightning-web-components",
+          "path": "sf-study-pack/06-lightning-web-components.md",
+          "category": "Integrations, LWC, Security & Testing"
+        },
+        {
+          "name": "07-security-sharing-model",
+          "path": "sf-study-pack/07-security-sharing-model.md",
+          "category": "Integrations, LWC, Security & Testing"
+        },
+        {
+          "name": "08-testing-mocking-code-quality",
+          "path": "sf-study-pack/08-testing-mocking-code-quality.md",
+          "category": "Integrations, LWC, Security & Testing"
+        },
+        {
+          "name": "09-flows-automation-apex-flow",
+          "path": "sf-study-pack/09-flows-automation-apex-flow.md",
+          "category": "Automation, DevOps, Domain & AI"
+        },
+        {
+          "name": "10-devops-release-management",
+          "path": "sf-study-pack/10-devops-release-management.md",
+          "category": "Automation, DevOps, Domain & AI"
+        },
+        {
+          "name": "11-oms-service-npsp-domain",
+          "path": "sf-study-pack/11-oms-service-npsp-domain.md",
+          "category": "Automation, DevOps, Domain & AI"
+        },
+        {
+          "name": "12-agentforce-ai-development",
+          "path": "sf-study-pack/12-agentforce-ai-development.md",
+          "category": "Automation, DevOps, Domain & AI"
+        },
+        {
+          "name": "problem",
+          "path": "sf-study-pack/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
     }
   ],
-  "generated": "2026-08-08T06:58:41.455Z"
+  "generated": "2026-12-05T15:31:35.114Z"
 }
