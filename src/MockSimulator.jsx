@@ -874,7 +874,7 @@ export const MockSimulator = ({ questions, progress, onClose }) => {
                 {showAnswer && (
                   <div className="mock-sim-answer-box">
                     <h4>Model Answer</h4>
-                    <p>{currentItem.answer}</p>
+                    <p>{currentItem.answer || 'Answer to be added.'}</p>
                     {currentItem.followUps && (
                       <div className="mock-sim-followup">
                         <strong>Interview Follow-Up: </strong>

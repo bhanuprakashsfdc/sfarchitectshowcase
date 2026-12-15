@@ -1166,7 +1166,7 @@ const InterviewPreparation = ({ progress, initialFilter }) => {
               <h2 className="interview-question">{item.question}</h2>
               <div className="model-answer">
                 <h3>Model answer</h3>
-                <p>{item.answer}</p>
+                <p>{item.answer || 'Answer to be added.'}</p>
                 {item.followUps && (
                   <div className="interview-follow-ups">
                     <strong>Interview follow-up</strong>

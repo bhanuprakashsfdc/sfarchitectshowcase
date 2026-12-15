@@ -3,6 +3,7 @@ import intermediateInterviewQuestions from './interviewQuestionsIntermediate.js'
 import seniorInterviewQuestions from './interviewQuestionsSenior.js'
 import prepPackInterviewQuestions from './interviewQuestionsPrepPack.js'
 import advancedInterviewQuestions from './interviewQuestionsAdvanced.js'
+import unansweredInterviewQuestions from './interviewQuestionsAdded.js'
 
 const interviewQuestions = [
   {
@@ -4005,7 +4006,7 @@ const prepIntermediate = prepPackInterviewQuestions.filter(q => q.level === 'Int
 const prepAdvanced = prepPackInterviewQuestions.filter(q => q.level === 'Advanced')
 const prepPro = prepPackInterviewQuestions.filter(q => q.level === 'Pro')
 
-export default [
+const existingInterviewQuestions = [
   ...withLevel(noobInterviewQuestions, 'Noob'),
   ...prepNoob,
   ...withLevel(intermediateInterviewQuestions, 'Intermediate'),
@@ -4015,4 +4016,15 @@ export default [
   ...withLevel(interviewQuestions, 'Pro'),
   ...withLevel(advancedInterviewQuestions, 'Pro'),
   ...prepPro
+]
+
+const existingQuestionTexts = new Set(
+  existingInterviewQuestions.map(item => item.question.trim().toLowerCase())
+)
+
+export default [
+  ...existingInterviewQuestions,
+  ...unansweredInterviewQuestions.filter(
+    item => !existingQuestionTexts.has(item.question.trim().toLowerCase())
+  )
 ]
