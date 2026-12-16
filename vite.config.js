@@ -58,6 +58,31 @@ function staticHtmlRoutes() {
 
 export default defineConfig({
   plugins: [react(), staticHtmlRoutes()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'data-interview-core': [
+            './src/interviewQuestionsNoob.js',
+            './src/interviewQuestionsIntermediate.js',
+            './src/interviewQuestionsSenior.js',
+            './src/interviewQuestionsAdvanced.js'
+          ],
+          'data-interview-prep': ['./src/interviewQuestionsPrepPack.js'],
+          'data-interview-added': ['./src/interviewQuestionsAdded.js'],
+          'ui-mermaid': ['./src/MermaidBlock.jsx'],
+          'data-architecture': [
+            './src/architectCurriculum.js',
+            './src/architectPatterns.js',
+            './src/architectReferenceData.js',
+            './src/caseStudies.js',
+            './src/journeyTemplates.js'
+          ]
+        }
+      }
+    }
+  },
   server: {
     port: 3000
   }

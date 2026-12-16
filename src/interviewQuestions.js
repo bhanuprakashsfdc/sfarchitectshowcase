@@ -4018,13 +4018,19 @@ const existingInterviewQuestions = [
   ...prepPro
 ]
 
-const existingQuestionTexts = new Set(
-  existingInterviewQuestions.map(item => item.question.trim().toLowerCase())
-)
+const dedupedQuestions = (() => {
+  const seen = new Set()
+  const out = []
+  for (const item of [
+    ...existingInterviewQuestions,
+    ...withLevel(unansweredInterviewQuestions, 'Pro')
+  ]) {
+    const key = item.question.trim().toLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(item)
+  }
+  return out
+})()
 
-export default [
-  ...existingInterviewQuestions,
-  ...unansweredInterviewQuestions.filter(
-    item => !existingQuestionTexts.has(item.question.trim().toLowerCase())
-  )
-]
+export default dedupedQuestions

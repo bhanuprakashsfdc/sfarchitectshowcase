@@ -2220,6 +2220,14 @@ body {
   align-items: flex-start;
   gap: 0.65rem;
   margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.journey-doc-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
 .journey-doc-top h3 {
