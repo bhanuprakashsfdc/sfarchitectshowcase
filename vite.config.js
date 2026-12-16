@@ -11,6 +11,7 @@ const htmlRoutes = [
   'journey.html',
   'cta-cases.html',
   'interview.html',
+  'blog.html',
   'workbooks.html'
 ]
 
@@ -25,6 +26,12 @@ function staticHtmlRoutes() {
     if (fs.existsSync(projectsPath)) {
       const { projects = [] } = JSON.parse(fs.readFileSync(projectsPath, 'utf8'))
       routes.push(...projects.map(project => `workbooks/${project.id}.html`))
+    }
+    const blogPath = path.resolve('src/blogPosts.js')
+    if (fs.existsSync(blogPath)) {
+      const source = fs.readFileSync(blogPath, 'utf8')
+      const slugs = [...source.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(match => `blog/${match[1]}.html`)
+      routes.push(...slugs)
     }
 
     for (const route of routes) {

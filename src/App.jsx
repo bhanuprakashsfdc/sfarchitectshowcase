@@ -14,6 +14,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspens
 const ArchitectRoadmap = lazy(() => import('./ArchitectRoadmap.jsx'))
 const ArchitectReference = lazy(() => import('./ArchitectReference.jsx'))
 const GlobalSearchModal = lazy(() => import('./GlobalSearchModal.jsx'))
+const Blog = lazy(() => import('./Blog.jsx'))
 
 const TAB_ROUTES = {
   roadmap: '/roadmap.html',
@@ -22,6 +23,7 @@ const TAB_ROUTES = {
   journey: '/journey.html',
   scenarios: '/cta-cases.html',
   interview: '/interview.html',
+  blog: '/blog.html',
   library: '/workbooks.html'
 }
 
@@ -32,6 +34,7 @@ const routeToTab = (pathname) => {
   if (route === '/journey.html') return 'journey'
   if (route === '/cta-cases.html' || route === '/scenarios.html') return 'scenarios'
   if (route === '/interview.html') return 'interview'
+  if (route === '/blog.html' || route.startsWith('/blog/')) return 'blog'
   if (route === '/workbooks.html' || route.startsWith('/workbooks/')) return 'library'
   return 'roadmap'
 }
@@ -455,6 +458,10 @@ const App = () => {
           progress={progress}
           initialSelection={navIntent?.tab === 'patterns' ? navIntent : null}
         />
+      ) : activeTab === 'blog' ? (
+        <Suspense fallback={<div className="loading">Loading Blog…</div>}>
+          <Blog />
+        </Suspense>
       ) : selectedProject ? (
         <Workbook
           project={selectedProject}
@@ -482,6 +489,7 @@ const TOP_TABS = [
   { id: 'journey', label: 'Journey' },
   { id: 'scenarios', label: 'CTA Cases' },
   { id: 'interview', label: 'Interview' },
+  { id: 'blog', label: 'Blog' },
   { id: 'library', label: 'Workbooks' }
 ]
 
