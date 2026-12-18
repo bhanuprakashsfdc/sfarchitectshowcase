@@ -12,6 +12,7 @@ const htmlRoutes = [
   'cta-cases.html',
   'interview.html',
   'blog.html',
+  'integrations.html',
   'workbooks.html'
 ]
 
@@ -49,14 +50,14 @@ function staticHtmlRoutes() {
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const pathname = req.url ? new URL(req.url, 'http://localhost').pathname : '/'
-        if (pathname.endsWith('.html')) req.url = '/index.html'
+        if (pathname.endsWith('.html') && !pathname.startsWith('/integrations/')) req.url = '/index.html'
         next()
       })
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
         const pathname = req.url ? new URL(req.url, 'http://localhost').pathname : '/'
-        if (pathname.endsWith('.html')) req.url = '/index.html'
+        if (pathname.endsWith('.html') && !pathname.startsWith('/integrations/')) req.url = '/index.html'
         next()
       })
     }

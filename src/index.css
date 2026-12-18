@@ -3922,6 +3922,119 @@ body {
   }
 }
 
+.integration-outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.integration-outcome {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 0.9rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.integration-section {
+  scroll-margin-top: 78px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.integration-section.is-reviewed {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.06);
+}
+
+.integration-section .wb-section-header {
+  align-items: center;
+}
+
+.integration-section .review-btn {
+  margin-left: auto;
+}
+
+.integration-summary {
+  margin: 0.35rem 0 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.integration-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+}
+
+.integration-topic {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 0.1rem 0.2rem;
+}
+
+.integration-topic:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.integration-topic-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-top: 0.43rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.integration-practice {
+  margin-top: 1.25rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  padding: 0.8rem 1rem;
+}
+
+.integration-practice h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.integration-practice ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .integration-outcome-grid,
+  .integration-topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .integration-section .wb-section-header {
+    align-items: flex-start;
+  }
+
+  .integration-section .review-btn {
+    margin-left: 0;
+  }
+}
+
 @media print {
   .topbar,
   .wb-toc,

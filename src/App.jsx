@@ -15,6 +15,7 @@ const ArchitectRoadmap = lazy(() => import('./ArchitectRoadmap.jsx'))
 const ArchitectReference = lazy(() => import('./ArchitectReference.jsx'))
 const GlobalSearchModal = lazy(() => import('./GlobalSearchModal.jsx'))
 const Blog = lazy(() => import('./Blog.jsx'))
+const IntegrationWorkbook = lazy(() => import('./IntegrationWorkbook.jsx'))
 
 const TAB_ROUTES = {
   roadmap: '/roadmap.html',
@@ -24,6 +25,7 @@ const TAB_ROUTES = {
   scenarios: '/cta-cases.html',
   interview: '/interview.html',
   blog: '/blog.html',
+  integrations: '/integrations.html',
   library: '/workbooks.html'
 }
 
@@ -35,6 +37,7 @@ const routeToTab = (pathname) => {
   if (route === '/cta-cases.html' || route === '/scenarios.html') return 'scenarios'
   if (route === '/interview.html') return 'interview'
   if (route === '/blog.html' || route.startsWith('/blog/')) return 'blog'
+  if (route === '/integrations.html') return 'integrations'
   if (route === '/workbooks.html' || route.startsWith('/workbooks/')) return 'library'
   return 'roadmap'
 }
@@ -462,6 +465,10 @@ const App = () => {
         <Suspense fallback={<div className="loading">Loading Blog…</div>}>
           <Blog />
         </Suspense>
+      ) : activeTab === 'integrations' ? (
+        <Suspense fallback={<div className="loading">Loading Integration Workbook…</div>}>
+          <IntegrationWorkbook />
+        </Suspense>
       ) : selectedProject ? (
         <Workbook
           project={selectedProject}
@@ -490,6 +497,7 @@ const TOP_TABS = [
   { id: 'scenarios', label: 'CTA Cases' },
   { id: 'interview', label: 'Interview' },
   { id: 'blog', label: 'Blog' },
+  { id: 'integrations', label: 'Integrations' },
   { id: 'library', label: 'Workbooks' }
 ]
 
