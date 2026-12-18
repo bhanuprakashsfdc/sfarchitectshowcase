@@ -40,7 +40,7 @@ const routeToTab = (pathname) => {
   if (route === '/cta-cases.html' || route === '/scenarios.html') return 'scenarios'
   if (route === '/interview.html') return 'interview'
   if (route === '/blog.html' || route.startsWith('/blog/')) return 'blog'
-  if (route === '/integrations.html' || route.startsWith('/integrations/')) return 'integrations'
+  if (route === '/integrations.html' || route === '/integrations' || route === '/integrations/' || route.startsWith('/integrations/')) return 'integrations'
   if (route === '/workbooks.html' || route.startsWith('/workbooks/')) return 'library'
   return 'roadmap'
 }
@@ -385,10 +385,12 @@ const App = () => {
   const navigateTo = useCallback((tab, intent = {}) => {
     const targetTab = tab || 'roadmap'
     
-    // Handle integration internal navigation (topic/section paths)
-    if (targetTab === 'integrations' && typeof tab === 'string' && tab.startsWith('/integrations/')) {
-      setNavIntent({ tab: 'integrations', path: tab, nonce: Date.now() })
-      pushRoute(tab)
+    // Handle integration internal navigation (hub, section, and topic paths)
+    if (typeof targetTab === 'string' && (targetTab === '/integrations.html' || targetTab === '/integrations' || targetTab === '/integrations/' || targetTab.startsWith('/integrations/'))) {
+      setSelectedProject(null)
+      setActiveTab('integrations')
+      setNavIntent({ tab: 'integrations', path: targetTab, nonce: Date.now() })
+      pushRoute(targetTab)
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
@@ -432,10 +434,11 @@ const App = () => {
         onSearchTrigger={() => setSearchModalOpen(true)}
         activeTab={activeTab}
         setActiveTab={(tab) => {
-          if (tab === 'library') setSelectedProject(null)
-          else setSelectedProject(null)
+          setSelectedProject(null)
           setActiveTab(tab)
-          pushRoute(TAB_ROUTES[tab] || TAB_ROUTES.roadmap)
+          const nextRoute = TAB_ROUTES[tab] || TAB_ROUTES.roadmap
+          setNavIntent({ tab, path: nextRoute, nonce: Date.now() })
+          pushRoute(nextRoute)
           window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
         readinessPercent={progress.summary.overallPercent}
@@ -490,7 +493,7 @@ const App = () => {
       ) : activeTab === 'integrations' ? (
         (() => {
           const path = navIntent?.path || window.location.pathname
-          const isHub = path === '/integrations.html'
+          const isHub = path === '/integrations.html' || path === '/integrations' || path === '/integrations/'
           const isSection = path.match(/^\/integrations\/([^/]+)\.html$/)
           const isTopic = path.match(/^\/integrations\/.+\.html$/) && !isSection
           

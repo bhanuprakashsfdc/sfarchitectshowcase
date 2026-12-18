@@ -2262,13 +2262,6 @@
       "sectionSlug": "scenarios"
     },
     {
-      "id": "scenarios",
-      "slug": "scenarios",
-      "title": "Architecture and Interview Scenarios",
-      "section": "Contents · 28 sections",
-      "sectionSlug": "fundamentals"
-    },
-    {
       "id": "security-api-only-users",
       "slug": "security/api-only-users",
       "title": "API-only users",
@@ -2558,166 +2551,228 @@
   ],
   "sections": [
     {
-      "id": "api-contracts",
-      "slug": "api-contracts",
-      "title": "API, Web Service, and Contract Basics",
-      "topicCount": 15
-    },
-    {
-      "id": "assessment",
-      "slug": "assessment",
-      "title": "Assessment Checklist",
-      "topicCount": 15
-    },
-    {
-      "id": "bulk",
-      "slug": "bulk",
-      "title": "Bulk and High-Volume Integration",
-      "topicCount": 15
-    },
-    {
-      "id": "capstone",
-      "slug": "capstone",
-      "title": "Hands-On Capstone Project",
-      "topicCount": 19
-    },
-    {
-      "id": "connectivity",
-      "slug": "connectivity",
-      "title": "Network and Connectivity",
+      "id": "fundamentals",
+      "slug": "fundamentals",
+      "title": "Integration Fundamentals",
+      "summary": "Establish ownership, direction, timing, consistency, and architecture constraints.",
+      "eyebrow": "Integration workbook · Section 1",
       "topicCount": 10
     },
     {
-      "id": "data",
-      "slug": "data",
-      "title": "Data Integration",
+      "id": "api-contracts",
+      "slug": "api-contracts",
+      "title": "API, Web Service, and Contract Basics",
+      "summary": "Define stable, secure, versioned interfaces before implementation.",
+      "eyebrow": "Integration workbook · Section 2",
+      "topicCount": 15
+    },
+    {
+      "id": "inbound",
+      "slug": "inbound",
+      "title": "Salesforce Inbound Integration APIs",
+      "summary": "Select the correct Salesforce API for volume, relationships, and custom logic.",
+      "eyebrow": "Integration workbook · Section 3",
+      "topicCount": 17
+    },
+    {
+      "id": "outbound",
+      "slug": "outbound",
+      "title": "Salesforce Outbound Integration",
+      "summary": "Secure callouts and move remote work outside transaction boundaries.",
+      "eyebrow": "Integration workbook · Section 4",
       "topicCount": 13
     },
     {
       "id": "declarative",
       "slug": "declarative",
       "title": "Declarative Integration Options",
+      "summary": "Use low-code safely for supported triggers, workflows, and virtual access.",
+      "eyebrow": "Integration workbook · Section 5",
       "topicCount": 12
-    },
-    {
-      "id": "deployment",
-      "slug": "deployment",
-      "title": "Integration Deployment and Cutover",
-      "topicCount": 12
-    },
-    {
-      "id": "errors",
-      "slug": "errors",
-      "title": "Error Taxonomy and Recovery",
-      "topicCount": 10
     },
     {
       "id": "events",
       "slug": "events",
       "title": "Platform Events and Change Data Capture",
+      "summary": "Decouple consumers with replayable, observable event delivery.",
+      "eyebrow": "Integration workbook · Section 6",
       "topicCount": 15
-    },
-    {
-      "id": "fundamentals",
-      "slug": "fundamentals",
-      "title": "Integration Fundamentals",
-      "topicCount": 10
-    },
-    {
-      "id": "governance",
-      "slug": "governance",
-      "title": "Integration Governance",
-      "topicCount": 13
-    },
-    {
-      "id": "inbound",
-      "slug": "inbound",
-      "title": "Salesforce Inbound Integration APIs",
-      "topicCount": 17
-    },
-    {
-      "id": "industry",
-      "slug": "industry",
-      "title": "Industry and Platform-Specific Integration",
-      "topicCount": 11
-    },
-    {
-      "id": "learning",
-      "slug": "learning",
-      "title": "Recommended Learning Sequence",
-      "topicCount": 10
     },
     {
       "id": "middleware",
       "slug": "middleware",
       "title": "Middleware and Enterprise Integration Patterns",
+      "summary": "Apply proven routing, messaging, recovery, and orchestration patterns.",
+      "eyebrow": "Integration workbook · Section 7",
       "topicCount": 15
     },
     {
-      "id": "observability",
-      "slug": "observability",
-      "title": "Integration Observability",
-      "topicCount": 11
+      "id": "security",
+      "slug": "security",
+      "title": "Security and Identity",
+      "summary": "Secure credentials, users, scopes, certificates, and least-privilege access.",
+      "eyebrow": "Integration workbook · Section 8",
+      "topicCount": 17
     },
     {
-      "id": "outbound",
-      "slug": "outbound",
-      "title": "Salesforce Outbound Integration",
+      "id": "data",
+      "slug": "data",
+      "title": "Data Integration",
+      "summary": "Move and reconcile data without losing ownership or referential integrity.",
+      "eyebrow": "Integration workbook · Section 9",
+      "topicCount": 13
+    },
+    {
+      "id": "bulk",
+      "slug": "bulk",
+      "title": "Bulk and High-Volume Integration",
+      "summary": "Scale throughput while controlling locks, limits, and backpressure.",
+      "eyebrow": "Integration workbook · Section 10",
+      "topicCount": 15
+    },
+    {
+      "id": "reliability",
+      "slug": "reliability",
+      "title": "Integration Reliability and Operations",
+      "summary": "Trace transactions, alert on failures, and recover safely.",
+      "eyebrow": "Integration workbook · Section 11",
       "topicCount": 13
     },
     {
       "id": "patterns",
       "slug": "patterns",
       "title": "Salesforce-Specific Integration Patterns",
+      "summary": "Use Salesforce-native patterns for trigger handoff and distributed consistency.",
+      "eyebrow": "Integration workbook · Section 12",
       "topicCount": 13
     },
     {
       "id": "platforms",
       "slug": "platforms",
       "title": "Common Platform Integrations",
+      "summary": "Connect Salesforce with enterprise, cloud, industry, and application platforms.",
+      "eyebrow": "Integration workbook · Section 13",
       "topicCount": 12
     },
     {
-      "id": "reliability",
-      "slug": "reliability",
-      "title": "Integration Reliability and Operations",
+      "id": "testing",
+      "slug": "testing",
+      "title": "Testing Integration Solutions",
+      "summary": "Test contracts, failures, duplicates, limits, and end-to-end behavior.",
+      "eyebrow": "Integration workbook · Section 14",
+      "topicCount": 14
+    },
+    {
+      "id": "governance",
+      "slug": "governance",
+      "title": "Integration Governance",
+      "summary": "Operate interfaces through standards, ownership, lifecycle, and cost controls.",
+      "eyebrow": "Integration workbook · Section 15",
       "topicCount": 13
     },
     {
-      "id": "resilience",
-      "slug": "resilience",
-      "title": "Resilience and Capacity Planning",
-      "topicCount": 12
+      "id": "scenarios",
+      "slug": "scenarios",
+      "title": "Architecture and Interview Scenarios",
+      "summary": "Defend design decisions through complete, measurable integration scenarios.",
+      "eyebrow": "Integration workbook · Section 16",
+      "topicCount": 14
     },
     {
       "id": "salesforce-connect",
       "slug": "salesforce-connect",
       "title": "Salesforce Connect and Virtual Data",
+      "summary": "Decide when external data should remain virtual instead of replicated.",
+      "eyebrow": "Integration workbook · Section 17",
+      "topicCount": 11
+    },
+    {
+      "id": "connectivity",
+      "slug": "connectivity",
+      "title": "Network and Connectivity",
+      "summary": "Account for private paths, certificates, DNS, firewalls, and hybrid infrastructure.",
+      "eyebrow": "Integration workbook · Section 18",
+      "topicCount": 10
+    },
+    {
+      "id": "sync",
+      "slug": "sync",
+      "title": "Data Replication and Synchronization",
+      "summary": "Define replication, conflict resolution, and reconciliation behavior.",
+      "eyebrow": "Integration workbook · Section 19",
+      "topicCount": 10
+    },
+    {
+      "id": "errors",
+      "slug": "errors",
+      "title": "Error Taxonomy and Recovery",
+      "summary": "Separate technical, business, and ambiguous failures for safe recovery.",
+      "eyebrow": "Integration workbook · Section 20",
+      "topicCount": 10
+    },
+    {
+      "id": "observability",
+      "slug": "observability",
+      "title": "Integration Observability",
+      "summary": "Measure end-to-end latency, consumption, queue lag, and reconciliation health.",
+      "eyebrow": "Integration workbook · Section 21",
+      "topicCount": 11
+    },
+    {
+      "id": "resilience",
+      "slug": "resilience",
+      "title": "Resilience and Capacity Planning",
+      "summary": "Protect dependencies and plan capacity for normal and peak operation.",
+      "eyebrow": "Integration workbook · Section 22",
+      "topicCount": 12
+    },
+    {
+      "id": "industry",
+      "slug": "industry",
+      "title": "Industry and Platform-Specific Integration",
+      "summary": "Apply domain controls for regulated, commercial, and AI-driven architectures.",
+      "eyebrow": "Integration workbook · Section 23",
       "topicCount": 11
     },
     {
       "id": "salesforce-data",
       "slug": "salesforce-data",
       "title": "Special Data and Salesforce Constraints",
+      "summary": "Handle international formats, Salesforce relationships, and historical data safely.",
+      "eyebrow": "Integration workbook · Section 24",
       "topicCount": 12
     },
     {
-      "id": "security",
-      "slug": "security",
-      "title": "Security and Identity",
-      "topicCount": 17
+      "id": "deployment",
+      "slug": "deployment",
+      "title": "Integration Deployment and Cutover",
+      "summary": "Release interfaces predictably and recover from failed cutovers.",
+      "eyebrow": "Integration workbook · Section 25",
+      "topicCount": 12
     },
     {
-      "id": "sync",
-      "slug": "sync",
-      "title": "Data Replication and Synchronization",
+      "id": "learning",
+      "slug": "learning",
+      "title": "Recommended Learning Sequence",
+      "summary": "Progress from foundation through developer, architect, and specialist tracks.",
+      "eyebrow": "Integration workbook · Section 26",
       "topicCount": 10
     },
     {
-      "id": "testing",
-      "slug": "testing",
-      "title": "Testing Integration Solutions",
-      "topicCount": 14
+      "id": "capstone",
+      "slug": "capstone",
+      "title": "Hands-On Capstone Project",
+      "summary": "Build an end-to-end order integration with real-time and bulk variants.",
+      "eyebrow": "Integration workbook · Section 27",
+      "topicCount": 19
+    },
+    {
+      "id": "assessment",
+      "slug": "assessment",
+      "title": "Assessment Checklist",
+      "summary": "Use this checklist before claiming integration development or architect readiness.",
+      "eyebrow": "Integration workbook · Section 28",
+      "topicCount": 15
     }
   ]
 }

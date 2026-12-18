@@ -79,11 +79,14 @@ function extractTopicData(filePath) {
     data.section = tocH2.textContent.trim();
   }
 
-  // Extract section slug from TOC overview link
-  const tocOverviewLink = doc.querySelector('.toc a[href$=".html"]');
-  if (tocOverviewLink) {
-    const href = tocOverviewLink.getAttribute('href');
-    data.sectionSlug = href.replace('/integrations/', '').replace('.html', '');
+  // Extract section slug from path (with TOC fallback)
+  data.sectionSlug = isSectionOverview ? slug : slug.split('/')[0];
+  if (!data.sectionSlug) {
+    const tocOverviewLink = doc.querySelector('.toc a[href$=".html"]');
+    if (tocOverviewLink) {
+      const href = tocOverviewLink.getAttribute('href');
+      data.sectionSlug = href.replace('/integrations/', '').replace('.html', '');
+    }
   }
 
   // Extract study cards

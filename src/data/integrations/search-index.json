@@ -19545,34 +19545,6 @@
       "summary": "System-of-record conflicts is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios."
     },
     {
-      "slug": "scenarios",
-      "title": "Architecture and Interview Scenarios",
-      "section": "Contents · 28 sections",
-      "sectionSlug": "fundamentals",
-      "tokens": [
-        "architecture",
-        "and",
-        "interview",
-        "scenarios",
-        "defend",
-        "design",
-        "decisions",
-        "through",
-        "complete",
-        "measurable",
-        "integration",
-        "scenarios",
-        "contents",
-        "28",
-        "sections",
-        "14",
-        "topics",
-        "practice",
-        "items"
-      ],
-      "summary": "Defend design decisions through complete, measurable integration scenarios."
-    },
-    {
       "slug": "security/api-only-users",
       "title": "API-only users",
       "section": "Security and Identity",
@@ -22698,6 +22670,24 @@
       ],
       "summary": "Test contracts, failures, duplicates, limits, and end-to-end behavior.",
       "topicCount": 14
+    },
+    {
+      "slug": "scenarios",
+      "title": "Architecture and Interview Scenarios",
+      "summary": "Defend design decisions through complete, measurable integration scenarios.",
+      "tokens": [
+        "architecture",
+        "and",
+        "interview",
+        "scenarios",
+        "defend",
+        "design",
+        "decisions",
+        "through",
+        "complete",
+        "measurable",
+        "integration"
+      ]
     }
   ]
 }

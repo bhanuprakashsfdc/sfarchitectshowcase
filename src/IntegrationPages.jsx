@@ -147,9 +147,10 @@ const TopicContent = ({ topic, sectionTopics, prevTopic, nextTopic, onNavigate }
         if (!content) return null;
         
         if (cardKey === 'difference-and-comparison') {
+          const tableHtml = content.replace(/<h2>.*?<\/h2>/, '');
           return (
             <StudyCard key={cardKey} id={cardKey} title="Difference and comparison">
-              <div dangerouslySetInnerHTML={{ __html: content }} />
+              <div dangerouslySetInnerHTML={{ __html: tableHtml }} />
             </StudyCard>
           );
         }
@@ -195,6 +196,7 @@ const TopicContent = ({ topic, sectionTopics, prevTopic, nextTopic, onNavigate }
       <TopicNavigation
         prevTopic={prevTopic}
         nextTopic={nextTopic}
+        sectionSlug={topic.sectionSlug}
         markReviewedKey={topic.markReviewedKey}
         markReviewedType={topic.markReviewedType}
         onNavigate={onNavigate}
@@ -248,6 +250,7 @@ const withSearch = (PageComponent) => {
 export const IntegrationTopicPage = withSearch(function IntegrationTopicPageInner({ slug, onNavigate }) {
   const [topic, setTopic] = useState(null);
   const [sectionTopics, setSectionTopics] = useState([]);
+  const [allSections, setAllSections] = useState([]);
   const [prevTopic, setPrevTopic] = useState(null);
   const [nextTopic, setNextTopic] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -296,9 +299,10 @@ export const IntegrationTopicPage = withSearch(function IntegrationTopicPageInne
     async function loadData() {
       setLoading(true);
       try {
-        const [topicData, sectionTopicsData, prevTopicData, nextTopicData] = await Promise.all([
+        const [topicData, sectionTopicsData, allSectionsData, prevTopicData, nextTopicData] = await Promise.all([
           getTopicBySlug(slug),
           getTopicsBySection(slug.split('/')[0]),
+          Promise.resolve(getAllSections()),
           getPrevTopic(slug),
           getNextTopic(slug),
         ]);
@@ -306,6 +310,7 @@ export const IntegrationTopicPage = withSearch(function IntegrationTopicPageInne
         if (mounted) {
           setTopic(topicData);
           setSectionTopics(sectionTopicsData || []);
+          setAllSections(allSectionsData || []);
           setPrevTopic(prevTopicData);
           setNextTopic(nextTopicData);
         }
@@ -328,11 +333,11 @@ export const IntegrationTopicPage = withSearch(function IntegrationTopicPageInne
   if (!topic) {
     return (
       <IntegrationLayout>
-        <IntegrationTopbar activeTab="integrations" onNavigate={onNavigate} onSearch={() => {}} />
         <main className="layout">
           <div className="page">
             <h1>Topic not found</h1>
             <p>The integration topic "{slug}" could not be found.</p>
+            <p><a href="/integrations.html" onClick={(e) => { e.preventDefault(); onNavigate?.('/integrations.html'); }}>← All sections overview</a></p>
           </div>
         </main>
         <Footer />
@@ -345,6 +350,8 @@ export const IntegrationTopicPage = withSearch(function IntegrationTopicPageInne
       <IntegrationLayout>
         <main className="layout">
           <IntegrationTOC
+            ref={tocRef}
+            sections={allSections}
             sectionTitle={topic.section}
             sectionSlug={topic.sectionSlug}
             currentSlug={slug}
@@ -446,11 +453,11 @@ export const IntegrationSectionPage = withSearch(function IntegrationSectionPage
   if (!section) {
     return (
       <IntegrationLayout>
-        <IntegrationTopbar activeTab="integrations" onNavigate={onNavigate} onSearch={() => {}} />
         <main className="layout">
           <div className="page">
             <h1>Section not found</h1>
             <p>The integration section "{slug}" could not be found.</p>
+            <p><a href="/integrations.html" onClick={(e) => { e.preventDefault(); onNavigate?.('/integrations.html'); }}>← All sections overview</a></p>
           </div>
         </main>
         <Footer />
@@ -482,18 +489,20 @@ export const IntegrationSectionPage = withSearch(function IntegrationSectionPage
   );
 });
 
-const HubContent = ({ allSections, onNavigate }) => (
+const HubContent = ({ allSections, onNavigate }) => {
+  const totalTopics = allSections.reduce((sum, section) => sum + (section.topics?.length || 0), 0);
+  return (
   <article className="page">
     <div className="eyebrow">Integration workbook</div>
     <h1>Salesforce Integration Architecture</h1>
     <p className="summary">
       A comprehensive reference for Salesforce integration patterns, mechanisms, and architectural decisions. 
-      Organized into 28 sections covering fundamentals, API contracts, inbound/outbound patterns, middleware, 
+      Organized into {allSections.length} sections covering fundamentals, API contracts, inbound/outbound patterns, middleware, 
       security, data integration, bulk processing, and hands-on capstone projects.
     </p>
     <div className="meta">
-      <span className="chip">365 topics</span>
-      <span className="chip">28 sections</span>
+      <span className="chip">{totalTopics} topics</span>
+      <span className="chip">{allSections.length} sections</span>
       <span className="chip">Read · Practice · Explain</span>
     </div>
     
@@ -513,7 +522,8 @@ const HubContent = ({ allSections, onNavigate }) => (
       ))}
     </div>
   </article>
-);
+  );
+};
 
 export const IntegrationHubPage = withSearch(function IntegrationHubPageInner({ onNavigate }) {
   const [allSections, setAllSections] = useState([]);

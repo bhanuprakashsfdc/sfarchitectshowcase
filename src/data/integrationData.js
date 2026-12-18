@@ -2,7 +2,14 @@ import integrationIndex from './integrations/index.json';
 import integrationSections from './integrations/sections.json';
 
 export const integrationIndexData = integrationIndex;
-export const integrationSectionsData = integrationSections;
+const sectionOrderNumber = (section) => {
+  const match = String(section?.eyebrow || '').match(/Section\s+(\d+)/i)
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER
+}
+
+export const integrationSectionsData = [...integrationSections].sort(
+  (a, b) => sectionOrderNumber(a) - sectionOrderNumber(b)
+);
 
 const sectionCache = new Map();
 
@@ -13,7 +20,7 @@ export async function loadSectionTopics(sectionSlug) {
   
   try {
     const module = await import(`./integrations/by-section/${sectionSlug}.json`);
-    const topics = module.default;
+    const topics = module.default.filter(t => !t.isSectionOverview && t.sectionSlug === sectionSlug);
     // Deduplicate by slug, keeping first occurrence
     const seen = new Set();
     const uniqueTopics = topics.filter(t => {
@@ -21,6 +28,15 @@ export async function loadSectionTopics(sectionSlug) {
       seen.add(t.slug);
       return true;
     });
+    const section = getSectionBySlug(sectionSlug);
+    if (section?.topics?.length) {
+      const orderMap = new Map(section.topics.map((t, index) => [t.slug, index]));
+      uniqueTopics.sort((a, b) => {
+        const ia = orderMap.has(a.slug) ? orderMap.get(a.slug) : Number.MAX_SAFE_INTEGER;
+        const ib = orderMap.has(b.slug) ? orderMap.get(b.slug) : Number.MAX_SAFE_INTEGER;
+        return ia - ib;
+      });
+    }
     sectionCache.set(sectionSlug, uniqueTopics);
     return uniqueTopics;
   } catch (error) {

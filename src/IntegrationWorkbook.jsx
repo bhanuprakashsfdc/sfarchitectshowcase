@@ -1,5 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { INTEGRATION_SECTIONS } from './integrationCurriculum'
+import { INTEGRATION_SECTIONS, getSectionUrl, getTopicUrl, topicSlug } from './integrationCurriculum'
+
+const sectionIdFromHash = (hash) => {
+  const clean = (hash || '').replace(/^#/, '').toLowerCase()
+  if (!clean) return null
+  const normalized = clean.startsWith('integration-') ? clean.slice('integration-'.length) : clean
+  return INTEGRATION_SECTIONS.some((section) => section.id === normalized) ? normalized : null
+}
 
 const IntegrationWorkbook = () => {
   const storageKey = 'wb-reviewed-salesforce-integrations'
@@ -18,6 +25,12 @@ const IntegrationWorkbook = () => {
     }
   })
 
+  const initialSectionId = sectionIdFromHash(window.location.hash) || INTEGRATION_SECTIONS[0]?.id || ''
+  const [activeSectionId, setActiveSectionId] = useState(initialSectionId)
+  const [expandedSections, setExpandedSections] = useState(() => (
+    initialSectionId ? new Set([initialSectionId]) : new Set()
+  ))
+
   useEffect(() => {
     localStorage.setItem(storageKey, JSON.stringify([...reviewed]))
   }, [reviewed])
@@ -26,10 +39,77 @@ const IntegrationWorkbook = () => {
     localStorage.setItem('wb-notes-salesforce-integrations', notes)
   }, [notes])
 
+  const scrollToId = (id, sectionId) => {
+    const target = document.getElementById(id)
+    if (!target) return
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(null, '', `#${id}`)
+    }
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (sectionId) {
+      setActiveSectionId(sectionId)
+    }
+  }
+
+  useEffect(() => {
+    const applyHash = () => {
+      const rawHash = window.location.hash.replace(/^#/, '')
+      if (!rawHash) return
+      const matchedSectionId = sectionIdFromHash(window.location.hash)
+      if (matchedSectionId) {
+        setActiveSectionId(matchedSectionId)
+        setExpandedSections((current) => {
+          if (current.has(matchedSectionId)) return current
+          const next = new Set(current)
+          next.add(matchedSectionId)
+          return next
+        })
+        document.getElementById(`integration-${matchedSectionId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+      document.getElementById(rawHash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
+    applyHash()
+    window.addEventListener('hashchange', applyHash)
+    return () => window.removeEventListener('hashchange', applyHash)
+  }, [])
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined
+    const elements = INTEGRATION_SECTIONS
+      .map((section) => document.getElementById(`integration-${section.id}`))
+      .filter(Boolean)
+    if (!elements.length) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) {
+          const id = visible[0].target.id.replace(/^integration-/, '')
+          setActiveSectionId(id)
+        }
+      },
+      { rootMargin: '-90px 0px -65% 0px', threshold: 0 }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
   const progress = useMemo(
     () => INTEGRATION_SECTIONS.length ? Math.round((reviewed.size / INTEGRATION_SECTIONS.length) * 100) : 0,
     [reviewed]
   )
+
+  const totalTopics = useMemo(
+    () => INTEGRATION_SECTIONS.reduce((total, section) => total + section.topics.length, 0),
+    []
+  )
+
+  const allExpanded = expandedSections.size === INTEGRATION_SECTIONS.length
 
   const toggleReviewed = (id) => {
     setReviewed((current) => {
@@ -40,8 +120,31 @@ const IntegrationWorkbook = () => {
     })
   }
 
-  const scrollToId = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const toggleSection = (sectionId) => {
+    const willExpand = !expandedSections.has(sectionId)
+    setExpandedSections((current) => {
+      const next = new Set(current)
+      if (next.has(sectionId)) next.delete(sectionId)
+      else next.add(sectionId)
+      return next
+    })
+    if (willExpand) {
+      scrollToId(`integration-${sectionId}`, sectionId)
+    }
+  }
+
+  const toggleExpandAll = () => {
+    if (allExpanded) {
+      const fallback = activeSectionId || INTEGRATION_SECTIONS[0]?.id
+      setExpandedSections(fallback ? new Set([fallback]) : new Set())
+    } else {
+      setExpandedSections(new Set(INTEGRATION_SECTIONS.map((section) => section.id)))
+    }
+  }
+
+  const handleAnchorClick = (event, id) => {
+    event.preventDefault()
+    scrollToId(id)
   }
 
   return (
@@ -55,29 +158,88 @@ const IntegrationWorkbook = () => {
       </div>
 
       <div className="wb-layout">
-        <aside className="wb-toc">
+        <aside className="wb-toc" aria-label="Integration workbook navigation">
           <div className="wb-toc-inner">
             <div className="wb-picker">
               <span className="wb-picker-mark">INT</span>
               <span className="wb-picker-text">
                 <span className="wb-picker-name">Salesforce Integrations</span>
-                <span className="wb-picker-meta">Complete learning workbook</span>
+                <span className="wb-picker-meta">{INTEGRATION_SECTIONS.length} sections · {totalTopics} topics</span>
               </span>
             </div>
             <div className="wb-toc-scroll">
-              <h2 className="wb-toc-title">Contents</h2>
+              <div className="wb-toc-header">
+                <h2 className="wb-toc-title">Contents</h2>
+                <button
+                  type="button"
+                  className="wb-toc-expand-all"
+                  onClick={toggleExpandAll}
+                >
+                  {allExpanded ? 'Collapse all' : 'Expand all'}
+                </button>
+              </div>
               <ol className="wb-toc-list">
-                <li><button onClick={() => scrollToId('integration-objectives')}>Learning objectives</button></li>
-                {INTEGRATION_SECTIONS.map((section, index) => (
-                  <li key={section.id}>
-                    <button onClick={() => scrollToId(`integration-${section.id}`)}>
-                      <span className="wb-toc-num">{index + 1}</span>
-                      <span className="wb-toc-label">{section.title}</span>
-                      <span className="wb-toc-count">{section.topics.length}</span>
-                    </button>
-                  </li>
-                ))}
-                <li><button onClick={() => scrollToId('integration-notes')}>My notes</button></li>
+                <li>
+                  <a
+                    className="wb-toc-anchor"
+                    href="#integration-objectives"
+                    onClick={(event) => handleAnchorClick(event, 'integration-objectives')}
+                  >
+                    Learning objectives
+                  </a>
+                </li>
+                {INTEGRATION_SECTIONS.map((section, index) => {
+                  const isExpanded = expandedSections.has(section.id)
+                  const isActive = activeSectionId === section.id
+                  return (
+                    <li key={section.id} className="wb-toc-section-item">
+                      <div className="wb-toc-section-row">
+                        <a
+                          className={`wb-toc-section-link ${isActive ? 'active' : ''}`}
+                          href={getSectionUrl(section.id)}
+                        >
+                          <span className="wb-toc-num">{index + 1}</span>
+                          <span className="wb-toc-label">{section.title}</span>
+                        </a>
+                        <button
+                          type="button"
+                          className="wb-toc-toggle"
+                          aria-expanded={isExpanded}
+                          aria-controls={`wb-toc-topics-${section.id}`}
+                          aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${section.title} topics`}
+                          title={`${isExpanded ? 'Hide' : 'Show'} ${section.topics.length} topic URLs`}
+                          onClick={() => toggleSection(section.id)}
+                        >
+                          <span className="wb-toc-count">{section.topics.length}</span>
+                          <span className="wb-toc-chevron" aria-hidden="true">{isExpanded ? '▾' : '▸'}</span>
+                        </button>
+                      </div>
+                      {isExpanded && (
+                        <ul className="wb-toc-topics" id={`wb-toc-topics-${section.id}`}>
+                          {section.topics.map((topic) => (
+                            <li key={topicSlug(topic)}>
+                              <a
+                                className="wb-toc-topic-link"
+                                href={getTopicUrl(section.id, topic)}
+                              >
+                                {topic}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  )
+                })}
+                <li>
+                  <a
+                    className="wb-toc-anchor"
+                    href="#integration-notes"
+                    onClick={(event) => handleAnchorClick(event, 'integration-notes')}
+                  >
+                    My notes
+                  </a>
+                </li>
               </ol>
             </div>
           </div>
@@ -92,7 +254,7 @@ const IntegrationWorkbook = () => {
             </p>
             <div className="wb-meta">
               <span className="wb-chip">{INTEGRATION_SECTIONS.length} sections</span>
-              <span className="wb-chip">{INTEGRATION_SECTIONS.reduce((total, section) => total + section.topics.length, 0)} learning topics</span>
+              <span className="wb-chip">{totalTopics} learning topics</span>
               <span className="wb-chip">{progress}% reviewed</span>
             </div>
           </header>
@@ -127,7 +289,7 @@ const IntegrationWorkbook = () => {
                 <span className="wb-section-num">{index + 1}</span>
                 <div>
                   <h2 className="wb-section-title">
-                    <a href={`/integrations/${section.id}.html`}>{section.title}</a>
+                    <a href={getSectionUrl(section.id)}>{section.title}</a>
                   </h2>
                   <span className="wb-section-count">{section.topics.length} topics</span>
                 </div>
@@ -144,7 +306,7 @@ const IntegrationWorkbook = () => {
                 {section.topics.map((topic) => (
                   <a
                     className="integration-topic"
-                    href={`/integrations/${section.id}/${topic.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.html`}
+                    href={getTopicUrl(section.id, topic)}
                     key={topic}
                   >
                     <span className="integration-topic-dot" />
