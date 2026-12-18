@@ -1,15 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { INTEGRATION_SECTIONS } from '../src/integrationCurriculum.js'
+import { INTEGRATION_SECTIONS, getSectionUrl, getTopicUrl, topicSlug } from '../src/integrationCurriculum.js'
 
 const outputDir = path.resolve('public/integrations')
 fs.mkdirSync(outputDir, { recursive: true })
-
-const topicSlug = (topic) => String(topic)
-  .toLowerCase()
-  .replace(/&/g, ' and ')
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/^-|-$/g, '')
 
 const sectionTopicMap = new Map(INTEGRATION_SECTIONS.map((section) => [
   section.id,
@@ -348,19 +342,124 @@ const architectFooter = () => `
 </footer>`
 
 const css = `
-:root{--accent:#6c47ff;--accent-hover:#5a3ad6;--accent-soft:#f1edff;--text:#131316;--muted:#64748b;--text-soft:#9394a1;--border:#e6e6ea;--surface:#fafafb;--surface-2:#f7f7f8;--page:#f5f7fb}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--page);line-height:1.6}.app-shell{min-height:100vh}.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;padding:0 1.5rem;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}.topbar-row,.topbar-actions{display:flex;align-items:center}.topbar-row{gap:.75rem}.topbar-actions{gap:.45rem}.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;background:none;border:0}.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700}.brand-name{font-weight:600;font-size:.94rem;color:var(--text)}.topbar-search-btn,.topbar-readiness{height:32px;text-decoration:none;border-radius:7px;font-size:.75rem;font-weight:600}.topbar-search-btn{display:inline-flex;align-items:center;gap:.4rem;padding:0 .55rem;border:1px solid var(--border);background:var(--surface);color:#5e5f6e}.topbar-readiness{display:inline-flex;align-items:center;gap:.3rem;padding:0 .6rem;border:1px solid #d8d0ff;border-radius:999px;background:var(--accent-soft);color:var(--accent)}.topbar-nav{display:flex;align-items:center;gap:.35rem;overflow-x:auto}.topbar-tab{border:0;background:none;color:#5e5f6e;font-size:.84rem;font-weight:600;text-decoration:none;padding:.4rem .6rem;border-radius:6px;white-space:nowrap}.topbar-tab:hover,.topbar-tab.active{color:var(--accent);background:var(--accent-soft)}.layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:28px 24px 60px}.toc{position:sticky;top:76px;height:max-content;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;color:var(--muted)}.toc a{display:block;padding:7px 8px;color:#475569;text-decoration:none;border-radius:7px;font-size:.84rem}.toc a:hover,.toc a.active{background:var(--accent-soft);color:#1d4ed8}.page{background:#fff;border:1px solid var(--border);border-radius:16px;padding:38px;box-shadow:0 8px 30px rgba(15,23,42,.06)}.eyebrow{color:#2563eb;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.page h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:12px 0 16px}.summary{font-size:1.08rem;color:#64748b;margin:0 0 24px}.meta{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:.78rem;color:#64748b}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:24px 0}.topic{display:flex;gap:9px;color:#334155}.topic:before{content:"";flex:0 0 7px;height:7px;margin-top:.65em;border-radius:50%;background:#2563eb}.topic a{color:#334155;text-decoration:none}.topic a:hover{color:#1d4ed8}.study-card{border:1px solid var(--border);border-radius:12px;padding:18px;margin:16px 0}.study-card h2,.practice h2{font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}.study-card ul{margin:8px 0 0;padding-left:20px}.practice{border-left:3px solid #2563eb;background:#eff6ff;border-radius:0 10px 10px 0;padding:16px 18px}.practice li{margin:5px 0}.knowledge{border:1px solid #fde68a;background:#fffbeb;border-radius:12px;padding:16px 18px;margin-top:16px}.knowledge h2{font-size:.9rem;margin:0 0 8px}.flow{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border:1px dashed #cbd5e1;border-radius:10px;overflow-x:auto}.flow span{white-space:nowrap;padding:6px 9px;border-radius:7px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:.82rem}.flow b{color:#94a3b8}.compare-table{width:100%;border-collapse:collapse;margin-top:10px}.compare-table th,.compare-table td{border:1px solid #e6e6ea;padding:10px;text-align:left;vertical-align:top;font-size:.86rem}.compare-table thead th{background:#f7f7f8}.compare-table tbody th{width:170px;color:#1d4ed8}.interview-section{margin-top:24px}.interview-section>h2{font-size:1.15rem;margin:0 0 12px}.qa{border:1px solid #e6e6ea;border-radius:10px;padding:14px 16px;margin:10px 0}.qa h3{font-size:.92rem;margin:0 0 6px}.qa p{margin:0;color:#475569;font-size:.88rem}.related-links{display:flex;flex-wrap:wrap;gap:8px}.related-link{display:inline-block;border:1px solid #dbeafe;border-radius:999px;background:#eff6ff;color:#1d4ed8;text-decoration:none;padding:7px 10px;font-size:.82rem;font-weight:700}.related-link:hover{border-color:#93c5fd}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.actions a,.mark{border:1px solid var(--border);background:#fff;color:#334155;text-decoration:none;border-radius:9px;padding:9px 12px;font-weight:700;font-size:.86rem}.actions a:hover,.mark:hover{border-color:#93c5fd;color:#1d4ed8}.mark.active{background:#2563eb;border-color:#2563eb;color:#fff}.footer{max-width:1120px;margin:0 auto 28px;padding:16px 24px;border-top:1px solid var(--border);display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--text-soft)}.footer-dot{color:var(--border)}.footer a{color:#5e5f6e;text-decoration:none}.footer a:hover{color:var(--accent)}@media(max-width:1080px){.topbar{flex-direction:column;align-items:stretch;gap:.4rem;padding:.55rem 1rem}.topbar-row{justify-content:space-between}.topbar-nav{width:100%}}@media(max-width:760px){.layout{grid-template-columns:1fr;padding:16px}.toc{position:static}.topics{grid-template-columns:1fr}.page{padding:24px}.topbar-search-btn span{display:none}.actions{flex-wrap:wrap}.footer{flex-wrap:wrap}}@media print{.topbar,.toc,.actions,.footer{display:none}.layout{display:block;padding:0}.page{border:0;box-shadow:none}}
+:root{--accent:#6c47ff;--accent-hover:#5a3ad6;--accent-soft:#f1edff;--text:#131316;--muted:#64748b;--text-soft:#9394a1;--border:#e6e6ea;--surface:#fafafb;--surface-2:#f7f7f8;--page:#f5f7fb}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--page);line-height:1.6}.app-shell{min-height:100vh}.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;padding:0 1.5rem;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}.topbar-row,.topbar-actions{display:flex;align-items:center}.topbar-row{gap:.75rem}.topbar-actions{gap:.45rem}.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;background:none;border:0}.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700}.brand-name{font-weight:600;font-size:.94rem;color:var(--text)}.topbar-search-btn,.topbar-readiness{height:32px;text-decoration:none;border-radius:7px;font-size:.75rem;font-weight:600}.topbar-search-btn{display:inline-flex;align-items:center;gap:.4rem;padding:0 .55rem;border:1px solid var(--border);background:var(--surface);color:#5e5f6e}.topbar-readiness{display:inline-flex;align-items:center;gap:.3rem;padding:0 .6rem;border:1px solid #d8d0ff;border-radius:999px;background:var(--accent-soft);color:var(--accent)}.topbar-nav{display:flex;align-items:center;gap:.35rem;overflow-x:auto}.topbar-tab{border:0;background:none;color:#5e5f6e;font-size:.84rem;font-weight:600;text-decoration:none;padding:.4rem .6rem;border-radius:6px;white-space:nowrap}.topbar-tab:hover,.topbar-tab.active{color:var(--accent);background:var(--accent-soft)}.layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;padding:28px 24px 60px}.toc{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow-y:auto;height:max-content;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.toc h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;margin:0;color:var(--muted)}.toc-expand-all{border:1px solid var(--border);background:var(--surface);color:#475569;border-radius:6px;padding:3px 8px;font-family:inherit;font-size:.72rem;font-weight:600;cursor:pointer}.toc-expand-all:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.toc-overview{display:block;padding:7px 9px;margin-bottom:8px;color:#475569;text-decoration:none;border-radius:7px;font-size:.82rem;font-weight:600;background:var(--surface);border:1px solid var(--border)}.toc-overview:hover{background:var(--accent-soft);color:var(--accent);border-color:#d8d0ff}.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}.toc-section-row{display:flex;align-items:center;gap:4px}.toc-section-link{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:6px 8px;color:#475569;text-decoration:none;border-radius:7px;font-size:.83rem;line-height:1.3}.toc-section-link:hover,.toc-section-link.active{background:var(--accent-soft);color:var(--accent);font-weight:600}.toc-num{flex:0 0 auto;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;font-size:.68rem;font-weight:600;color:#64748b}.toc-section-link.active .toc-num{background:var(--accent);border-color:var(--accent);color:#fff}.toc-label{flex:1;min-width:0}.toc-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:var(--muted);border-radius:6px;padding:5px 6px;font-family:inherit;font-size:.72rem;font-weight:600;cursor:pointer}.toc-toggle:hover{background:var(--accent-soft);color:var(--accent)}.toc-chevron{font-size:.7rem;color:var(--text-soft)}.toc-topics{list-style:none;margin:3px 0 6px 14px;padding:0 0 0 10px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:2px}.toc-topics[hidden]{display:none}.toc-topic-link{display:block;padding:4px 8px;color:#475569;text-decoration:none;border-radius:6px;font-size:.78rem;line-height:1.35}.toc-topic-link:hover,.toc-topic-link.active{background:var(--accent-soft);color:#1d4ed8;font-weight:600}.page{background:#fff;border:1px solid var(--border);border-radius:16px;padding:38px;box-shadow:0 8px 30px rgba(15,23,42,.06)}.eyebrow{color:#2563eb;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.page h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:12px 0 16px}.summary{font-size:1.08rem;color:#64748b;margin:0 0 24px}.meta{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:.78rem;color:#64748b}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:24px 0}.topic{display:flex;gap:9px;color:#334155}.topic:before{content:"";flex:0 0 7px;height:7px;margin-top:.65em;border-radius:50%;background:#2563eb}.topic a{color:#334155;text-decoration:none}.topic a:hover{color:#1d4ed8}.study-card{border:1px solid var(--border);border-radius:12px;padding:18px;margin:16px 0}.study-card h2,.practice h2{font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}.study-card ul{margin:8px 0 0;padding-left:20px}.practice{border-left:3px solid #2563eb;background:#eff6ff;border-radius:0 10px 10px 0;padding:16px 18px}.practice li{margin:5px 0}.knowledge{border:1px solid #fde68a;background:#fffbeb;border-radius:12px;padding:16px 18px;margin-top:16px}.knowledge h2{font-size:.9rem;margin:0 0 8px}.flow{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border:1px dashed #cbd5e1;border-radius:10px;overflow-x:auto}.flow span{white-space:nowrap;padding:6px 9px;border-radius:7px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:.82rem}.flow b{color:#94a3b8}.compare-table{width:100%;border-collapse:collapse;margin-top:10px}.compare-table th,.compare-table td{border:1px solid #e6e6ea;padding:10px;text-align:left;vertical-align:top;font-size:.86rem}.compare-table thead th{background:#f7f7f8}.compare-table tbody th{width:170px;color:#1d4ed8}.interview-section{margin-top:24px}.interview-section>h2{font-size:1.15rem;margin:0 0 12px}.qa{border:1px solid #e6e6ea;border-radius:10px;padding:14px 16px;margin:10px 0}.qa h3{font-size:.92rem;margin:0 0 6px}.qa p{margin:0;color:#475569;font-size:.88rem}.related-links{display:flex;flex-wrap:wrap;gap:8px}.related-link{display:inline-block;border:1px solid #dbeafe;border-radius:999px;background:#eff6ff;color:#1d4ed8;text-decoration:none;padding:7px 10px;font-size:.82rem;font-weight:700}.related-link:hover{border-color:#93c5fd}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.actions a,.mark{border:1px solid var(--border);background:#fff;color:#334155;text-decoration:none;border-radius:9px;padding:9px 12px;font-weight:700;font-size:.86rem}.actions a:hover,.mark:hover{border-color:#93c5fd;color:#1d4ed8}.mark.active{background:#2563eb;border-color:#2563eb;color:#fff}.footer{max-width:1120px;margin:0 auto 28px;padding:16px 24px;border-top:1px solid var(--border);display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--text-soft)}.footer-dot{color:var(--border)}.footer a{color:#5e5f6e;text-decoration:none}.footer a:hover{color:var(--accent)}@media(max-width:1080px){.topbar{flex-direction:column;align-items:stretch;gap:.4rem;padding:.55rem 1rem}.topbar-row{justify-content:space-between}.topbar-nav{width:100%}}@media(max-width:760px){.layout{grid-template-columns:1fr;padding:16px}.toc{position:static;max-height:none;overflow:visible}.topics{grid-template-columns:1fr}.page{padding:24px}.topbar-search-btn span{display:none}.actions{flex-wrap:wrap}.footer{flex-wrap:wrap}}@media print{.topbar,.toc,.actions,.footer{display:none}.layout{display:block;padding:0}.page{border:0;box-shadow:none}}
 `
 
-const template = ({ section, index, previous, next, count }) => {
+const buildSidebar = ({ activeSectionId, activeTopicSlug = null }) => {
+  const items = INTEGRATION_SECTIONS.map((item, itemIndex) => {
+    const isCurrentSection = item.id === activeSectionId
+    const sectionTopics = sectionTopicMap.get(item.id) || []
+    const topicLinks = sectionTopics.map((topicItem) => {
+      const isActiveTopic = isCurrentSection && activeTopicSlug === topicItem.slug
+      return `<li><a class="toc-topic-link${isActiveTopic ? ' active' : ''}" href="${getTopicUrl(item.id, topicItem.title)}">${escapeHtml(topicItem.title)}</a></li>`
+    }).join('')
+
+    return `
+      <li class="toc-section">
+        <div class="toc-section-row">
+          <a class="toc-section-link${isCurrentSection ? ' active' : ''}" href="${getSectionUrl(item.id)}">
+            <span class="toc-num">${itemIndex + 1}</span>
+            <span class="toc-label">${escapeHtml(item.title)}</span>
+          </a>
+          <button
+            class="toc-toggle"
+            type="button"
+            aria-expanded="${isCurrentSection ? 'true' : 'false'}"
+            aria-controls="toc-topics-${escapeHtml(item.id)}"
+            aria-label="${isCurrentSection ? 'Collapse' : 'Expand'} ${escapeHtml(item.title)} topics"
+            title="Show ${sectionTopics.length} topic URLs"
+          >
+            <span>${sectionTopics.length}</span>
+            <span class="toc-chevron" aria-hidden="true">${isCurrentSection ? '▾' : '▸'}</span>
+          </button>
+        </div>
+        <ul class="toc-topics" id="toc-topics-${escapeHtml(item.id)}"${isCurrentSection ? '' : ' hidden'}>
+          ${topicLinks}
+        </ul>
+      </li>`
+  }).join('')
+
+  return `
+    <aside class="toc" aria-label="Integration workbook navigation">
+      <div class="toc-head">
+        <h2>Contents · ${INTEGRATION_SECTIONS.length} sections</h2>
+        <button class="toc-expand-all" type="button" data-expand-all="false">Expand all</button>
+      </div>
+      <a class="toc-overview" href="/integrations.html">← All sections overview</a>
+      <ol class="toc-list">
+        ${items}
+      </ol>
+    </aside>`
+}
+
+const buildPageScript = ({ storageKey, dataAttr, defaultSectionId }) => `
+  <script>
+    const storageKey = '${storageKey}';
+    const button = document.querySelector('.mark');
+    let reviewed = new Set();
+    try { reviewed = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
+    const isReviewed = () => reviewed.has(button.dataset.${dataAttr});
+    const render = () => {
+      button.classList.toggle('active', isReviewed());
+      button.textContent = isReviewed() ? '✓ Reviewed' : 'Mark reviewed';
+    };
+    button.addEventListener('click', () => {
+      if (reviewed.has(button.dataset.${dataAttr})) reviewed.delete(button.dataset.${dataAttr});
+      else reviewed.add(button.dataset.${dataAttr});
+      localStorage.setItem(storageKey, JSON.stringify([...reviewed]));
+      render();
+    });
+    render();
+
+    const toc = document.querySelector('.toc');
+    const expandAllBtn = document.querySelector('.toc-expand-all');
+    const toggles = [...document.querySelectorAll('.toc-toggle')];
+    const setExpanded = (btn, expanded) => {
+      const list = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!list) return;
+      btn.setAttribute('aria-expanded', String(expanded));
+      list.hidden = !expanded;
+      const chevron = btn.querySelector('.toc-chevron');
+      if (chevron) chevron.textContent = expanded ? '▾' : '▸';
+    };
+    const syncExpandAllLabel = () => {
+      if (!expandAllBtn) return;
+      const allOpen = toggles.every((btn) => btn.getAttribute('aria-expanded') === 'true');
+      expandAllBtn.dataset.expandAll = String(allOpen);
+      expandAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    };
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setExpanded(btn, btn.getAttribute('aria-expanded') !== 'true');
+        syncExpandAllLabel();
+      });
+    });
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener('click', () => {
+        const shouldOpen = expandAllBtn.dataset.expandAll !== 'true';
+        toggles.forEach((btn) => {
+          const isDefault = btn.getAttribute('aria-controls') === 'toc-topics-${defaultSectionId}';
+          setExpanded(btn, shouldOpen ? true : isDefault);
+        });
+        syncExpandAllLabel();
+      });
+    }
+    syncExpandAllLabel();
+    const activeTarget = toc && (toc.querySelector('.toc-topic-link.active') || toc.querySelector('.toc-section-link.active'));
+    if (toc && activeTarget) {
+      const tocRect = toc.getBoundingClientRect();
+      const targetRect = activeTarget.getBoundingClientRect();
+      if (targetRect.top < tocRect.top + 48 || targetRect.bottom > tocRect.bottom - 24) {
+        toc.scrollTop += (targetRect.top - tocRect.top) - (tocRect.height / 2);
+      }
+    }
+  </script>`
+
+const template = ({ section, index, previous, next }) => {
   const topics = section.topics.map((topic) => {
-    const slug = topicSlug(topic)
-    return `<div class="topic"><a href="/integrations/${section.id}/${slug}.html">${escapeHtml(topic)}</a></div>`
+    return `<div class="topic"><a href="${getTopicUrl(section.id, topic)}">${escapeHtml(topic)}</a></div>`
   }).join('')
   const practice = section.practice.map((item) => `<li>${escapeHtml(item)}</li>`).join('')
-  const toc = INTEGRATION_SECTIONS.map((item, itemIndex) => `
-    <a class="${item.id === section.id ? 'active' : ''}" href="/integrations/${item.id}.html">
-      ${itemIndex + 1}. ${escapeHtml(item.title)}
-    </a>`).join('')
 
   return `<!doctype html>
 <html lang="en">
@@ -373,10 +472,7 @@ const template = ({ section, index, previous, next, count }) => {
 <body class="app-shell">
   ${architectHeader()}
   <main class="layout">
-    <aside class="toc">
-      <h2>Contents · ${count} sections</h2>
-      ${toc}
-    </aside>
+    ${buildSidebar({ activeSectionId: section.id })}
     <article class="page">
       <div class="eyebrow">Integration workbook · Section ${index + 1}</div>
       <h1>${escapeHtml(section.title)}</h1>
@@ -391,31 +487,14 @@ const template = ({ section, index, previous, next, count }) => {
         <ul>${practice}</ul>
       </section>
       <div class="actions">
-        ${previous ? `<a href="/integrations/${previous.id}.html">← ${escapeHtml(previous.title)}</a>` : '<span></span>'}
+        ${previous ? `<a href="${getSectionUrl(previous.id)}">← ${escapeHtml(previous.title)}</a>` : '<span></span>'}
         <button class="mark" type="button" data-section="${escapeHtml(section.id)}">Mark reviewed</button>
-        ${next ? `<a href="/integrations/${next.id}.html">${escapeHtml(next.title)} →</a>` : '<a href="/integrations.html">Finish workbook →</a>'}
+        ${next ? `<a href="${getSectionUrl(next.id)}">${escapeHtml(next.title)} →</a>` : '<a href="/integrations.html">Finish workbook →</a>'}
       </div>
     </article>
   </main>
   ${architectFooter()}
-  <script>
-    const storageKey = 'wb-reviewed-salesforce-integrations';
-    const button = document.querySelector('.mark');
-    let reviewed = new Set();
-    try { reviewed = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
-    const isReviewed = () => reviewed.has(button.dataset.section);
-    const render = () => {
-      button.classList.toggle('active', isReviewed());
-      button.textContent = isReviewed() ? '✓ Reviewed' : 'Mark reviewed';
-    };
-    button.addEventListener('click', () => {
-      if (reviewed.has(button.dataset.section)) reviewed.delete(button.dataset.section);
-      else reviewed.add(button.dataset.section);
-      localStorage.setItem(storageKey, JSON.stringify([...reviewed]));
-      render();
-    });
-    render();
-  </script>
+  ${buildPageScript({ storageKey: 'wb-reviewed-salesforce-integrations', dataAttr: 'section', defaultSectionId: section.id })}
 </body>
 </html>
 `
@@ -433,11 +512,6 @@ INTEGRATION_SECTIONS.forEach((section, index) => {
 })
 
 const topicTemplate = ({ section, sectionIndex, topic, topicIndex, previousTopic, nextTopic }) => {
-  const sectionTopics = sectionTopicMap.get(section.id)
-  const tocTopics = sectionTopics.map((item) => `
-    <a class="${item.slug === topic.slug ? 'active' : ''}" href="/integrations/${section.id}/${item.slug}.html">
-      ${escapeHtml(item.title)}
-    </a>`).join('')
   const profile = topicProfile(topic.title, section)
   const related = relatedTopicsFor(section, topic.title)
   const relatedLinks = related.map((item) => `
@@ -465,11 +539,7 @@ const topicTemplate = ({ section, sectionIndex, topic, topicIndex, previousTopic
 <body class="app-shell">
   ${architectHeader()}
   <main class="layout">
-    <aside class="toc">
-      <h2>${escapeHtml(section.title)}</h2>
-      <a href="/integrations/${section.id}.html">← Section overview</a>
-      ${tocTopics}
-    </aside>
+    ${buildSidebar({ activeSectionId: section.id, activeTopicSlug: topic.slug })}
     <article class="page">
       <div class="eyebrow">Section ${sectionIndex + 1} · Topic ${topicIndex + 1} of ${section.topics.length}</div>
       <h1>${escapeHtml(topic.title)}</h1>
@@ -589,24 +659,7 @@ const topicTemplate = ({ section, sectionIndex, topic, topicIndex, previousTopic
     </article>
   </main>
   ${architectFooter()}
-  <script>
-    const storageKey = 'wb-reviewed-salesforce-integration-topics';
-    const button = document.querySelector('.mark');
-    let reviewed = new Set();
-    try { reviewed = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
-    const isReviewed = () => reviewed.has(button.dataset.topic);
-    const render = () => {
-      button.classList.toggle('active', isReviewed());
-      button.textContent = isReviewed() ? '✓ Reviewed' : 'Mark reviewed';
-    };
-    button.addEventListener('click', () => {
-      if (reviewed.has(button.dataset.topic)) reviewed.delete(button.dataset.topic);
-      else reviewed.add(button.dataset.topic);
-      localStorage.setItem(storageKey, JSON.stringify([...reviewed]));
-      render();
-    });
-    render();
-  </script>
+  ${buildPageScript({ storageKey: 'wb-reviewed-salesforce-integration-topics', dataAttr: 'topic', defaultSectionId: section.id })}
 </body>
 </html>
 `

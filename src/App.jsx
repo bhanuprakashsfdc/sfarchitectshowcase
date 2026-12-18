@@ -37,7 +37,7 @@ const routeToTab = (pathname) => {
   if (route === '/cta-cases.html' || route === '/scenarios.html') return 'scenarios'
   if (route === '/interview.html') return 'interview'
   if (route === '/blog.html' || route.startsWith('/blog/')) return 'blog'
-  if (route === '/integrations.html') return 'integrations'
+  if (route === '/integrations.html' || route === '/integrations' || route === '/integrations/') return 'integrations'
   if (route === '/workbooks.html' || route.startsWith('/workbooks/')) return 'library'
   return 'roadmap'
 }

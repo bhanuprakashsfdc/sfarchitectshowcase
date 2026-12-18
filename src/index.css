@@ -994,6 +994,127 @@ body {
   font-weight: 600;
 }
 
+.wb-toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.6rem 0.5rem;
+}
+
+.wb-toc-header .wb-toc-title {
+  padding: 0;
+}
+
+.wb-toc-expand-all {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 0.15rem 0.45rem;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.wb-toc-expand-all:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.wb-toc-anchor {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.wb-toc-anchor:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.wb-toc-section-row {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.wb-toc-section-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.wb-toc-section-link:hover,
+.wb-toc-section-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.wb-toc-section-link.active .wb-toc-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.wb-toc-list .wb-toc-toggle {
+  flex: 0 0 auto;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 6px;
+}
+
+.wb-toc-chevron {
+  font-size: 0.7rem;
+  color: var(--text-soft);
+}
+
+.wb-toc-topics {
+  list-style: none;
+  margin: 0.15rem 0 0.4rem 1.45rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.wb-toc-topic-link {
+  display: block;
+  padding: 0.28rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.wb-toc-topic-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .wb-pages {
   display: flex;
   flex-direction: column;

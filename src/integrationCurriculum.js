@@ -588,3 +588,13 @@ export const INTEGRATION_SECTIONS = [
     practice: ['Complete a design defense', 'Score each checklist item with evidence']
   }
 ]
+
+export const topicSlug = (topic) => String(topic)
+  .toLowerCase()
+  .replace(/&/g, ' and ')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '')
+
+export const getSectionUrl = (sectionId) => `/integrations/${sectionId}.html`
+
+export const getTopicUrl = (sectionId, topic) => `/integrations/${sectionId}/${topicSlug(topic)}.html`
