@@ -1,0 +1,1358 @@
+[
+  {
+    "id": "platforms-ai-and-agentforce-services",
+    "slug": "platforms/ai-and-agentforce-services",
+    "relPath": "platforms/ai-and-agentforce-services.html",
+    "isSectionOverview": false,
+    "title": "AI and Agentforce services",
+    "summary": "AI and Agentforce services is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 12 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>AI and Agentforce services is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes AI and Agentforce services measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use AI and Agentforce services where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid AI and Agentforce services when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for AI and Agentforce services</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies AI and Agentforce services, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>AI and Agentforce services</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes AI and Agentforce services, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using AI and Agentforce services without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define AI and Agentforce services and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> AI and Agentforce services is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to AI and Agentforce services?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does AI and Agentforce services preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should AI and Agentforce services not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid AI and Agentforce services when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make AI and Agentforce services safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test AI and Agentforce services for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor AI and Agentforce services?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      }
+    ],
+    "prevTopic": {
+      "title": "Data Cloud",
+      "slug": "platforms/data-cloud"
+    },
+    "nextTopic": {
+      "title": "Apex unit testing",
+      "slug": "testing/apex-unit-testing"
+    },
+    "markReviewedKey": "platforms-ai-and-agentforce-services",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-aws-azure-and-google-cloud",
+    "slug": "platforms/aws-azure-and-google-cloud",
+    "relPath": "platforms/aws-azure-and-google-cloud.html",
+    "isSectionOverview": false,
+    "title": "AWS, Azure, and Google Cloud",
+    "summary": "AWS, Azure, and Google Cloud is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 2 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>AWS, Azure, and Google Cloud is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes AWS, Azure, and Google Cloud measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use AWS, Azure, and Google Cloud where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid AWS, Azure, and Google Cloud when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for AWS, Azure, and Google Cloud</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies AWS, Azure, and Google Cloud, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>AWS, Azure, and Google Cloud</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes AWS, Azure, and Google Cloud, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using AWS, Azure, and Google Cloud without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define AWS, Azure, and Google Cloud and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> AWS, Azure, and Google Cloud is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to AWS, Azure, and Google Cloud?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does AWS, Azure, and Google Cloud preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should AWS, Azure, and Google Cloud not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid AWS, Azure, and Google Cloud when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make AWS, Azure, and Google Cloud safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test AWS, Azure, and Google Cloud for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor AWS, Azure, and Google Cloud?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "ERP: SAP, Oracle, and NetSuite",
+      "slug": "platforms/erp-sap-oracle-and-netsuite"
+    },
+    "nextTopic": {
+      "title": "Order management",
+      "slug": "platforms/order-management"
+    },
+    "markReviewedKey": "platforms-aws-azure-and-google-cloud",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-customer-support",
+    "slug": "platforms/customer-support",
+    "relPath": "platforms/customer-support.html",
+    "isSectionOverview": false,
+    "title": "Customer support",
+    "summary": "Customer support is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 10 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Customer support is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Customer support measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Customer support where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Customer support when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Customer support</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Customer support, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Customer support</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Customer support, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Customer support without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Customer support and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Customer support is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Customer support?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Customer support preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Customer support not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Customer support when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Customer support safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Customer support for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Customer support?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      }
+    ],
+    "prevTopic": {
+      "title": "Marketing",
+      "slug": "platforms/marketing"
+    },
+    "nextTopic": {
+      "title": "Data Cloud",
+      "slug": "platforms/data-cloud"
+    },
+    "markReviewedKey": "platforms-customer-support",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-data-cloud",
+    "slug": "platforms/data-cloud",
+    "relPath": "platforms/data-cloud.html",
+    "isSectionOverview": false,
+    "title": "Data Cloud",
+    "summary": "Data Cloud is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 11 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Data Cloud is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Data Cloud measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Data Cloud where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Data Cloud when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Data Cloud</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Data Cloud, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Data Cloud</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Data Cloud, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Data Cloud without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Data Cloud and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Data Cloud is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Data Cloud?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Data Cloud preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Data Cloud not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Data Cloud when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Data Cloud safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Data Cloud for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Data Cloud?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      }
+    ],
+    "prevTopic": {
+      "title": "Customer support",
+      "slug": "platforms/customer-support"
+    },
+    "nextTopic": {
+      "title": "AI and Agentforce services",
+      "slug": "platforms/ai-and-agentforce-services"
+    },
+    "markReviewedKey": "platforms-data-cloud",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-data-warehouses",
+    "slug": "platforms/data-warehouses",
+    "relPath": "platforms/data-warehouses.html",
+    "isSectionOverview": false,
+    "title": "Data warehouses",
+    "summary": "Data warehouses is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 7 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Data warehouses is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Data warehouses measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Data warehouses where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Data warehouses when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Data warehouses</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Data warehouses, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Data warehouses</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Data warehouses, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Data warehouses without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Data warehouses and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Data warehouses is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Data warehouses?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Data warehouses preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Data warehouses not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Data warehouses when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Data warehouses safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Data warehouses for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Data warehouses?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Email and SMS",
+      "slug": "platforms/email-and-sms"
+    },
+    "nextTopic": {
+      "title": "E-commerce",
+      "slug": "platforms/e-commerce"
+    },
+    "markReviewedKey": "platforms-data-warehouses",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-e-commerce",
+    "slug": "platforms/e-commerce",
+    "relPath": "platforms/e-commerce.html",
+    "isSectionOverview": false,
+    "title": "E-commerce",
+    "summary": "E-commerce is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 8 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>E-commerce is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes E-commerce measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use E-commerce where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid E-commerce when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for E-commerce</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies E-commerce, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>E-commerce</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes E-commerce, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using E-commerce without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define E-commerce and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> E-commerce is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to E-commerce?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does E-commerce preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should E-commerce not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid E-commerce when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make E-commerce safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test E-commerce for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor E-commerce?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Data warehouses",
+      "slug": "platforms/data-warehouses"
+    },
+    "nextTopic": {
+      "title": "Marketing",
+      "slug": "platforms/marketing"
+    },
+    "markReviewedKey": "platforms-e-commerce",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-email-and-sms",
+    "slug": "platforms/email-and-sms",
+    "relPath": "platforms/email-and-sms.html",
+    "isSectionOverview": false,
+    "title": "Email and SMS",
+    "summary": "Email and SMS is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 6 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Email and SMS is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Email and SMS measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Email and SMS where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Email and SMS when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Email and SMS</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Email and SMS, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Email and SMS</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Email and SMS, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Email and SMS without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Email and SMS and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Email and SMS is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Email and SMS?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Email and SMS preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Email and SMS not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Email and SMS when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Email and SMS safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Email and SMS for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Email and SMS?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Identity providers",
+      "slug": "platforms/identity-providers"
+    },
+    "nextTopic": {
+      "title": "Data warehouses",
+      "slug": "platforms/data-warehouses"
+    },
+    "markReviewedKey": "platforms-email-and-sms",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-erp-sap-oracle-and-netsuite",
+    "slug": "platforms/erp-sap-oracle-and-netsuite",
+    "relPath": "platforms/erp-sap-oracle-and-netsuite.html",
+    "isSectionOverview": false,
+    "title": "ERP: SAP, Oracle, and NetSuite",
+    "summary": "ERP: SAP, Oracle, and NetSuite is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 1 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>ERP: SAP, Oracle, and NetSuite is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes ERP: SAP, Oracle, and NetSuite measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use ERP: SAP, Oracle, and NetSuite where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid ERP: SAP, Oracle, and NetSuite when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for ERP: SAP, Oracle, and NetSuite</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies ERP: SAP, Oracle, and NetSuite, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>ERP: SAP, Oracle, and NetSuite</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes ERP: SAP, Oracle, and NetSuite, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using ERP: SAP, Oracle, and NetSuite without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define ERP: SAP, Oracle, and NetSuite and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> ERP: SAP, Oracle, and NetSuite is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to ERP: SAP, Oracle, and NetSuite?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does ERP: SAP, Oracle, and NetSuite preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should ERP: SAP, Oracle, and NetSuite not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid ERP: SAP, Oracle, and NetSuite when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make ERP: SAP, Oracle, and NetSuite safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test ERP: SAP, Oracle, and NetSuite for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor ERP: SAP, Oracle, and NetSuite?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Mobile offline synchronization",
+      "slug": "patterns/mobile-offline-synchronization"
+    },
+    "nextTopic": {
+      "title": "AWS, Azure, and Google Cloud",
+      "slug": "platforms/aws-azure-and-google-cloud"
+    },
+    "markReviewedKey": "platforms-erp-sap-oracle-and-netsuite",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-identity-providers",
+    "slug": "platforms/identity-providers",
+    "relPath": "platforms/identity-providers.html",
+    "isSectionOverview": false,
+    "title": "Identity providers",
+    "summary": "Identity providers is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 5 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Identity providers is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Identity providers measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Identity providers where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Identity providers when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Identity providers</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Identity providers, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Identity providers</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Identity providers, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Identity providers without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Identity providers and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Identity providers is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Identity providers?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Identity providers preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Identity providers not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Identity providers when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Identity providers safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Identity providers for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Identity providers?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Payment gateways",
+      "slug": "platforms/payment-gateways"
+    },
+    "nextTopic": {
+      "title": "Email and SMS",
+      "slug": "platforms/email-and-sms"
+    },
+    "markReviewedKey": "platforms-identity-providers",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-marketing",
+    "slug": "platforms/marketing",
+    "relPath": "platforms/marketing.html",
+    "isSectionOverview": false,
+    "title": "Marketing",
+    "summary": "Marketing is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 9 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Marketing is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Marketing measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Marketing where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Marketing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Marketing</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Marketing, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Marketing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Marketing, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Marketing without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Marketing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Marketing is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Marketing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Marketing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Marketing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Marketing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Marketing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Marketing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Marketing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      }
+    ],
+    "prevTopic": {
+      "title": "E-commerce",
+      "slug": "platforms/e-commerce"
+    },
+    "nextTopic": {
+      "title": "Customer support",
+      "slug": "platforms/customer-support"
+    },
+    "markReviewedKey": "platforms-marketing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-order-management",
+    "slug": "platforms/order-management",
+    "relPath": "platforms/order-management.html",
+    "isSectionOverview": false,
+    "title": "Order management",
+    "summary": "Order management is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 3 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Order management is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Order management measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Order management where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Order management when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Order management</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Order management, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Order management</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Order management, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Order management without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/payment-gateways.html\">\n      Payment gateways\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Order management and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Order management is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Order management?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Order management preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Order management not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Order management when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Order management safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Order management for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Order management?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "AWS, Azure, and Google Cloud",
+      "slug": "platforms/aws-azure-and-google-cloud"
+    },
+    "nextTopic": {
+      "title": "Payment gateways",
+      "slug": "platforms/payment-gateways"
+    },
+    "markReviewedKey": "platforms-order-management",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "platforms-payment-gateways",
+    "slug": "platforms/payment-gateways",
+    "relPath": "platforms/payment-gateways.html",
+    "isSectionOverview": false,
+    "title": "Payment gateways",
+    "summary": "Payment gateways is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Common Platform Integrations",
+    "sectionSlug": "platforms",
+    "eyebrow": "Section 13 · Topic 4 of 12",
+    "chips": [
+      "Common Platform Integrations",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Payment gateways is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Payment gateways measurable by defining ownership, expected behavior, limits, security, and failure handling within common platform integrations, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Payment gateways where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Payment gateways when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Payment gateways</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Payment gateways, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Payment gateways</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Payment gateways, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Payment gateways without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/platforms/erp-sap-oracle-and-netsuite.html\">\n      ERP: SAP, Oracle, and NetSuite\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/aws-azure-and-google-cloud.html\">\n      AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/order-management.html\">\n      Order management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/identity-providers.html\">\n      Identity providers\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/email-and-sms.html\">\n      Email and SMS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/data-warehouses.html\">\n      Data warehouses\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/e-commerce.html\">\n      E-commerce\n    </a>\n    <a class=\"related-link\" href=\"/integrations/platforms/marketing.html\">\n      Marketing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Payment gateways and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Payment gateways is a Salesforce integration common platform integrations control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Payment gateways?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Payment gateways preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Payment gateways not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Payment gateways when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Payment gateways safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Payment gateways for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Payment gateways?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Order management",
+      "slug": "platforms/order-management"
+    },
+    "nextTopic": {
+      "title": "Identity providers",
+      "slug": "platforms/identity-providers"
+    },
+    "markReviewedKey": "platforms-payment-gateways",
+    "markReviewedType": "topic"
+  }
+]

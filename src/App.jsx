@@ -6,9 +6,19 @@ import {
   INTERVIEW_CATEGORY_GROUPS,
   normalizeInterviewCategory
 } from './interviewQuestionCategories.js'
-import ArchitectRoadmap from './ArchitectRoadmap.jsx'
-import ArchitectReference from './ArchitectReference.jsx'
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { DELIVERABLE_TEMPLATES } from './journeyTemplates.js'
+import { renderMermaidToSvgHtml } from './MermaidBlock.jsx'
+import MockSimulator, { BoardTimer } from './MockSimulator.jsx'
+import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense } from 'react'
+
+const ArchitectRoadmap = lazy(() => import('./ArchitectRoadmap.jsx'))
+const ArchitectReference = lazy(() => import('./ArchitectReference.jsx'))
+const GlobalSearchModal = lazy(() => import('./GlobalSearchModal.jsx'))
+const Blog = lazy(() => import('./Blog.jsx'))
+const IntegrationWorkbook = lazy(() => import('./IntegrationWorkbook.jsx'))
+const IntegrationTopicPage = lazy(() => import('./IntegrationPages.jsx').then(m => ({ default: m.IntegrationTopicPage })))
+const IntegrationSectionPage = lazy(() => import('./IntegrationPages.jsx').then(m => ({ default: m.IntegrationSectionPage })))
+const IntegrationHubPage = lazy(() => import('./IntegrationPages.jsx').then(m => ({ default: m.IntegrationHubPage })))
 
 const TAB_ROUTES = {
   roadmap: '/roadmap.html',
@@ -17,6 +27,8 @@ const TAB_ROUTES = {
   journey: '/journey.html',
   scenarios: '/cta-cases.html',
   interview: '/interview.html',
+  blog: '/blog.html',
+  integrations: '/integrations.html',
   library: '/workbooks.html'
 }
 
@@ -27,6 +39,8 @@ const routeToTab = (pathname) => {
   if (route === '/journey.html') return 'journey'
   if (route === '/cta-cases.html' || route === '/scenarios.html') return 'scenarios'
   if (route === '/interview.html') return 'interview'
+  if (route === '/blog.html' || route.startsWith('/blog/')) return 'blog'
+  if (route === '/integrations.html' || route === '/integrations' || route === '/integrations/' || route.startsWith('/integrations/')) return 'integrations'
   if (route === '/workbooks.html' || route.startsWith('/workbooks/')) return 'library'
   return 'roadmap'
 }
@@ -45,6 +59,7 @@ const SECTION_ORDER = [
   'System Design, Data & Integrations',
   'Playbooks, Coding & AI',
   'Experience Cloud Architecture',
+  'Cloud Architecture',
   'Discovery & Requirements',
   'Architecture Decisions',
   'Solution Design',
@@ -274,6 +289,7 @@ const App = () => {
   const [query, setQuery] = useState('')
   const [activeTab, setActiveTab] = useState(() => routeToTab(window.location.pathname))
   const [navIntent, setNavIntent] = useState(null)
+  const [searchModalOpen, setSearchModalOpen] = useState(false)
   const librarySearchRef = useRef(null)
   const progress = useArchitectProgress(projects)
 
@@ -298,12 +314,22 @@ const App = () => {
     if (initialPath === '/' || !initialPath.toLowerCase().endsWith('.html')) {
       pushRoute(initialPath === '/' ? '/index.html' : '/index.html', true)
     }
+    // Set initial navIntent for integrations
+    const initialTab = routeToTab(initialPath)
+    if (initialTab === 'integrations') {
+      setNavIntent({ tab: 'integrations', path: initialPath, nonce: Date.now() })
+    }
 
     const onPopState = () => {
-      const tab = routeToTab(window.location.pathname)
+      const pathname = window.location.pathname
+      const tab = routeToTab(pathname)
       setActiveTab(tab)
-      setNavIntent(null)
-      const workbookId = workbookIdFromRoute(window.location.pathname)
+      if (tab === 'integrations') {
+        setNavIntent({ tab: 'integrations', path: pathname, nonce: Date.now() })
+      } else {
+        setNavIntent(null)
+      }
+      const workbookId = workbookIdFromRoute(pathname)
       if (workbookId) {
         const match = projects.find(p => p.id === workbookId || p.id.startsWith(workbookId))
         setSelectedProject(match || null)
@@ -358,6 +384,17 @@ const App = () => {
 
   const navigateTo = useCallback((tab, intent = {}) => {
     const targetTab = tab || 'roadmap'
+    
+    // Handle integration internal navigation (hub, section, and topic paths)
+    if (typeof targetTab === 'string' && (targetTab === '/integrations.html' || targetTab === '/integrations' || targetTab === '/integrations/' || targetTab.startsWith('/integrations/'))) {
+      setSelectedProject(null)
+      setActiveTab('integrations')
+      setNavIntent({ tab: 'integrations', path: targetTab, nonce: Date.now() })
+      pushRoute(targetTab)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    
     if (targetTab === 'library' && intent?.workbookId) {
       const match = projects.find(p => p.id === intent.workbookId || p.id.startsWith(intent.workbookId))
       if (match) {
@@ -394,24 +431,41 @@ const App = () => {
           pushRoute('/index.html')
           window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
-        onSearchTrigger={focusWorkbookSearch}
+        onSearchTrigger={() => setSearchModalOpen(true)}
         activeTab={activeTab}
         setActiveTab={(tab) => {
-          if (tab === 'library') setSelectedProject(null)
-          else setSelectedProject(null)
+          setSelectedProject(null)
           setActiveTab(tab)
-          pushRoute(TAB_ROUTES[tab] || TAB_ROUTES.roadmap)
+          const nextRoute = TAB_ROUTES[tab] || TAB_ROUTES.roadmap
+          setNavIntent({ tab, path: nextRoute, nonce: Date.now() })
+          pushRoute(nextRoute)
           window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
         readinessPercent={progress.summary.overallPercent}
       />
 
+      <Suspense fallback={null}>
+        {searchModalOpen && (
+          <GlobalSearchModal
+            isOpen={searchModalOpen}
+            onClose={() => setSearchModalOpen(false)}
+            projects={projects}
+            onNavigate={navigateTo}
+            onSelectWorkbook={selectProject}
+          />
+        )}
+      </Suspense>
+
       {loading ? (
         <div className="loading">Loading Architect Hub…</div>
       ) : activeTab === 'roadmap' ? (
-        <ArchitectRoadmap progress={progress} onNavigate={navigateTo} />
+        <Suspense fallback={<div className="loading">Loading Roadmap…</div>}>
+          <ArchitectRoadmap progress={progress} onNavigate={navigateTo} />
+        </Suspense>
       ) : activeTab === 'reference' ? (
-        <ArchitectReference initialSection={navIntent?.tab === 'reference' ? navIntent.section : undefined} />
+        <Suspense fallback={<div className="loading">Loading Reference…</div>}>
+          <ArchitectReference initialSection={navIntent?.tab === 'reference' ? navIntent.section : undefined} />
+        </Suspense>
       ) : activeTab === 'interview' ? (
         <InterviewPreparation
           progress={progress}
@@ -432,6 +486,46 @@ const App = () => {
           progress={progress}
           initialSelection={navIntent?.tab === 'patterns' ? navIntent : null}
         />
+      ) : activeTab === 'blog' ? (
+        <Suspense fallback={<div className="loading">Loading Blog…</div>}>
+          <Blog />
+        </Suspense>
+      ) : activeTab === 'integrations' ? (
+        (() => {
+          const path = navIntent?.path || window.location.pathname
+          const isHub = path === '/integrations.html' || path === '/integrations' || path === '/integrations/'
+          const isSection = path.match(/^\/integrations\/([^/]+)\.html$/)
+          const isTopic = path.match(/^\/integrations\/.+\.html$/) && !isSection
+          
+          if (isHub) {
+            return (
+              <Suspense fallback={<div className="loading">Loading Integration Hub…</div>}>
+                <IntegrationHubPage onNavigate={navigateTo} />
+              </Suspense>
+            )
+          }
+          if (isSection) {
+            const sectionSlug = path.match(/^\/integrations\/([^/]+)\.html$/)[1]
+            return (
+              <Suspense fallback={<div className="loading">Loading Integration Section…</div>}>
+                <IntegrationSectionPage slug={sectionSlug} onNavigate={navigateTo} />
+              </Suspense>
+            )
+          }
+          if (isTopic) {
+            const topicSlug = path.replace('/integrations/', '').replace('.html', '')
+            return (
+              <Suspense fallback={<div className="loading">Loading Integration Topic…</div>}>
+                <IntegrationTopicPage slug={topicSlug} onNavigate={navigateTo} />
+              </Suspense>
+            )
+          }
+          return (
+            <Suspense fallback={<div className="loading">Loading Integration Workbook…</div>}>
+              <IntegrationWorkbook />
+            </Suspense>
+          )
+        })()
       ) : selectedProject ? (
         <Workbook
           project={selectedProject}
@@ -459,6 +553,8 @@ const TOP_TABS = [
   { id: 'journey', label: 'Journey' },
   { id: 'scenarios', label: 'CTA Cases' },
   { id: 'interview', label: 'Interview' },
+  { id: 'blog', label: 'Blog' },
+  { id: 'integrations', label: 'Integrations' },
   { id: 'library', label: 'Workbooks' }
 ]
 
@@ -487,12 +583,12 @@ const TopBar = ({ onBrandClick, onSearchTrigger, activeTab, setActiveTab, readin
             type="button"
             className="topbar-search-btn"
             onClick={onSearchTrigger}
-            title="Search architecture workbooks (⌘K)"
+            title="Search everything across the Architect Hub (⌘K)"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M7 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm3.5-1.5L13 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
-            <span className="topbar-search-label">Workbooks</span>
+            <span className="topbar-search-label">Search</span>
             <kbd>⌘K</kbd>
           </button>
           <button
@@ -603,6 +699,7 @@ const Library = ({ projects, availableIds, query, setQuery, searchRef, onSelect 
 }
 
 const ArchitectureJourney = ({ progress, initialPhase }) => {
+  const [copiedDoc, setCopiedDoc] = useState(null)
   const journeyDoneSet = useMemo(
     () => new Set(progress?.state?.journeyDone || []),
     [progress?.state?.journeyDone]
@@ -611,6 +708,15 @@ const ArchitectureJourney = ({ progress, initialPhase }) => {
     () => JOURNEY_PHASES.reduce((acc, p) => acc + p.documents.length, 0),
     []
   )
+
+  const handleCopyTemplate = (docName) => {
+    const tpl = DELIVERABLE_TEMPLATES[docName]
+    if (!tpl) return
+    navigator.clipboard?.writeText(tpl).then(() => {
+      setCopiedDoc(docName)
+      window.setTimeout(() => setCopiedDoc(prev => (prev === docName ? null : prev)), 2000)
+    }).catch(() => {})
+  }
 
   useEffect(() => {
     if (initialPhase) {
@@ -670,13 +776,25 @@ const ArchitectureJourney = ({ progress, initialPhase }) => {
                       <article className={`journey-document ${isDone ? 'is-reviewed' : ''}`} key={document.name}>
                         <div className="journey-doc-top">
                           <h3>{document.name}</h3>
-                          <button
-                            type="button"
-                            className={`review-btn ${isDone ? 'active' : ''}`}
-                            onClick={() => progress?.toggleJourneyDeliverable(key)}
-                          >
-                            {isDone ? '✓ Studied' : 'Mark studied'}
-                          </button>
+                          <div className="journey-doc-actions">
+                            {DELIVERABLE_TEMPLATES[document.name] && (
+                              <button
+                                type="button"
+                                className={`review-btn ${copiedDoc === document.name ? 'active' : ''}`}
+                                onClick={() => handleCopyTemplate(document.name)}
+                                title="Copy ready-to-use Markdown template"
+                              >
+                                {copiedDoc === document.name ? '✓ Copied' : 'Copy Template'}
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              className={`review-btn ${isDone ? 'active' : ''}`}
+                              onClick={() => progress?.toggleJourneyDeliverable(key)}
+                            >
+                              {isDone ? '✓ Studied' : 'Mark studied'}
+                            </button>
+                          </div>
                         </div>
                         <p>{document.detail}</p>
                         <dl className="journey-document-meta">
@@ -692,6 +810,14 @@ const ArchitectureJourney = ({ progress, initialPhase }) => {
                             <p>{document.example}</p>
                           </div>
                         </details>
+                        {DELIVERABLE_TEMPLATES[document.name] && (
+                          <details className="journey-document-details">
+                            <summary>Preview Markdown template</summary>
+                            <div>
+                              <pre className="wb-code"><code>{DELIVERABLE_TEMPLATES[document.name]}</code></pre>
+                            </div>
+                          </details>
+                        )}
                       </article>
                     )
                   })}
@@ -996,6 +1122,7 @@ const InterviewPreparation = ({ progress, initialFilter }) => {
   const [level, setLevel] = useState('All')
   const [category, setCategory] = useState('All')
   const [search, setSearch] = useState('')
+  const [mockOpen, setMockOpen] = useState(false)
 
   useEffect(() => {
     if (!initialFilter) return
@@ -1133,7 +1260,25 @@ const InterviewPreparation = ({ progress, initialFilter }) => {
             Reset
           </button>
         )}
+
+        <button
+          type="button"
+          className="drill-toggle-btn active"
+          onClick={() => setMockOpen(true)}
+        >
+          Start Timed Mock
+        </button>
       </section>
+
+      <Suspense fallback={null}>
+        {mockOpen && (
+          <MockSimulator
+            questions={interviewQuestions}
+            progress={progress}
+            onClose={() => setMockOpen(false)}
+          />
+        )}
+      </Suspense>
 
       <aside className="interview-sample-note">
         Some behavioral and project-narrative answers are illustrative examples for practice. Use the structure and wording as a
@@ -1349,6 +1494,8 @@ const ScenarioPractice = ({ progress, initialCaseId }) => {
         >
           {drillMode ? 'Board Drill Mode: ON (Answers Hidden)' : 'Board Drill Mode: OFF'}
         </button>
+
+        <BoardTimer />
       </section>
 
       <section className="interview-list" aria-label="Scenario questions and model answers">
@@ -1766,6 +1913,7 @@ const renderMarkdown = (content) => {
   let html = ''
   let listType = null
   let inCode = false
+  let codeLang = ''
   let codeLines = []
   let i = 0
 
@@ -1784,10 +1932,16 @@ const renderMarkdown = (content) => {
       closeList()
       if (!inCode) {
         inCode = true
+        codeLang = line.trim().slice(3).trim().toLowerCase()
         codeLines = []
       } else {
-        html += `<pre class="wb-code"><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`
+        if (codeLang === 'mermaid') {
+          html += renderMermaidToSvgHtml(codeLines.join('\n'))
+        } else {
+          html += `<pre class="wb-code"><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`
+        }
         inCode = false
+        codeLang = ''
         codeLines = []
       }
       i += 1

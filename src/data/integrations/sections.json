@@ -1,0 +1,2145 @@
+[
+  {
+    "id": "fundamentals",
+    "slug": "fundamentals",
+    "relPath": "fundamentals.html",
+    "isSectionOverview": true,
+    "title": "Integration Fundamentals",
+    "summary": "Establish ownership, direction, timing, consistency, and architecture constraints.",
+    "eyebrow": "Integration workbook · Section 1",
+    "chips": [
+      "10 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      },
+      {
+        "title": "Coupling, consistency, and failure-cost trade-offs",
+        "slug": "fundamentals/coupling-consistency-and-failure-cost-trade-offs"
+      }
+    ],
+    "prevSection": null,
+    "nextSection": {
+      "title": "API, Web Service, and Contract Basics",
+      "slug": "api-contracts"
+    },
+    "markReviewedKey": "fundamentals",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "api-contracts",
+    "slug": "api-contracts",
+    "relPath": "api-contracts.html",
+    "isSectionOverview": true,
+    "title": "API, Web Service, and Contract Basics",
+    "summary": "Define stable, secure, versioned interfaces before implementation.",
+    "eyebrow": "Integration workbook · Section 2",
+    "chips": [
+      "15 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "REST and SOAP",
+        "slug": "api-contracts/rest-and-soap"
+      },
+      {
+        "title": "HTTP methods and status codes",
+        "slug": "api-contracts/http-methods-and-status-codes"
+      },
+      {
+        "title": "JSON and XML",
+        "slug": "api-contracts/json-and-xml"
+      },
+      {
+        "title": "Authentication and authorization",
+        "slug": "api-contracts/authentication-and-authorization"
+      },
+      {
+        "title": "API versioning",
+        "slug": "api-contracts/api-versioning"
+      },
+      {
+        "title": "Idempotency",
+        "slug": "api-contracts/idempotency"
+      },
+      {
+        "title": "Pagination and filtering",
+        "slug": "api-contracts/pagination-and-filtering"
+      },
+      {
+        "title": "Rate limits and throttling",
+        "slug": "api-contracts/rate-limits-and-throttling"
+      },
+      {
+        "title": "Error handling and correlation IDs",
+        "slug": "api-contracts/error-handling-and-correlation-ids"
+      },
+      {
+        "title": "Contract-first API design",
+        "slug": "api-contracts/contract-first-api-design"
+      },
+      {
+        "title": "OpenAPI and RAML",
+        "slug": "api-contracts/openapi-and-raml"
+      },
+      {
+        "title": "Canonical models and source-to-target mappings",
+        "slug": "api-contracts/canonical-models-and-source-to-target-mappings"
+      },
+      {
+        "title": "Producer and consumer contracts",
+        "slug": "api-contracts/producer-and-consumer-contracts"
+      },
+      {
+        "title": "Backward-compatible schema changes",
+        "slug": "api-contracts/backward-compatible-schema-changes"
+      },
+      {
+        "title": "API discovery, gateway, and endpoint ownership",
+        "slug": "api-contracts/api-discovery-gateway-and-endpoint-ownership"
+      }
+    ],
+    "prevSection": {
+      "title": "Integration Fundamentals",
+      "slug": "fundamentals"
+    },
+    "nextSection": {
+      "title": "Salesforce Inbound Integration APIs",
+      "slug": "inbound"
+    },
+    "markReviewedKey": "api-contracts",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "inbound",
+    "slug": "inbound",
+    "relPath": "inbound.html",
+    "isSectionOverview": true,
+    "title": "Salesforce Inbound Integration APIs",
+    "summary": "Select the correct Salesforce API for volume, relationships, and custom logic.",
+    "eyebrow": "Integration workbook · Section 3",
+    "chips": [
+      "17 topics",
+      "4 practice items"
+    ],
+    "topics": [
+      {
+        "title": "SOAP API",
+        "slug": "inbound/soap-api"
+      },
+      {
+        "title": "REST API",
+        "slug": "inbound/rest-api"
+      },
+      {
+        "title": "Bulk API 1.0 and 2.0",
+        "slug": "inbound/bulk-api-1-0-and-2-0"
+      },
+      {
+        "title": "Composite API",
+        "slug": "inbound/composite-api"
+      },
+      {
+        "title": "Composite Graph API",
+        "slug": "inbound/composite-graph-api"
+      },
+      {
+        "title": "sObject Collections API",
+        "slug": "inbound/sobject-collections-api"
+      },
+      {
+        "title": "GraphQL API",
+        "slug": "inbound/graphql-api"
+      },
+      {
+        "title": "Streaming API",
+        "slug": "inbound/streaming-api"
+      },
+      {
+        "title": "Pub/Sub API",
+        "slug": "inbound/pub-sub-api"
+      },
+      {
+        "title": "Tooling API",
+        "slug": "inbound/tooling-api"
+      },
+      {
+        "title": "Metadata API",
+        "slug": "inbound/metadata-api"
+      },
+      {
+        "title": "Bulk Data Jobs",
+        "slug": "inbound/bulk-data-jobs"
+      },
+      {
+        "title": "Data Cloud Ingestion API",
+        "slug": "inbound/data-cloud-ingestion-api"
+      },
+      {
+        "title": "Apex REST",
+        "slug": "inbound/apex-rest"
+      },
+      {
+        "title": "Apex SOAP",
+        "slug": "inbound/apex-soap"
+      },
+      {
+        "title": "Data Loader",
+        "slug": "inbound/data-loader"
+      },
+      {
+        "title": "Mulesoft for Salesforce",
+        "slug": "inbound/mulesoft-for-salesforce"
+      }
+    ],
+    "prevSection": {
+      "title": "API, Web Service, and Contract Basics",
+      "slug": "api-contracts"
+    },
+    "nextSection": {
+      "title": "Salesforce Outbound Integration",
+      "slug": "outbound"
+    },
+    "markReviewedKey": "inbound",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "outbound",
+    "slug": "outbound",
+    "relPath": "outbound.html",
+    "isSectionOverview": true,
+    "title": "Salesforce Outbound Integration",
+    "summary": "Secure callouts and move remote work outside transaction boundaries.",
+    "eyebrow": "Integration workbook · Section 4",
+    "chips": [
+      "13 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      },
+      {
+        "title": "Scheduled callouts",
+        "slug": "outbound/scheduled-callouts"
+      },
+      {
+        "title": "Trigger-safe integration patterns",
+        "slug": "outbound/trigger-safe-integration-patterns"
+      },
+      {
+        "title": "Gateway and adapter pattern",
+        "slug": "outbound/gateway-and-adapter-pattern"
+      },
+      {
+        "title": "Retry and dead-letter handling",
+        "slug": "outbound/retry-and-dead-letter-handling"
+      }
+    ],
+    "prevSection": {
+      "title": "Salesforce Inbound Integration APIs",
+      "slug": "inbound"
+    },
+    "nextSection": {
+      "title": "Declarative Integration Options",
+      "slug": "declarative"
+    },
+    "markReviewedKey": "outbound",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "declarative",
+    "slug": "declarative",
+    "relPath": "declarative.html",
+    "isSectionOverview": true,
+    "title": "Declarative Integration Options",
+    "summary": "Use low-code safely for supported triggers, workflows, and virtual access.",
+    "eyebrow": "Integration workbook · Section 5",
+    "chips": [
+      "12 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Record-triggered Flow",
+        "slug": "declarative/record-triggered-flow"
+      },
+      {
+        "title": "Schedule-triggered Flow",
+        "slug": "declarative/schedule-triggered-flow"
+      },
+      {
+        "title": "Platform HTTP callout actions",
+        "slug": "declarative/platform-http-callout-actions"
+      },
+      {
+        "title": "External Services",
+        "slug": "declarative/external-services"
+      },
+      {
+        "title": "External Objects",
+        "slug": "declarative/external-objects"
+      },
+      {
+        "title": "Salesforce Connect",
+        "slug": "declarative/salesforce-connect"
+      },
+      {
+        "title": "Outbound Messaging",
+        "slug": "declarative/outbound-messaging"
+      },
+      {
+        "title": "Outbound Messaging limitations",
+        "slug": "declarative/outbound-messaging-limitations"
+      },
+      {
+        "title": "Data Import and Export",
+        "slug": "declarative/data-import-and-export"
+      },
+      {
+        "title": "Process Builder migration",
+        "slug": "declarative/process-builder-migration"
+      },
+      {
+        "title": "Salesforce Functions",
+        "slug": "declarative/salesforce-functions"
+      },
+      {
+        "title": "Heroku Connect",
+        "slug": "declarative/heroku-connect"
+      }
+    ],
+    "prevSection": {
+      "title": "Salesforce Outbound Integration",
+      "slug": "outbound"
+    },
+    "nextSection": {
+      "title": "Platform Events and Change Data Capture",
+      "slug": "events"
+    },
+    "markReviewedKey": "declarative",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "events",
+    "slug": "events",
+    "relPath": "events.html",
+    "isSectionOverview": true,
+    "title": "Platform Events and Change Data Capture",
+    "summary": "Decouple consumers with replayable, observable event delivery.",
+    "eyebrow": "Integration workbook · Section 6",
+    "chips": [
+      "15 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Platform Events",
+        "slug": "events/platform-events"
+      },
+      {
+        "title": "Change Data Capture",
+        "slug": "events/change-data-capture"
+      },
+      {
+        "title": "Publish and subscribe",
+        "slug": "events/publish-and-subscribe"
+      },
+      {
+        "title": "Replay ID",
+        "slug": "events/replay-id"
+      },
+      {
+        "title": "Streaming API versus Platform Events",
+        "slug": "events/streaming-api-versus-platform-events"
+      },
+      {
+        "title": "Event bus limits",
+        "slug": "events/event-bus-limits"
+      },
+      {
+        "title": "Pub/Sub API",
+        "slug": "events/pub-sub-api"
+      },
+      {
+        "title": "Event ordering",
+        "slug": "events/event-ordering"
+      },
+      {
+        "title": "Schema evolution",
+        "slug": "events/schema-evolution"
+      },
+      {
+        "title": "CDC deletion behavior",
+        "slug": "events/cdc-deletion-behavior"
+      },
+      {
+        "title": "Delivery semantics",
+        "slug": "events/delivery-semantics"
+      },
+      {
+        "title": "Duplicate event handling",
+        "slug": "events/duplicate-event-handling"
+      },
+      {
+        "title": "Ordering keys",
+        "slug": "events/ordering-keys"
+      },
+      {
+        "title": "Poison messages",
+        "slug": "events/poison-messages"
+      },
+      {
+        "title": "Dead-letter queues",
+        "slug": "events/dead-letter-queues"
+      }
+    ],
+    "prevSection": {
+      "title": "Declarative Integration Options",
+      "slug": "declarative"
+    },
+    "nextSection": {
+      "title": "Middleware and Enterprise Integration Patterns",
+      "slug": "middleware"
+    },
+    "markReviewedKey": "events",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "middleware",
+    "slug": "middleware",
+    "relPath": "middleware.html",
+    "isSectionOverview": true,
+    "title": "Middleware and Enterprise Integration Patterns",
+    "summary": "Apply proven routing, messaging, recovery, and orchestration patterns.",
+    "eyebrow": "Integration workbook · Section 7",
+    "chips": [
+      "15 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "MuleSoft Anypoint",
+        "slug": "middleware/mulesoft-anypoint"
+      },
+      {
+        "title": "API-led connectivity",
+        "slug": "middleware/api-led-connectivity"
+      },
+      {
+        "title": "Experience, Process, and System APIs",
+        "slug": "middleware/experience-process-and-system-apis"
+      },
+      {
+        "title": "Dell Boomi",
+        "slug": "middleware/dell-boomi"
+      },
+      {
+        "title": "Informatica",
+        "slug": "middleware/informatica"
+      },
+      {
+        "title": "Kafka",
+        "slug": "middleware/kafka"
+      },
+      {
+        "title": "Queues and topics",
+        "slug": "middleware/queues-and-topics"
+      },
+      {
+        "title": "Request-reply",
+        "slug": "middleware/request-reply"
+      },
+      {
+        "title": "Publish-subscribe",
+        "slug": "middleware/publish-subscribe"
+      },
+      {
+        "title": "Content routing",
+        "slug": "middleware/content-routing"
+      },
+      {
+        "title": "Scatter-gather",
+        "slug": "middleware/scatter-gather"
+      },
+      {
+        "title": "Claim-check",
+        "slug": "middleware/claim-check"
+      },
+      {
+        "title": "Circuit breaker",
+        "slug": "middleware/circuit-breaker"
+      },
+      {
+        "title": "Retry and backoff",
+        "slug": "middleware/retry-and-backoff"
+      },
+      {
+        "title": "Saga pattern",
+        "slug": "middleware/saga-pattern"
+      }
+    ],
+    "prevSection": {
+      "title": "Platform Events and Change Data Capture",
+      "slug": "events"
+    },
+    "nextSection": {
+      "title": "Security and Identity",
+      "slug": "security"
+    },
+    "markReviewedKey": "middleware",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "security",
+    "slug": "security",
+    "relPath": "security.html",
+    "isSectionOverview": true,
+    "title": "Security and Identity",
+    "summary": "Secure credentials, users, scopes, certificates, and least-privilege access.",
+    "eyebrow": "Integration workbook · Section 8",
+    "chips": [
+      "17 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      },
+      {
+        "title": "IP restrictions",
+        "slug": "security/ip-restrictions"
+      },
+      {
+        "title": "API scopes",
+        "slug": "security/api-scopes"
+      },
+      {
+        "title": "Least privilege",
+        "slug": "security/least-privilege"
+      },
+      {
+        "title": "Secret rotation",
+        "slug": "security/secret-rotation"
+      },
+      {
+        "title": "Integration users and Permission Sets",
+        "slug": "security/integration-users-and-permission-sets"
+      },
+      {
+        "title": "API-only users",
+        "slug": "security/api-only-users"
+      },
+      {
+        "title": "Refresh tokens and revocation",
+        "slug": "security/refresh-tokens-and-revocation"
+      },
+      {
+        "title": "Sandbox and production credential separation",
+        "slug": "security/sandbox-and-production-credential-separation"
+      }
+    ],
+    "prevSection": {
+      "title": "Middleware and Enterprise Integration Patterns",
+      "slug": "middleware"
+    },
+    "nextSection": {
+      "title": "Data Integration",
+      "slug": "data"
+    },
+    "markReviewedKey": "security",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "data",
+    "slug": "data",
+    "relPath": "data.html",
+    "isSectionOverview": true,
+    "title": "Data Integration",
+    "summary": "Move and reconcile data without losing ownership or referential integrity.",
+    "eyebrow": "Integration workbook · Section 9",
+    "chips": [
+      "13 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      },
+      {
+        "title": "Referential integrity",
+        "slug": "data/referential-integrity"
+      },
+      {
+        "title": "Large-volume migration",
+        "slug": "data/large-volume-migration"
+      },
+      {
+        "title": "Reconciliation",
+        "slug": "data/reconciliation"
+      },
+      {
+        "title": "Retention and soft deletion",
+        "slug": "data/retention-and-soft-deletion"
+      }
+    ],
+    "prevSection": {
+      "title": "Security and Identity",
+      "slug": "security"
+    },
+    "nextSection": {
+      "title": "Bulk and High-Volume Integration",
+      "slug": "bulk"
+    },
+    "markReviewedKey": "data",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "bulk",
+    "slug": "bulk",
+    "relPath": "bulk.html",
+    "isSectionOverview": true,
+    "title": "Bulk and High-Volume Integration",
+    "summary": "Scale throughput while controlling locks, limits, and backpressure.",
+    "eyebrow": "Integration workbook · Section 10",
+    "chips": [
+      "15 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      },
+      {
+        "title": "Backpressure",
+        "slug": "bulk/backpressure"
+      },
+      {
+        "title": "Throttling",
+        "slug": "bulk/throttling"
+      },
+      {
+        "title": "Large payload design",
+        "slug": "bulk/large-payload-design"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "bulk/queue-depth"
+      },
+      {
+        "title": "Partitioning",
+        "slug": "bulk/partitioning"
+      },
+      {
+        "title": "Load testing",
+        "slug": "bulk/load-testing"
+      }
+    ],
+    "prevSection": {
+      "title": "Data Integration",
+      "slug": "data"
+    },
+    "nextSection": {
+      "title": "Integration Reliability and Operations",
+      "slug": "reliability"
+    },
+    "markReviewedKey": "bulk",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "reliability",
+    "slug": "reliability",
+    "relPath": "reliability.html",
+    "isSectionOverview": true,
+    "title": "Integration Reliability and Operations",
+    "summary": "Trace transactions, alert on failures, and recover safely.",
+    "eyebrow": "Integration workbook · Section 11",
+    "chips": [
+      "13 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Correlation and trace IDs",
+        "slug": "reliability/correlation-and-trace-ids"
+      },
+      {
+        "title": "Structured logging",
+        "slug": "reliability/structured-logging"
+      },
+      {
+        "title": "Centralized monitoring",
+        "slug": "reliability/centralized-monitoring"
+      },
+      {
+        "title": "Salesforce debug logs",
+        "slug": "reliability/salesforce-debug-logs"
+      },
+      {
+        "title": "Event Monitoring",
+        "slug": "reliability/event-monitoring"
+      },
+      {
+        "title": "Distributed tracing",
+        "slug": "reliability/distributed-tracing"
+      },
+      {
+        "title": "Dashboards and alerts",
+        "slug": "reliability/dashboards-and-alerts"
+      },
+      {
+        "title": "Health checks",
+        "slug": "reliability/health-checks"
+      },
+      {
+        "title": "Retry policies",
+        "slug": "reliability/retry-policies"
+      },
+      {
+        "title": "Replay and recovery",
+        "slug": "reliability/replay-and-recovery"
+      },
+      {
+        "title": "RPO and RTO",
+        "slug": "reliability/rpo-and-rto"
+      },
+      {
+        "title": "Runbooks",
+        "slug": "reliability/runbooks"
+      },
+      {
+        "title": "Support handoff",
+        "slug": "reliability/support-handoff"
+      }
+    ],
+    "prevSection": {
+      "title": "Bulk and High-Volume Integration",
+      "slug": "bulk"
+    },
+    "nextSection": {
+      "title": "Salesforce-Specific Integration Patterns",
+      "slug": "patterns"
+    },
+    "markReviewedKey": "reliability",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "patterns",
+    "slug": "patterns",
+    "relPath": "patterns.html",
+    "isSectionOverview": true,
+    "title": "Salesforce-Specific Integration Patterns",
+    "summary": "Use Salesforce-native patterns for trigger handoff and distributed consistency.",
+    "eyebrow": "Integration workbook · Section 12",
+    "chips": [
+      "13 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      },
+      {
+        "title": "Inbox pattern",
+        "slug": "patterns/inbox-pattern"
+      },
+      {
+        "title": "Distributed transaction compensation",
+        "slug": "patterns/distributed-transaction-compensation"
+      },
+      {
+        "title": "Materialized integration view",
+        "slug": "patterns/materialized-integration-view"
+      },
+      {
+        "title": "Mobile offline synchronization",
+        "slug": "patterns/mobile-offline-synchronization"
+      }
+    ],
+    "prevSection": {
+      "title": "Integration Reliability and Operations",
+      "slug": "reliability"
+    },
+    "nextSection": {
+      "title": "Common Platform Integrations",
+      "slug": "platforms"
+    },
+    "markReviewedKey": "patterns",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "platforms",
+    "slug": "platforms",
+    "relPath": "platforms.html",
+    "isSectionOverview": true,
+    "title": "Common Platform Integrations",
+    "summary": "Connect Salesforce with enterprise, cloud, industry, and application platforms.",
+    "eyebrow": "Integration workbook · Section 13",
+    "chips": [
+      "12 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "ERP: SAP, Oracle, and NetSuite",
+        "slug": "platforms/erp-sap-oracle-and-netsuite"
+      },
+      {
+        "title": "AWS, Azure, and Google Cloud",
+        "slug": "platforms/aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Order management",
+        "slug": "platforms/order-management"
+      },
+      {
+        "title": "Payment gateways",
+        "slug": "platforms/payment-gateways"
+      },
+      {
+        "title": "Identity providers",
+        "slug": "platforms/identity-providers"
+      },
+      {
+        "title": "Email and SMS",
+        "slug": "platforms/email-and-sms"
+      },
+      {
+        "title": "Data warehouses",
+        "slug": "platforms/data-warehouses"
+      },
+      {
+        "title": "E-commerce",
+        "slug": "platforms/e-commerce"
+      },
+      {
+        "title": "Marketing",
+        "slug": "platforms/marketing"
+      },
+      {
+        "title": "Customer support",
+        "slug": "platforms/customer-support"
+      },
+      {
+        "title": "Data Cloud",
+        "slug": "platforms/data-cloud"
+      },
+      {
+        "title": "AI and Agentforce services",
+        "slug": "platforms/ai-and-agentforce-services"
+      }
+    ],
+    "prevSection": {
+      "title": "Salesforce-Specific Integration Patterns",
+      "slug": "patterns"
+    },
+    "nextSection": {
+      "title": "Testing Integration Solutions",
+      "slug": "testing"
+    },
+    "markReviewedKey": "platforms",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "testing",
+    "slug": "testing",
+    "relPath": "testing.html",
+    "isSectionOverview": true,
+    "title": "Testing Integration Solutions",
+    "summary": "Test contracts, failures, duplicates, limits, and end-to-end behavior.",
+    "eyebrow": "Integration workbook · Section 14",
+    "chips": [
+      "14 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      },
+      {
+        "title": "Load and performance testing",
+        "slug": "testing/load-and-performance-testing"
+      },
+      {
+        "title": "Chaos and resilience testing",
+        "slug": "testing/chaos-and-resilience-testing"
+      },
+      {
+        "title": "Test data ownership and masking",
+        "slug": "testing/test-data-ownership-and-masking"
+      },
+      {
+        "title": "Sandbox synchronization",
+        "slug": "testing/sandbox-synchronization"
+      },
+      {
+        "title": "Poison-message testing",
+        "slug": "testing/poison-message-testing"
+      }
+    ],
+    "prevSection": {
+      "title": "Common Platform Integrations",
+      "slug": "platforms"
+    },
+    "nextSection": {
+      "title": "Integration Governance",
+      "slug": "governance"
+    },
+    "markReviewedKey": "testing",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "governance",
+    "slug": "governance",
+    "relPath": "governance.html",
+    "isSectionOverview": true,
+    "title": "Integration Governance",
+    "summary": "Operate interfaces through standards, ownership, lifecycle, and cost controls.",
+    "eyebrow": "Integration workbook · Section 15",
+    "chips": [
+      "13 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      },
+      {
+        "title": "Vendor lifecycle",
+        "slug": "governance/vendor-lifecycle"
+      },
+      {
+        "title": "Cost management",
+        "slug": "governance/cost-management"
+      },
+      {
+        "title": "Capacity planning",
+        "slug": "governance/capacity-planning"
+      },
+      {
+        "title": "Integration product selection",
+        "slug": "governance/integration-product-selection"
+      }
+    ],
+    "prevSection": {
+      "title": "Testing Integration Solutions",
+      "slug": "testing"
+    },
+    "nextSection": {
+      "title": "Architecture and Interview Scenarios",
+      "slug": "scenarios"
+    },
+    "markReviewedKey": "governance",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "scenarios",
+    "slug": "scenarios",
+    "relPath": "scenarios.html",
+    "isSectionOverview": true,
+    "title": "Architecture and Interview Scenarios",
+    "summary": "Defend design decisions through complete, measurable integration scenarios.",
+    "eyebrow": "Integration workbook · Section 16",
+    "chips": [
+      "14 topics",
+      "3 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      },
+      {
+        "title": "Outage recovery",
+        "slug": "scenarios/outage-recovery"
+      },
+      {
+        "title": "Duplicate replay",
+        "slug": "scenarios/duplicate-replay"
+      },
+      {
+        "title": "Partial failure",
+        "slug": "scenarios/partial-failure"
+      },
+      {
+        "title": "Global residency",
+        "slug": "scenarios/global-residency"
+      },
+      {
+        "title": "HIPAA and PCI-sensitive flows",
+        "slug": "scenarios/hipaa-and-pci-sensitive-flows"
+      }
+    ]
+  },
+  {
+    "id": "salesforce-connect",
+    "slug": "salesforce-connect",
+    "relPath": "salesforce-connect.html",
+    "isSectionOverview": true,
+    "title": "Salesforce Connect and Virtual Data",
+    "summary": "Decide when external data should remain virtual instead of replicated.",
+    "eyebrow": "Integration workbook · Section 17",
+    "chips": [
+      "11 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      },
+      {
+        "title": "External availability and latency",
+        "slug": "salesforce-connect/external-availability-and-latency"
+      },
+      {
+        "title": "Security enforcement",
+        "slug": "salesforce-connect/security-enforcement"
+      }
+    ],
+    "prevSection": {
+      "title": "Architecture and Interview Scenarios",
+      "slug": "scenarios"
+    },
+    "nextSection": {
+      "title": "Network and Connectivity",
+      "slug": "connectivity"
+    },
+    "markReviewedKey": "salesforce-connect",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "connectivity",
+    "slug": "connectivity",
+    "relPath": "connectivity.html",
+    "isSectionOverview": true,
+    "title": "Network and Connectivity",
+    "summary": "Account for private paths, certificates, DNS, firewalls, and hybrid infrastructure.",
+    "eyebrow": "Integration workbook · Section 18",
+    "chips": [
+      "10 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      },
+      {
+        "title": "API proxy topology",
+        "slug": "connectivity/api-proxy-topology"
+      }
+    ],
+    "prevSection": {
+      "title": "Salesforce Connect and Virtual Data",
+      "slug": "salesforce-connect"
+    },
+    "nextSection": {
+      "title": "Data Replication and Synchronization",
+      "slug": "sync"
+    },
+    "markReviewedKey": "connectivity",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "sync",
+    "slug": "sync",
+    "relPath": "sync.html",
+    "isSectionOverview": true,
+    "title": "Data Replication and Synchronization",
+    "summary": "Define replication, conflict resolution, and reconciliation behavior.",
+    "eyebrow": "Integration workbook · Section 19",
+    "chips": [
+      "10 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "CDC versus Streaming versus scheduled replication",
+        "slug": "sync/cdc-versus-streaming-versus-scheduled-replication"
+      },
+      {
+        "title": "Capture limits and retention",
+        "slug": "sync/capture-limits-and-retention"
+      },
+      {
+        "title": "Replication lag",
+        "slug": "sync/replication-lag"
+      },
+      {
+        "title": "Conflict detection",
+        "slug": "sync/conflict-detection"
+      },
+      {
+        "title": "Bidirectional synchronization",
+        "slug": "sync/bidirectional-synchronization"
+      },
+      {
+        "title": "Record locking",
+        "slug": "sync/record-locking"
+      },
+      {
+        "title": "Merge and duplicate handling",
+        "slug": "sync/merge-and-duplicate-handling"
+      },
+      {
+        "title": "Multi-master synchronization",
+        "slug": "sync/multi-master-synchronization"
+      },
+      {
+        "title": "Full and incremental refresh",
+        "slug": "sync/full-and-incremental-refresh"
+      },
+      {
+        "title": "Correction records",
+        "slug": "sync/correction-records"
+      }
+    ],
+    "prevSection": {
+      "title": "Network and Connectivity",
+      "slug": "connectivity"
+    },
+    "nextSection": {
+      "title": "Error Taxonomy and Recovery",
+      "slug": "errors"
+    },
+    "markReviewedKey": "sync",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "errors",
+    "slug": "errors",
+    "relPath": "errors.html",
+    "isSectionOverview": true,
+    "title": "Error Taxonomy and Recovery",
+    "summary": "Separate technical, business, and ambiguous failures for safe recovery.",
+    "eyebrow": "Integration workbook · Section 20",
+    "chips": [
+      "10 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Validation and transformation errors",
+        "slug": "errors/validation-and-transformation-errors"
+      },
+      {
+        "title": "Authentication and authorization failures",
+        "slug": "errors/authentication-and-authorization-failures"
+      },
+      {
+        "title": "Timeouts and ambiguous outcomes",
+        "slug": "errors/timeouts-and-ambiguous-outcomes"
+      },
+      {
+        "title": "Partial success",
+        "slug": "errors/partial-success"
+      },
+      {
+        "title": "Duplicate execution",
+        "slug": "errors/duplicate-execution"
+      },
+      {
+        "title": "Compensation transactions",
+        "slug": "errors/compensation-transactions"
+      },
+      {
+        "title": "Human approval",
+        "slug": "errors/human-approval"
+      },
+      {
+        "title": "Replay and rebroadcast",
+        "slug": "errors/replay-and-rebroadcast"
+      },
+      {
+        "title": "Correction and reversal files",
+        "slug": "errors/correction-and-reversal-files"
+      },
+      {
+        "title": "Business versus technical recovery",
+        "slug": "errors/business-versus-technical-recovery"
+      }
+    ],
+    "prevSection": {
+      "title": "Data Replication and Synchronization",
+      "slug": "sync"
+    },
+    "nextSection": {
+      "title": "Integration Observability",
+      "slug": "observability"
+    },
+    "markReviewedKey": "errors",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "observability",
+    "slug": "observability",
+    "relPath": "observability.html",
+    "isSectionOverview": true,
+    "title": "Integration Observability",
+    "summary": "Measure end-to-end latency, consumption, queue lag, and reconciliation health.",
+    "eyebrow": "Integration workbook · Section 21",
+    "chips": [
+      "11 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      },
+      {
+        "title": "Cost and usage",
+        "slug": "observability/cost-and-usage"
+      },
+      {
+        "title": "Diagnostic exports",
+        "slug": "observability/diagnostic-exports"
+      }
+    ],
+    "prevSection": {
+      "title": "Error Taxonomy and Recovery",
+      "slug": "errors"
+    },
+    "nextSection": {
+      "title": "Resilience and Capacity Planning",
+      "slug": "resilience"
+    },
+    "markReviewedKey": "observability",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "resilience",
+    "slug": "resilience",
+    "relPath": "resilience.html",
+    "isSectionOverview": true,
+    "title": "Resilience and Capacity Planning",
+    "summary": "Protect dependencies and plan capacity for normal and peak operation.",
+    "eyebrow": "Integration workbook · Section 22",
+    "chips": [
+      "12 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Capacity benchmarks",
+        "slug": "resilience/capacity-benchmarks"
+      },
+      {
+        "title": "Spike and burst handling",
+        "slug": "resilience/spike-and-burst-handling"
+      },
+      {
+        "title": "Backoff and jitter",
+        "slug": "resilience/backoff-and-jitter"
+      },
+      {
+        "title": "Retry storms",
+        "slug": "resilience/retry-storms"
+      },
+      {
+        "title": "Bulkhead isolation",
+        "slug": "resilience/bulkhead-isolation"
+      },
+      {
+        "title": "Shared rate-limit budgets",
+        "slug": "resilience/shared-rate-limit-budgets"
+      },
+      {
+        "title": "Queue saturation",
+        "slug": "resilience/queue-saturation"
+      },
+      {
+        "title": "Per-hop timeout budgets",
+        "slug": "resilience/per-hop-timeout-budgets"
+      },
+      {
+        "title": "SLA propagation",
+        "slug": "resilience/sla-propagation"
+      },
+      {
+        "title": "Graceful degradation",
+        "slug": "resilience/graceful-degradation"
+      },
+      {
+        "title": "Disaster recovery",
+        "slug": "resilience/disaster-recovery"
+      },
+      {
+        "title": "Active-passive failover",
+        "slug": "resilience/active-passive-failover"
+      }
+    ],
+    "prevSection": {
+      "title": "Integration Observability",
+      "slug": "observability"
+    },
+    "nextSection": {
+      "title": "Industry and Platform-Specific Integration",
+      "slug": "industry"
+    },
+    "markReviewedKey": "resilience",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "industry",
+    "slug": "industry",
+    "relPath": "industry.html",
+    "isSectionOverview": true,
+    "title": "Industry and Platform-Specific Integration",
+    "summary": "Apply domain controls for regulated, commercial, and AI-driven architectures.",
+    "eyebrow": "Integration workbook · Section 23",
+    "chips": [
+      "11 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      },
+      {
+        "title": "Cloud pub-sub platforms",
+        "slug": "industry/cloud-pub-sub-platforms"
+      },
+      {
+        "title": "Agentforce actions and grounding",
+        "slug": "industry/agentforce-actions-and-grounding"
+      }
+    ],
+    "prevSection": {
+      "title": "Resilience and Capacity Planning",
+      "slug": "resilience"
+    },
+    "nextSection": {
+      "title": "Special Data and Salesforce Constraints",
+      "slug": "salesforce-data"
+    },
+    "markReviewedKey": "industry",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "salesforce-data",
+    "slug": "salesforce-data",
+    "relPath": "salesforce-data.html",
+    "isSectionOverview": true,
+    "title": "Special Data and Salesforce Constraints",
+    "summary": "Handle international formats, Salesforce relationships, and historical data safely.",
+    "eyebrow": "Integration workbook · Section 24",
+    "chips": [
+      "12 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      },
+      {
+        "title": "Person Accounts",
+        "slug": "salesforce-data/person-accounts"
+      },
+      {
+        "title": "Historical and as-of data",
+        "slug": "salesforce-data/historical-and-as-of-data"
+      },
+      {
+        "title": "Merge and deletion behavior",
+        "slug": "salesforce-data/merge-and-deletion-behavior"
+      }
+    ],
+    "prevSection": {
+      "title": "Industry and Platform-Specific Integration",
+      "slug": "industry"
+    },
+    "nextSection": {
+      "title": "Integration Deployment and Cutover",
+      "slug": "deployment"
+    },
+    "markReviewedKey": "salesforce-data",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "deployment",
+    "slug": "deployment",
+    "relPath": "deployment.html",
+    "isSectionOverview": true,
+    "title": "Integration Deployment and Cutover",
+    "summary": "Release interfaces predictably and recover from failed cutovers.",
+    "eyebrow": "Integration workbook · Section 25",
+    "chips": [
+      "12 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      },
+      {
+        "title": "Migration cutover",
+        "slug": "deployment/migration-cutover"
+      },
+      {
+        "title": "Hypercare",
+        "slug": "deployment/hypercare"
+      },
+      {
+        "title": "Credential validation",
+        "slug": "deployment/credential-validation"
+      }
+    ],
+    "prevSection": {
+      "title": "Special Data and Salesforce Constraints",
+      "slug": "salesforce-data"
+    },
+    "nextSection": {
+      "title": "Recommended Learning Sequence",
+      "slug": "learning"
+    },
+    "markReviewedKey": "deployment",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "learning",
+    "slug": "learning",
+    "relPath": "learning.html",
+    "isSectionOverview": true,
+    "title": "Recommended Learning Sequence",
+    "summary": "Progress from foundation through developer, architect, and specialist tracks.",
+    "eyebrow": "Integration workbook · Section 26",
+    "chips": [
+      "10 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      },
+      {
+        "title": "Specialist: Agentforce and AI integration",
+        "slug": "learning/specialist-agentforce-and-ai-integration"
+      }
+    ],
+    "prevSection": {
+      "title": "Integration Deployment and Cutover",
+      "slug": "deployment"
+    },
+    "nextSection": {
+      "title": "Hands-On Capstone Project",
+      "slug": "capstone"
+    },
+    "markReviewedKey": "learning",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "capstone",
+    "slug": "capstone",
+    "relPath": "capstone.html",
+    "isSectionOverview": true,
+    "title": "Hands-On Capstone Project",
+    "summary": "Build an end-to-end order integration with real-time and bulk variants.",
+    "eyebrow": "Integration workbook · Section 27",
+    "chips": [
+      "19 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Customer and product synchronization",
+        "slug": "capstone/customer-and-product-synchronization"
+      },
+      {
+        "title": "External IDs",
+        "slug": "capstone/external-ids"
+      },
+      {
+        "title": "Apex REST or Composite intake",
+        "slug": "capstone/apex-rest-or-composite-intake"
+      },
+      {
+        "title": "Queueable ERP callout",
+        "slug": "capstone/queueable-erp-callout"
+      },
+      {
+        "title": "Platform Event fan-out",
+        "slug": "capstone/platform-event-fan-out"
+      },
+      {
+        "title": "OAuth and Named Credentials",
+        "slug": "capstone/oauth-and-named-credentials"
+      },
+      {
+        "title": "Retry and dead-letter handling",
+        "slug": "capstone/retry-and-dead-letter-handling"
+      },
+      {
+        "title": "Idempotency and duplicate protection",
+        "slug": "capstone/idempotency-and-duplicate-protection"
+      },
+      {
+        "title": "Canonical order model",
+        "slug": "capstone/canonical-order-model"
+      },
+      {
+        "title": "Bidirectional inventory",
+        "slug": "capstone/bidirectional-inventory"
+      },
+      {
+        "title": "Cancellation and refund compensation",
+        "slug": "capstone/cancellation-and-refund-compensation"
+      },
+      {
+        "title": "Correlation and audit logs",
+        "slug": "capstone/correlation-and-audit-logs"
+      },
+      {
+        "title": "Bulk import",
+        "slug": "capstone/bulk-import"
+      },
+      {
+        "title": "Monitoring and reconciliation",
+        "slug": "capstone/monitoring-and-reconciliation"
+      },
+      {
+        "title": "API versioning",
+        "slug": "capstone/api-versioning"
+      },
+      {
+        "title": "Private connectivity or mutual TLS",
+        "slug": "capstone/private-connectivity-or-mutual-tls"
+      },
+      {
+        "title": "Replay and manual correction",
+        "slug": "capstone/replay-and-manual-correction"
+      },
+      {
+        "title": "Cutover and rollback",
+        "slug": "capstone/cutover-and-rollback"
+      },
+      {
+        "title": "Privacy and data residency",
+        "slug": "capstone/privacy-and-data-residency"
+      }
+    ],
+    "prevSection": {
+      "title": "Recommended Learning Sequence",
+      "slug": "learning"
+    },
+    "nextSection": {
+      "title": "Assessment Checklist",
+      "slug": "assessment"
+    },
+    "markReviewedKey": "capstone",
+    "markReviewedType": "section"
+  },
+  {
+    "id": "assessment",
+    "slug": "assessment",
+    "relPath": "assessment.html",
+    "isSectionOverview": true,
+    "title": "Assessment Checklist",
+    "summary": "Use this checklist before claiming integration development or architect readiness.",
+    "eyebrow": "Integration workbook · Section 28",
+    "chips": [
+      "15 topics",
+      "2 practice items"
+    ],
+    "topics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      },
+      {
+        "title": "Build replay and dead-letter recovery",
+        "slug": "assessment/build-replay-and-dead-letter-recovery"
+      },
+      {
+        "title": "Reconcile source and target records",
+        "slug": "assessment/reconcile-source-and-target-records"
+      },
+      {
+        "title": "Document integration contracts",
+        "slug": "assessment/document-integration-contracts"
+      },
+      {
+        "title": "Troubleshoot end to end",
+        "slug": "assessment/troubleshoot-end-to-end"
+      },
+      {
+        "title": "Explain architecture alternatives",
+        "slug": "assessment/explain-architecture-alternatives"
+      },
+      {
+        "title": "Plan cutover, rollback, and hypercare",
+        "slug": "assessment/plan-cutover-rollback-and-hypercare"
+      }
+    ],
+    "prevSection": {
+      "title": "Hands-On Capstone Project",
+      "slug": "capstone"
+    },
+    "nextSection": {
+      "title": "Finish workbook",
+      "slug": "/integrations"
+    },
+    "markReviewedKey": "assessment",
+    "markReviewedType": "section"
+  }
+]

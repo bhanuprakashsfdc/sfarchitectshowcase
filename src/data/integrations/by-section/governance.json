@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "governance-api-design-standards",
+    "slug": "governance/api-design-standards",
+    "relPath": "governance/api-design-standards.html",
+    "isSectionOverview": false,
+    "title": "API design standards",
+    "summary": "API design standards is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 1 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API design standards is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API design standards measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API design standards where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API design standards when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API design standards</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API design standards, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API design standards</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API design standards, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API design standards without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API design standards and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API design standards is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API design standards?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API design standards preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API design standards not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API design standards when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API design standards safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API design standards for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API design standards?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "Poison-message testing",
+      "slug": "testing/poison-message-testing"
+    },
+    "nextTopic": {
+      "title": "Architecture review",
+      "slug": "governance/architecture-review"
+    },
+    "markReviewedKey": "governance-api-design-standards",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-api-review-process",
+    "slug": "governance/api-review-process",
+    "relPath": "governance/api-review-process.html",
+    "isSectionOverview": false,
+    "title": "API review process",
+    "summary": "API review process is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 6 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API review process is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API review process measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API review process where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API review process when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API review process</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API review process, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API review process</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API review process, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API review process without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API review process and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API review process is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API review process?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API review process preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API review process not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API review process when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API review process safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API review process for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API review process?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "Source-system stewardship",
+      "slug": "governance/source-system-stewardship"
+    },
+    "nextTopic": {
+      "title": "Change and release management",
+      "slug": "governance/change-and-release-management"
+    },
+    "markReviewedKey": "governance-api-review-process",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-architecture-review",
+    "slug": "governance/architecture-review",
+    "relPath": "governance/architecture-review.html",
+    "isSectionOverview": false,
+    "title": "Architecture review",
+    "summary": "Architecture review is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 2 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Architecture review is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Architecture review measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Architecture review where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Architecture review when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Architecture review</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Architecture review, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Architecture review</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Architecture review, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Architecture review without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Architecture review and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Architecture review is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Architecture review?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Architecture review preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Architecture review not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Architecture review when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Architecture review safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Architecture review for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Architecture review?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "API design standards",
+      "slug": "governance/api-design-standards"
+    },
+    "nextTopic": {
+      "title": "Integration catalog",
+      "slug": "governance/integration-catalog"
+    },
+    "markReviewedKey": "governance-architecture-review",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-capacity-planning",
+    "slug": "governance/capacity-planning",
+    "relPath": "governance/capacity-planning.html",
+    "isSectionOverview": false,
+    "title": "Capacity planning",
+    "summary": "Capacity planning is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 12 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Capacity planning is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Capacity planning measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Capacity planning where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Capacity planning when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Capacity planning</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Capacity planning, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Capacity planning</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Capacity planning, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Capacity planning without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Capacity planning and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Capacity planning is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Capacity planning?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Capacity planning preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Capacity planning not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Capacity planning when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Capacity planning safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Capacity planning for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Capacity planning?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      }
+    ],
+    "prevTopic": {
+      "title": "Cost management",
+      "slug": "governance/cost-management"
+    },
+    "nextTopic": {
+      "title": "Integration product selection",
+      "slug": "governance/integration-product-selection"
+    },
+    "markReviewedKey": "governance-capacity-planning",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-change-and-release-management",
+    "slug": "governance/change-and-release-management",
+    "relPath": "governance/change-and-release-management.html",
+    "isSectionOverview": false,
+    "title": "Change and release management",
+    "summary": "Change and release management controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 7 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Change and release management controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Integration cutovers involve endpoints, credentials, schemas, data movement, dependent releases, and operational ownership. A release plan is needed to prevent partial activation.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use a formal deployment and cutover plan for new interfaces, contract migrations, credential changes, bulk cutover, or changes in system of record.</p>\n        <p><strong>Do not use when:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use environment-specific configuration</li><li>Validate credentials and certificates before go-live</li><li>Sequence producer, contract, consumer, and data migration</li><li>Define entry/exit and rollback criteria</li><li>Run hypercare reconciliation and support handoff</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A release first deploys Salesforce metadata and disabled feature flags, validates Named Credentials in staging, activates consumers, flips the cutover flag, and reconciles the first control totals.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Change and release management</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>The ERP replacement cutover deploys new endpoints, migrates External Id values, enables CDC consumers, runs smoke tests, and retains the old adapter for 30 days.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Blue/green</th><td>Moves traffic between complete versions with fast rollback.</td></tr>\n    <tr><th>Canary</th><td>Activates a small controlled audience or record set.</td></tr>\n    <tr><th>Big-bang cutover</th><td>Fast but highest rollback and reconciliation risk.</td></tr>\n    <tr><th>Feature flag</th><td>Controls behavior independently of metadata deployment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Deploying secrets outside the approved credential process</li><li>Activating bidirectional sync before conflict rules</li><li>No cutover owner or rollback trigger</li><li>Skipping sandbox contract compatibility</li><li>No post-cutover reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Change and release management and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Change and release management controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Change and release management?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Change and release management preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Change and release management not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Change and release management safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Change and release management for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Change and release management?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "API review process",
+      "slug": "governance/api-review-process"
+    },
+    "nextTopic": {
+      "title": "Privacy and residency",
+      "slug": "governance/privacy-and-residency"
+    },
+    "markReviewedKey": "governance-change-and-release-management",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-consent-and-retention",
+    "slug": "governance/consent-and-retention",
+    "relPath": "governance/consent-and-retention.html",
+    "isSectionOverview": false,
+    "title": "Consent and retention",
+    "summary": "Consent and retention is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 9 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Consent and retention is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Consent and retention measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Consent and retention where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Consent and retention when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Consent and retention</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Consent and retention, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Consent and retention</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Consent and retention, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Consent and retention without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Consent and retention and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Consent and retention is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Consent and retention?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Consent and retention preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Consent and retention not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Consent and retention when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Consent and retention safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Consent and retention for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Consent and retention?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      }
+    ],
+    "prevTopic": {
+      "title": "Privacy and residency",
+      "slug": "governance/privacy-and-residency"
+    },
+    "nextTopic": {
+      "title": "Vendor lifecycle",
+      "slug": "governance/vendor-lifecycle"
+    },
+    "markReviewedKey": "governance-consent-and-retention",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-cost-management",
+    "slug": "governance/cost-management",
+    "relPath": "governance/cost-management.html",
+    "isSectionOverview": false,
+    "title": "Cost management",
+    "summary": "Cost management is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 11 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Cost management is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Cost management measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Cost management where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Cost management when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Cost management</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Cost management, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Cost management</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Cost management, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Cost management without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Cost management and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Cost management is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Cost management?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Cost management preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Cost management not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Cost management when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Cost management safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Cost management for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Cost management?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      }
+    ],
+    "prevTopic": {
+      "title": "Vendor lifecycle",
+      "slug": "governance/vendor-lifecycle"
+    },
+    "nextTopic": {
+      "title": "Capacity planning",
+      "slug": "governance/capacity-planning"
+    },
+    "markReviewedKey": "governance-cost-management",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-domain-ownership",
+    "slug": "governance/domain-ownership",
+    "relPath": "governance/domain-ownership.html",
+    "isSectionOverview": false,
+    "title": "Domain ownership",
+    "summary": "Domain ownership is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 4 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Domain ownership is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Domain ownership measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Domain ownership where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Domain ownership when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Domain ownership</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Domain ownership, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Domain ownership</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Domain ownership, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Domain ownership without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Domain ownership and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Domain ownership is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Domain ownership?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Domain ownership preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Domain ownership not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Domain ownership when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Domain ownership safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Domain ownership for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Domain ownership?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration catalog",
+      "slug": "governance/integration-catalog"
+    },
+    "nextTopic": {
+      "title": "Source-system stewardship",
+      "slug": "governance/source-system-stewardship"
+    },
+    "markReviewedKey": "governance-domain-ownership",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-integration-catalog",
+    "slug": "governance/integration-catalog",
+    "relPath": "governance/integration-catalog.html",
+    "isSectionOverview": false,
+    "title": "Integration catalog",
+    "summary": "Integration catalog is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 3 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Integration catalog is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Integration catalog measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Integration catalog where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Integration catalog when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Integration catalog</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Integration catalog, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Integration catalog</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Integration catalog, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Integration catalog without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Integration catalog and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Integration catalog is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Integration catalog?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Integration catalog preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Integration catalog not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Integration catalog when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Integration catalog safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Integration catalog for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Integration catalog?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "Architecture review",
+      "slug": "governance/architecture-review"
+    },
+    "nextTopic": {
+      "title": "Domain ownership",
+      "slug": "governance/domain-ownership"
+    },
+    "markReviewedKey": "governance-integration-catalog",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-integration-product-selection",
+    "slug": "governance/integration-product-selection",
+    "relPath": "governance/integration-product-selection.html",
+    "isSectionOverview": false,
+    "title": "Integration product selection",
+    "summary": "Integration product selection is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 13 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Integration product selection is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Integration product selection measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Integration product selection where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Integration product selection when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Integration product selection</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Integration product selection, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Integration product selection</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Integration product selection, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Integration product selection without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Integration product selection and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Integration product selection is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Integration product selection?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Integration product selection preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Integration product selection not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Integration product selection when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Integration product selection safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Integration product selection for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Integration product selection?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      }
+    ],
+    "prevTopic": {
+      "title": "Capacity planning",
+      "slug": "governance/capacity-planning"
+    },
+    "nextTopic": {
+      "title": "Salesforce calls ERP synchronously",
+      "slug": "scenarios/salesforce-calls-erp-synchronously"
+    },
+    "markReviewedKey": "governance-integration-product-selection",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-privacy-and-residency",
+    "slug": "governance/privacy-and-residency",
+    "relPath": "governance/privacy-and-residency.html",
+    "isSectionOverview": false,
+    "title": "Privacy and residency",
+    "summary": "Privacy and residency is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 8 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Privacy and residency is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Privacy and residency measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Privacy and residency where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Privacy and residency when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Privacy and residency</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Privacy and residency, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Privacy and residency</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Privacy and residency, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Privacy and residency without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Privacy and residency and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Privacy and residency is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Privacy and residency?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Privacy and residency preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Privacy and residency not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Privacy and residency when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Privacy and residency safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Privacy and residency for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Privacy and residency?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "Change and release management",
+      "slug": "governance/change-and-release-management"
+    },
+    "nextTopic": {
+      "title": "Consent and retention",
+      "slug": "governance/consent-and-retention"
+    },
+    "markReviewedKey": "governance-privacy-and-residency",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-source-system-stewardship",
+    "slug": "governance/source-system-stewardship",
+    "relPath": "governance/source-system-stewardship.html",
+    "isSectionOverview": false,
+    "title": "Source-system stewardship",
+    "summary": "Source-system stewardship is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 5 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Source-system stewardship is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Source-system stewardship measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Source-system stewardship where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Source-system stewardship when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Source-system stewardship</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Source-system stewardship, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Source-system stewardship</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Source-system stewardship, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Source-system stewardship without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/consent-and-retention.html\">\n      Consent and retention\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Source-system stewardship and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Source-system stewardship is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Source-system stewardship?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Source-system stewardship preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Source-system stewardship not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Source-system stewardship when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Source-system stewardship safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Source-system stewardship for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Source-system stewardship?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      },
+      {
+        "title": "Consent and retention",
+        "slug": "governance/consent-and-retention"
+      }
+    ],
+    "prevTopic": {
+      "title": "Domain ownership",
+      "slug": "governance/domain-ownership"
+    },
+    "nextTopic": {
+      "title": "API review process",
+      "slug": "governance/api-review-process"
+    },
+    "markReviewedKey": "governance-source-system-stewardship",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "governance-vendor-lifecycle",
+    "slug": "governance/vendor-lifecycle",
+    "relPath": "governance/vendor-lifecycle.html",
+    "isSectionOverview": false,
+    "title": "Vendor lifecycle",
+    "summary": "Vendor lifecycle is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Governance",
+    "sectionSlug": "governance",
+    "eyebrow": "Section 15 · Topic 10 of 13",
+    "chips": [
+      "Integration Governance",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Vendor lifecycle is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Vendor lifecycle measurable by defining ownership, expected behavior, limits, security, and failure handling within integration governance, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Vendor lifecycle where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Vendor lifecycle when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Vendor lifecycle</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Vendor lifecycle, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Vendor lifecycle</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Vendor lifecycle, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Vendor lifecycle without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/governance/api-design-standards.html\">\n      API design standards\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/architecture-review.html\">\n      Architecture review\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/integration-catalog.html\">\n      Integration catalog\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/domain-ownership.html\">\n      Domain ownership\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/source-system-stewardship.html\">\n      Source-system stewardship\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/api-review-process.html\">\n      API review process\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/change-and-release-management.html\">\n      Change and release management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/governance/privacy-and-residency.html\">\n      Privacy and residency\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Vendor lifecycle and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Vendor lifecycle is a Salesforce integration integration governance control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Vendor lifecycle?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Vendor lifecycle preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Vendor lifecycle not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Vendor lifecycle when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Vendor lifecycle safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Vendor lifecycle for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Vendor lifecycle?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "API design standards",
+        "slug": "governance/api-design-standards"
+      },
+      {
+        "title": "Architecture review",
+        "slug": "governance/architecture-review"
+      },
+      {
+        "title": "Integration catalog",
+        "slug": "governance/integration-catalog"
+      },
+      {
+        "title": "Domain ownership",
+        "slug": "governance/domain-ownership"
+      },
+      {
+        "title": "Source-system stewardship",
+        "slug": "governance/source-system-stewardship"
+      },
+      {
+        "title": "API review process",
+        "slug": "governance/api-review-process"
+      },
+      {
+        "title": "Change and release management",
+        "slug": "governance/change-and-release-management"
+      },
+      {
+        "title": "Privacy and residency",
+        "slug": "governance/privacy-and-residency"
+      }
+    ],
+    "prevTopic": {
+      "title": "Consent and retention",
+      "slug": "governance/consent-and-retention"
+    },
+    "nextTopic": {
+      "title": "Cost management",
+      "slug": "governance/cost-management"
+    },
+    "markReviewedKey": "governance-vendor-lifecycle",
+    "markReviewedType": "topic"
+  }
+]

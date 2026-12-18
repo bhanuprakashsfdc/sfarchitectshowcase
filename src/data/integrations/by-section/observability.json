@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "observability-api-consumption-alerts",
+    "slug": "observability/api-consumption-alerts",
+    "relPath": "observability/api-consumption-alerts.html",
+    "isSectionOverview": false,
+    "title": "API consumption alerts",
+    "summary": "API consumption alerts is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 8 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API consumption alerts is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API consumption alerts measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API consumption alerts where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API consumption alerts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API consumption alerts</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API consumption alerts, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API consumption alerts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API consumption alerts, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API consumption alerts without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API consumption alerts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API consumption alerts is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API consumption alerts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API consumption alerts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API consumption alerts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API consumption alerts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API consumption alerts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API consumption alerts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API consumption alerts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Stuck transaction alerts",
+      "slug": "observability/stuck-transaction-alerts"
+    },
+    "nextTopic": {
+      "title": "Reconciliation exceptions",
+      "slug": "observability/reconciliation-exceptions"
+    },
+    "markReviewedKey": "observability-api-consumption-alerts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-cost-and-usage",
+    "slug": "observability/cost-and-usage",
+    "relPath": "observability/cost-and-usage.html",
+    "isSectionOverview": false,
+    "title": "Cost and usage",
+    "summary": "Cost and usage is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 10 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Cost and usage is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Cost and usage measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Cost and usage where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Cost and usage when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Cost and usage</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Cost and usage, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Cost and usage</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Cost and usage, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Cost and usage without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Cost and usage and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Cost and usage is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Cost and usage?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Cost and usage preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Cost and usage not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Cost and usage when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Cost and usage safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Cost and usage for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Cost and usage?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Reconciliation exceptions",
+      "slug": "observability/reconciliation-exceptions"
+    },
+    "nextTopic": {
+      "title": "Diagnostic exports",
+      "slug": "observability/diagnostic-exports"
+    },
+    "markReviewedKey": "observability-cost-and-usage",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-diagnostic-exports",
+    "slug": "observability/diagnostic-exports",
+    "relPath": "observability/diagnostic-exports.html",
+    "isSectionOverview": false,
+    "title": "Diagnostic exports",
+    "summary": "Diagnostic exports is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 11 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Diagnostic exports is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Diagnostic exports measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Diagnostic exports where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Diagnostic exports when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Diagnostic exports</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Diagnostic exports, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Diagnostic exports</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Diagnostic exports, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Diagnostic exports without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Diagnostic exports and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Diagnostic exports is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Diagnostic exports?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Diagnostic exports preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Diagnostic exports not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Diagnostic exports when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Diagnostic exports safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Diagnostic exports for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Diagnostic exports?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Cost and usage",
+      "slug": "observability/cost-and-usage"
+    },
+    "nextTopic": {
+      "title": "Capacity benchmarks",
+      "slug": "resilience/capacity-benchmarks"
+    },
+    "markReviewedKey": "observability-diagnostic-exports",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-distributed-traces",
+    "slug": "observability/distributed-traces",
+    "relPath": "observability/distributed-traces.html",
+    "isSectionOverview": false,
+    "title": "Distributed traces",
+    "summary": "Distributed traces is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 4 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Distributed traces is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Distributed traces measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Distributed traces where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Distributed traces when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Distributed traces</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Distributed traces, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Distributed traces</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Distributed traces, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Distributed traces without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Distributed traces and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Distributed traces is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Distributed traces?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Distributed traces preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Distributed traces not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Distributed traces when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Distributed traces safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Distributed traces for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Distributed traces?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Platform Event Monitoring",
+      "slug": "observability/platform-event-monitoring"
+    },
+    "nextTopic": {
+      "title": "Queue depth",
+      "slug": "observability/queue-depth"
+    },
+    "markReviewedKey": "observability-distributed-traces",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-integration-log-objects",
+    "slug": "observability/integration-log-objects",
+    "relPath": "observability/integration-log-objects.html",
+    "isSectionOverview": false,
+    "title": "Integration log objects",
+    "summary": "Integration log objects is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 2 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Integration log objects is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Integration log objects measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Integration log objects where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Integration log objects when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Integration log objects</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Integration log objects, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Integration log objects</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Integration log objects, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Integration log objects without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Integration log objects and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Integration log objects is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Integration log objects?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Integration log objects preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Integration log objects not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Integration log objects when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Integration log objects safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Integration log objects for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Integration log objects?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Salesforce audit fields",
+      "slug": "observability/salesforce-audit-fields"
+    },
+    "nextTopic": {
+      "title": "Platform Event Monitoring",
+      "slug": "observability/platform-event-monitoring"
+    },
+    "markReviewedKey": "observability-integration-log-objects",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-platform-event-monitoring",
+    "slug": "observability/platform-event-monitoring",
+    "relPath": "observability/platform-event-monitoring.html",
+    "isSectionOverview": false,
+    "title": "Platform Event Monitoring",
+    "summary": "Platform Event Monitoring communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 3 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Platform Event Monitoring communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Platform Event Monitoring</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Platform Event Monitoring and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Platform Event Monitoring communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Platform Event Monitoring?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Platform Event Monitoring preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Platform Event Monitoring not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Platform Event Monitoring safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Platform Event Monitoring for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Platform Event Monitoring?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration log objects",
+      "slug": "observability/integration-log-objects"
+    },
+    "nextTopic": {
+      "title": "Distributed traces",
+      "slug": "observability/distributed-traces"
+    },
+    "markReviewedKey": "observability-platform-event-monitoring",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-queue-depth",
+    "slug": "observability/queue-depth",
+    "relPath": "observability/queue-depth.html",
+    "isSectionOverview": false,
+    "title": "Queue depth",
+    "summary": "Queue depth communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 5 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Queue depth communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Queue depth</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Queue depth and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Queue depth communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Queue depth?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Queue depth preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Queue depth not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Queue depth safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Queue depth for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Queue depth?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Distributed traces",
+      "slug": "observability/distributed-traces"
+    },
+    "nextTopic": {
+      "title": "Replay lag",
+      "slug": "observability/replay-lag"
+    },
+    "markReviewedKey": "observability-queue-depth",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-reconciliation-exceptions",
+    "slug": "observability/reconciliation-exceptions",
+    "relPath": "observability/reconciliation-exceptions.html",
+    "isSectionOverview": false,
+    "title": "Reconciliation exceptions",
+    "summary": "Reconciliation exceptions is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 9 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Reconciliation exceptions is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Reconciliation exceptions measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Reconciliation exceptions where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Reconciliation exceptions when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Reconciliation exceptions</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Reconciliation exceptions, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Reconciliation exceptions</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Reconciliation exceptions, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Reconciliation exceptions without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Reconciliation exceptions and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Reconciliation exceptions is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Reconciliation exceptions?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Reconciliation exceptions preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Reconciliation exceptions not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Reconciliation exceptions when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Reconciliation exceptions safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Reconciliation exceptions for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Reconciliation exceptions?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      }
+    ],
+    "prevTopic": {
+      "title": "API consumption alerts",
+      "slug": "observability/api-consumption-alerts"
+    },
+    "nextTopic": {
+      "title": "Cost and usage",
+      "slug": "observability/cost-and-usage"
+    },
+    "markReviewedKey": "observability-reconciliation-exceptions",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-replay-lag",
+    "slug": "observability/replay-lag",
+    "relPath": "observability/replay-lag.html",
+    "isSectionOverview": false,
+    "title": "Replay lag",
+    "summary": "Replay lag makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 6 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Replay lag makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Replay lag</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Replay lag and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Replay lag makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Replay lag?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Replay lag preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Replay lag not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Replay lag safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Replay lag for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Replay lag?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Queue depth",
+      "slug": "observability/queue-depth"
+    },
+    "nextTopic": {
+      "title": "Stuck transaction alerts",
+      "slug": "observability/stuck-transaction-alerts"
+    },
+    "markReviewedKey": "observability-replay-lag",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-salesforce-audit-fields",
+    "slug": "observability/salesforce-audit-fields",
+    "relPath": "observability/salesforce-audit-fields.html",
+    "isSectionOverview": false,
+    "title": "Salesforce audit fields",
+    "summary": "Salesforce audit fields is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 1 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Salesforce audit fields is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Salesforce audit fields measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Salesforce audit fields where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Salesforce audit fields when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Salesforce audit fields</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Salesforce audit fields, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Salesforce audit fields</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Salesforce audit fields, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Salesforce audit fields without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/stuck-transaction-alerts.html\">\n      Stuck transaction alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Salesforce audit fields and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Salesforce audit fields is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Salesforce audit fields?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Salesforce audit fields preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Salesforce audit fields not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Salesforce audit fields when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Salesforce audit fields safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Salesforce audit fields for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Salesforce audit fields?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "Stuck transaction alerts",
+        "slug": "observability/stuck-transaction-alerts"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Business versus technical recovery",
+      "slug": "errors/business-versus-technical-recovery"
+    },
+    "nextTopic": {
+      "title": "Integration log objects",
+      "slug": "observability/integration-log-objects"
+    },
+    "markReviewedKey": "observability-salesforce-audit-fields",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "observability-stuck-transaction-alerts",
+    "slug": "observability/stuck-transaction-alerts",
+    "relPath": "observability/stuck-transaction-alerts.html",
+    "isSectionOverview": false,
+    "title": "Stuck transaction alerts",
+    "summary": "Stuck transaction alerts is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Observability",
+    "sectionSlug": "observability",
+    "eyebrow": "Section 21 · Topic 7 of 11",
+    "chips": [
+      "Integration Observability",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Stuck transaction alerts is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Stuck transaction alerts measurable by defining ownership, expected behavior, limits, security, and failure handling within integration observability, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Stuck transaction alerts where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Stuck transaction alerts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Stuck transaction alerts</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Stuck transaction alerts, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Stuck transaction alerts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Stuck transaction alerts, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Stuck transaction alerts without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/observability/salesforce-audit-fields.html\">\n      Salesforce audit fields\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/integration-log-objects.html\">\n      Integration log objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/platform-event-monitoring.html\">\n      Platform Event Monitoring\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/distributed-traces.html\">\n      Distributed traces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/queue-depth.html\">\n      Queue depth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/replay-lag.html\">\n      Replay lag\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/api-consumption-alerts.html\">\n      API consumption alerts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/observability/reconciliation-exceptions.html\">\n      Reconciliation exceptions\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Stuck transaction alerts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Stuck transaction alerts is a Salesforce integration integration observability control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Stuck transaction alerts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Stuck transaction alerts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Stuck transaction alerts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Stuck transaction alerts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Stuck transaction alerts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Stuck transaction alerts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Stuck transaction alerts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce audit fields",
+        "slug": "observability/salesforce-audit-fields"
+      },
+      {
+        "title": "Integration log objects",
+        "slug": "observability/integration-log-objects"
+      },
+      {
+        "title": "Platform Event Monitoring",
+        "slug": "observability/platform-event-monitoring"
+      },
+      {
+        "title": "Distributed traces",
+        "slug": "observability/distributed-traces"
+      },
+      {
+        "title": "Queue depth",
+        "slug": "observability/queue-depth"
+      },
+      {
+        "title": "Replay lag",
+        "slug": "observability/replay-lag"
+      },
+      {
+        "title": "API consumption alerts",
+        "slug": "observability/api-consumption-alerts"
+      },
+      {
+        "title": "Reconciliation exceptions",
+        "slug": "observability/reconciliation-exceptions"
+      }
+    ],
+    "prevTopic": {
+      "title": "Replay lag",
+      "slug": "observability/replay-lag"
+    },
+    "nextTopic": {
+      "title": "API consumption alerts",
+      "slug": "observability/api-consumption-alerts"
+    },
+    "markReviewedKey": "observability-stuck-transaction-alerts",
+    "markReviewedType": "topic"
+  }
+]

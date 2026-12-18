@@ -1,0 +1,1584 @@
+[
+  {
+    "id": "scenarios-duplicate-replay",
+    "slug": "scenarios/duplicate-replay",
+    "relPath": "scenarios/duplicate-replay.html",
+    "isSectionOverview": false,
+    "title": "Duplicate replay",
+    "summary": "Duplicate replay makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 11 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Duplicate replay makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Duplicate replay</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Duplicate replay and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Duplicate replay makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Duplicate replay?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Duplicate replay preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Duplicate replay not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Duplicate replay safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Duplicate replay for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Duplicate replay?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      }
+    ],
+    "prevTopic": {
+      "title": "Outage recovery",
+      "slug": "scenarios/outage-recovery"
+    },
+    "nextTopic": {
+      "title": "Partial failure",
+      "slug": "scenarios/partial-failure"
+    },
+    "markReviewedKey": "scenarios-duplicate-replay",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-erp-publishes-events",
+    "slug": "scenarios/erp-publishes-events",
+    "relPath": "scenarios/erp-publishes-events.html",
+    "isSectionOverview": false,
+    "title": "ERP publishes events",
+    "summary": "ERP publishes events is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 2 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>ERP publishes events is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes ERP publishes events measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use ERP publishes events where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid ERP publishes events when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for ERP publishes events</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies ERP publishes events, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>ERP publishes events</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes ERP publishes events, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using ERP publishes events without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define ERP publishes events and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> ERP publishes events is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to ERP publishes events?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does ERP publishes events preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should ERP publishes events not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid ERP publishes events when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make ERP publishes events safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test ERP publishes events for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor ERP publishes events?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Salesforce calls ERP synchronously",
+      "slug": "scenarios/salesforce-calls-erp-synchronously"
+    },
+    "nextTopic": {
+      "title": "Real-time order creation",
+      "slug": "scenarios/real-time-order-creation"
+    },
+    "markReviewedKey": "scenarios-erp-publishes-events",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-external-inventory",
+    "slug": "scenarios/external-inventory",
+    "relPath": "scenarios/external-inventory.html",
+    "isSectionOverview": false,
+    "title": "External inventory",
+    "summary": "External inventory is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 6 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>External inventory is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes External inventory measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use External inventory where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid External inventory when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for External inventory</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies External inventory, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>External inventory</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes External inventory, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using External inventory without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define External inventory and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> External inventory is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to External inventory?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does External inventory preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should External inventory not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid External inventory when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make External inventory safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test External inventory for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor External inventory?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Mobile integration",
+      "slug": "scenarios/mobile-integration"
+    },
+    "nextTopic": {
+      "title": "Payment integration",
+      "slug": "scenarios/payment-integration"
+    },
+    "markReviewedKey": "scenarios-external-inventory",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-global-residency",
+    "slug": "scenarios/global-residency",
+    "relPath": "scenarios/global-residency.html",
+    "isSectionOverview": false,
+    "title": "Global residency",
+    "summary": "Global residency is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 13 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Global residency is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Global residency measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Global residency where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Global residency when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Global residency</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Global residency, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Global residency</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Global residency, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Global residency without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Global residency and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Global residency is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Global residency?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Global residency preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Global residency not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Global residency when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Global residency safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Global residency for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Global residency?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      }
+    ],
+    "prevTopic": {
+      "title": "Partial failure",
+      "slug": "scenarios/partial-failure"
+    },
+    "nextTopic": {
+      "title": "HIPAA and PCI-sensitive flows",
+      "slug": "scenarios/hipaa-and-pci-sensitive-flows"
+    },
+    "markReviewedKey": "scenarios-global-residency",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-hipaa-and-pci-sensitive-flows",
+    "slug": "scenarios/hipaa-and-pci-sensitive-flows",
+    "relPath": "scenarios/hipaa-and-pci-sensitive-flows.html",
+    "isSectionOverview": false,
+    "title": "HIPAA and PCI-sensitive flows",
+    "summary": "HIPAA and PCI-sensitive flows is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 14 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>HIPAA and PCI-sensitive flows is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes HIPAA and PCI-sensitive flows measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use HIPAA and PCI-sensitive flows where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid HIPAA and PCI-sensitive flows when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for HIPAA and PCI-sensitive flows</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies HIPAA and PCI-sensitive flows, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>HIPAA and PCI-sensitive flows</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes HIPAA and PCI-sensitive flows, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using HIPAA and PCI-sensitive flows without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define HIPAA and PCI-sensitive flows and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> HIPAA and PCI-sensitive flows is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to HIPAA and PCI-sensitive flows?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does HIPAA and PCI-sensitive flows preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should HIPAA and PCI-sensitive flows not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid HIPAA and PCI-sensitive flows when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make HIPAA and PCI-sensitive flows safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test HIPAA and PCI-sensitive flows for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor HIPAA and PCI-sensitive flows?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      }
+    ],
+    "prevTopic": {
+      "title": "Global residency",
+      "slug": "scenarios/global-residency"
+    },
+    "nextTopic": {
+      "title": "Salesforce Connect",
+      "slug": "salesforce-connect/salesforce-connect"
+    },
+    "markReviewedKey": "scenarios-hipaa-and-pci-sensitive-flows",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-mobile-integration",
+    "slug": "scenarios/mobile-integration",
+    "relPath": "scenarios/mobile-integration.html",
+    "isSectionOverview": false,
+    "title": "Mobile integration",
+    "summary": "Mobile integration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 5 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Mobile integration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Mobile integration measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Mobile integration where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Mobile integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Mobile integration</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Mobile integration, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Mobile integration</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Mobile integration, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Mobile integration without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Mobile integration and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Mobile integration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Mobile integration?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Mobile integration preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Mobile integration not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Mobile integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Mobile integration safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Mobile integration for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Mobile integration?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Nightly migration",
+      "slug": "scenarios/nightly-migration"
+    },
+    "nextTopic": {
+      "title": "External inventory",
+      "slug": "scenarios/external-inventory"
+    },
+    "markReviewedKey": "scenarios-mobile-integration",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-multi-consumer-notification",
+    "slug": "scenarios/multi-consumer-notification",
+    "relPath": "scenarios/multi-consumer-notification.html",
+    "isSectionOverview": false,
+    "title": "Multi-consumer notification",
+    "summary": "Multi-consumer notification is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 8 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Multi-consumer notification is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Multi-consumer notification measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Multi-consumer notification where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Multi-consumer notification when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Multi-consumer notification</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Multi-consumer notification, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Multi-consumer notification</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Multi-consumer notification, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Multi-consumer notification without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Multi-consumer notification and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Multi-consumer notification is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Multi-consumer notification?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Multi-consumer notification preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Multi-consumer notification not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Multi-consumer notification when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Multi-consumer notification safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Multi-consumer notification for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Multi-consumer notification?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Payment integration",
+      "slug": "scenarios/payment-integration"
+    },
+    "nextTopic": {
+      "title": "System-of-record conflicts",
+      "slug": "scenarios/system-of-record-conflicts"
+    },
+    "markReviewedKey": "scenarios-multi-consumer-notification",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-nightly-migration",
+    "slug": "scenarios/nightly-migration",
+    "relPath": "scenarios/nightly-migration.html",
+    "isSectionOverview": false,
+    "title": "Nightly migration",
+    "summary": "Nightly migration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 4 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Nightly migration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Nightly migration measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Nightly migration where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Nightly migration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Nightly migration</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Nightly migration, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Nightly migration</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Nightly migration, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Nightly migration without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Nightly migration and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Nightly migration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Nightly migration?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Nightly migration preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Nightly migration not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Nightly migration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Nightly migration safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Nightly migration for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Nightly migration?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Real-time order creation",
+      "slug": "scenarios/real-time-order-creation"
+    },
+    "nextTopic": {
+      "title": "Mobile integration",
+      "slug": "scenarios/mobile-integration"
+    },
+    "markReviewedKey": "scenarios-nightly-migration",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-outage-recovery",
+    "slug": "scenarios/outage-recovery",
+    "relPath": "scenarios/outage-recovery.html",
+    "isSectionOverview": false,
+    "title": "Outage recovery",
+    "summary": "Outage recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 10 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Outage recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Outage recovery</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Outage recovery and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Outage recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Outage recovery?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Outage recovery preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Outage recovery not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Outage recovery safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Outage recovery for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Outage recovery?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      }
+    ],
+    "prevTopic": {
+      "title": "System-of-record conflicts",
+      "slug": "scenarios/system-of-record-conflicts"
+    },
+    "nextTopic": {
+      "title": "Duplicate replay",
+      "slug": "scenarios/duplicate-replay"
+    },
+    "markReviewedKey": "scenarios-outage-recovery",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-partial-failure",
+    "slug": "scenarios/partial-failure",
+    "relPath": "scenarios/partial-failure.html",
+    "isSectionOverview": false,
+    "title": "Partial failure",
+    "summary": "Partial failure is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 12 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Partial failure is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Partial failure measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Partial failure where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Partial failure when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Partial failure</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Partial failure, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Partial failure</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Partial failure, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Partial failure without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Partial failure and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Partial failure is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Partial failure?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Partial failure preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Partial failure not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Partial failure when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Partial failure safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Partial failure for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Partial failure?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      }
+    ],
+    "prevTopic": {
+      "title": "Duplicate replay",
+      "slug": "scenarios/duplicate-replay"
+    },
+    "nextTopic": {
+      "title": "Global residency",
+      "slug": "scenarios/global-residency"
+    },
+    "markReviewedKey": "scenarios-partial-failure",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-payment-integration",
+    "slug": "scenarios/payment-integration",
+    "relPath": "scenarios/payment-integration.html",
+    "isSectionOverview": false,
+    "title": "Payment integration",
+    "summary": "Payment integration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 7 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Payment integration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Payment integration measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Payment integration where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Payment integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Payment integration</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Payment integration, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Payment integration</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Payment integration, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Payment integration without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Payment integration and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Payment integration is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Payment integration?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Payment integration preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Payment integration not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Payment integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Payment integration safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Payment integration for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Payment integration?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "External inventory",
+      "slug": "scenarios/external-inventory"
+    },
+    "nextTopic": {
+      "title": "Multi-consumer notification",
+      "slug": "scenarios/multi-consumer-notification"
+    },
+    "markReviewedKey": "scenarios-payment-integration",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-real-time-order-creation",
+    "slug": "scenarios/real-time-order-creation",
+    "relPath": "scenarios/real-time-order-creation.html",
+    "isSectionOverview": false,
+    "title": "Real-time order creation",
+    "summary": "Real-time order creation is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 3 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Real-time order creation is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Real-time order creation measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Real-time order creation where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Real-time order creation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Real-time order creation</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Real-time order creation, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Real-time order creation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Real-time order creation, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Real-time order creation without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Real-time order creation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Real-time order creation is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Real-time order creation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Real-time order creation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Real-time order creation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Real-time order creation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Real-time order creation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Real-time order creation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Real-time order creation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "ERP publishes events",
+      "slug": "scenarios/erp-publishes-events"
+    },
+    "nextTopic": {
+      "title": "Nightly migration",
+      "slug": "scenarios/nightly-migration"
+    },
+    "markReviewedKey": "scenarios-real-time-order-creation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-salesforce-calls-erp-synchronously",
+    "slug": "scenarios/salesforce-calls-erp-synchronously",
+    "relPath": "scenarios/salesforce-calls-erp-synchronously.html",
+    "isSectionOverview": false,
+    "title": "Salesforce calls ERP synchronously",
+    "summary": "Salesforce calls ERP synchronously is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 1 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Salesforce calls ERP synchronously is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Salesforce calls ERP synchronously measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Salesforce calls ERP synchronously where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Salesforce calls ERP synchronously when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Salesforce calls ERP synchronously</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Salesforce calls ERP synchronously, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Salesforce calls ERP synchronously</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Salesforce calls ERP synchronously, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Salesforce calls ERP synchronously without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/system-of-record-conflicts.html\">\n      System-of-record conflicts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Salesforce calls ERP synchronously and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Salesforce calls ERP synchronously is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Salesforce calls ERP synchronously?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Salesforce calls ERP synchronously preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Salesforce calls ERP synchronously not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Salesforce calls ERP synchronously when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Salesforce calls ERP synchronously safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Salesforce calls ERP synchronously for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Salesforce calls ERP synchronously?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration product selection",
+      "slug": "governance/integration-product-selection"
+    },
+    "nextTopic": {
+      "title": "ERP publishes events",
+      "slug": "scenarios/erp-publishes-events"
+    },
+    "markReviewedKey": "scenarios-salesforce-calls-erp-synchronously",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios-system-of-record-conflicts",
+    "slug": "scenarios/system-of-record-conflicts",
+    "relPath": "scenarios/system-of-record-conflicts.html",
+    "isSectionOverview": false,
+    "title": "System-of-record conflicts",
+    "summary": "System-of-record conflicts is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Architecture and Interview Scenarios",
+    "sectionSlug": "scenarios",
+    "eyebrow": "Section 16 · Topic 9 of 14",
+    "chips": [
+      "Architecture and Interview Scenarios",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>System-of-record conflicts is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes System-of-record conflicts measurable by defining ownership, expected behavior, limits, security, and failure handling within architecture and interview scenarios, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use System-of-record conflicts where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid System-of-record conflicts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for System-of-record conflicts</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies System-of-record conflicts, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>System-of-record conflicts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes System-of-record conflicts, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using System-of-record conflicts without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/scenarios/salesforce-calls-erp-synchronously.html\">\n      Salesforce calls ERP synchronously\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/erp-publishes-events.html\">\n      ERP publishes events\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/real-time-order-creation.html\">\n      Real-time order creation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/nightly-migration.html\">\n      Nightly migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/mobile-integration.html\">\n      Mobile integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/external-inventory.html\">\n      External inventory\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/payment-integration.html\">\n      Payment integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/scenarios/multi-consumer-notification.html\">\n      Multi-consumer notification\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define System-of-record conflicts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> System-of-record conflicts is a Salesforce integration architecture and interview scenarios control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to System-of-record conflicts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does System-of-record conflicts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should System-of-record conflicts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid System-of-record conflicts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make System-of-record conflicts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test System-of-record conflicts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor System-of-record conflicts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      }
+    ],
+    "prevTopic": {
+      "title": "Multi-consumer notification",
+      "slug": "scenarios/multi-consumer-notification"
+    },
+    "nextTopic": {
+      "title": "Outage recovery",
+      "slug": "scenarios/outage-recovery"
+    },
+    "markReviewedKey": "scenarios-system-of-record-conflicts",
+    "markReviewedType": "topic"
+  }
+]

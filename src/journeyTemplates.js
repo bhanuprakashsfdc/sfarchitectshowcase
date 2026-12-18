@@ -324,7 +324,7 @@ export const DELIVERABLE_TEMPLATES = {
 
 ## 5. API & Event Contracts
 - **Named Credential:** \`NC_MuleSoft_OrderAPI\` (External Credential with OAuth 2.0 Client Credentials / mTLS).
-- **Platform Event:** \`Order_Sync__e\` (`Publish Behavior: Publish After Commit`)
+- **Platform Event:** \`Order_Sync__e\` (\`Publish Behavior: Publish After Commit\`)
   - Fields: \`Order_Id__c\`, \`External_Order_Id__c\`, \`Correlation_Id__c\`, \`Payload_Version__c\`.
 
 ## 6. Error Handling, Limits & Unit Test Plan
@@ -371,7 +371,7 @@ Describe the business driver, technical constraint, or scale/compliance force re
 - **Pros / Cons:** \`Lowest short-term effort, fails NFR/compliance within 12 months.\`
 
 ## 4. Decision
-We will adopt **Option A (`<Option Name>`)** because it satisfies \`<key drivers>\` while keeping \`<risks>\` manageable through \`<controls>\`.
+We will adopt **Option A (\`<Option Name>\`)** because it satisfies \`<key drivers>\` while keeping \`<risks>\` manageable through \`<controls>\`.
 
 ## 5. Consequences & Guardrails
 - **Positive Outcomes:** What becomes simpler or faster.
@@ -763,7 +763,7 @@ Rep          LWC / Flow        Salesforce Apex       MuleSoft          ERP
 | :--- | :--- | :--- | :--- |
 | **"Insufficient Privileges" on Record** | \`Missing PSG or OWD restriction\` | \`Check User Access Summary + Sharing Hierarchy button\` | \`Assign approved PSG via IAM workflow (never edit Profile directly)\` |
 | **Order Stuck in "Pending Sync"** | \`ERP downtime or DLQ message\` | \`Query Integration_Log__c by Correlation_Id__c; inspect Anypoint MQ DLQ\` | \`Fix upstream data if 422, then replay event with same Idempotency-Key\` |
-| **Row Lock (`UNABLE_TO_LOCK_ROW`)** | \`Concurrent batch + UI updates on same parent\` | \`Check Apex Jobs & concurrent bulk loads\` | \`Reduce batch scope size (e.g., 200 -> 50) & stagger schedule\` |
+| **Row Lock (\`UNABLE_TO_LOCK_ROW\`)** | \`Concurrent batch + UI updates on same parent\` | \`Check Apex Jobs & concurrent bulk loads\` | \`Reduce batch scope size (e.g., 200 -> 50) & stagger schedule\` |
 
 ## 3. Routine Maintenance Calendar
 - **Weekly:** Review \`Setup -> Health Check\`, failed Apex/Flow interviews, and DLQ counts.

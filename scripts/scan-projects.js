@@ -143,6 +143,10 @@ function getFileCategory(file, projectPath) {
     return 'Experience Cloud Architecture'
   }
 
+  if (['sales', 'service', 'marketing', 'commerce', 'data', 'health', 'manufacturing'].includes(projectName)) {
+    return 'Cloud Architecture'
+  }
+
   if (relative.includes('decision') || relative.includes('adr')) return 'Architecture Decisions'
   if (relative.includes('design')) return 'Solution Design'
   if (relative.includes('discovery') || relative.includes('requirement')) return 'Discovery & Requirements'
