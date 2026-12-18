@@ -23,16 +23,34 @@ function staticHtmlRoutes() {
     if (!fs.existsSync(indexPath)) return
 
     const routes = [...htmlRoutes]
+    
+    // Add workbook routes
     const projectsPath = path.resolve('public/projects.json')
     if (fs.existsSync(projectsPath)) {
       const { projects = [] } = JSON.parse(fs.readFileSync(projectsPath, 'utf8'))
       routes.push(...projects.map(project => `workbooks/${project.id}.html`))
     }
+    
+    // Add blog routes
     const blogPath = path.resolve('src/blogPosts.js')
     if (fs.existsSync(blogPath)) {
       const source = fs.readFileSync(blogPath, 'utf8')
       const slugs = [...source.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(match => `blog/${match[1]}.html`)
       routes.push(...slugs)
+    }
+    
+    // Add integration section routes
+    const sectionsPath = path.resolve('src/data/integrations/sections.json')
+    if (fs.existsSync(sectionsPath)) {
+      const sections = JSON.parse(fs.readFileSync(sectionsPath, 'utf8'))
+      routes.push(...sections.map(s => `integrations/${s.slug}.html`))
+    }
+    
+    // Add integration topic routes
+    const topicsPath = path.resolve('src/data/integrations/topics.json')
+    if (fs.existsSync(topicsPath)) {
+      const topics = JSON.parse(fs.readFileSync(topicsPath, 'utf8'))
+      routes.push(...topics.map(t => `integrations/${t.slug}.html`))
     }
 
     for (const route of routes) {
@@ -50,14 +68,14 @@ function staticHtmlRoutes() {
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const pathname = req.url ? new URL(req.url, 'http://localhost').pathname : '/'
-        if (pathname.endsWith('.html') && !pathname.startsWith('/integrations/')) req.url = '/index.html'
+        if (pathname.endsWith('.html')) req.url = '/index.html'
         next()
       })
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
         const pathname = req.url ? new URL(req.url, 'http://localhost').pathname : '/'
-        if (pathname.endsWith('.html') && !pathname.startsWith('/integrations/')) req.url = '/index.html'
+        if (pathname.endsWith('.html')) req.url = '/index.html'
         next()
       })
     }
@@ -86,6 +104,11 @@ export default defineConfig({
             './src/architectReferenceData.js',
             './src/caseStudies.js',
             './src/journeyTemplates.js'
+          ],
+          'data-integrations': [
+            './src/data/integrations/topics.json',
+            './src/data/integrations/sections.json',
+            './src/data/integrations/index.json'
           ]
         }
       }

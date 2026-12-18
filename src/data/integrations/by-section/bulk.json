@@ -1,0 +1,1697 @@
+[
+  {
+    "id": "bulk-120-second-callout-limit",
+    "slug": "bulk/120-second-callout-limit",
+    "relPath": "bulk/120-second-callout-limit.html",
+    "isSectionOverview": false,
+    "title": "120-second callout limit",
+    "summary": "120-second callout limit is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 6 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>120-second callout limit is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes 120-second callout limit measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use 120-second callout limit where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid 120-second callout limit when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for 120-second callout limit</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies 120-second callout limit, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>120-second callout limit</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes 120-second callout limit, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using 120-second callout limit without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define 120-second callout limit and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> 120-second callout limit is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to 120-second callout limit?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does 120-second callout limit preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should 120-second callout limit not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid 120-second callout limit when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make 120-second callout limit safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test 120-second callout limit for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor 120-second callout limit?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Lock contention",
+      "slug": "bulk/lock-contention"
+    },
+    "nextTopic": {
+      "title": "API allocations",
+      "slug": "bulk/api-allocations"
+    },
+    "markReviewedKey": "bulk-120-second-callout-limit",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-api-allocations",
+    "slug": "bulk/api-allocations",
+    "relPath": "bulk/api-allocations.html",
+    "isSectionOverview": false,
+    "title": "API allocations",
+    "summary": "API allocations is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 7 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API allocations is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API allocations measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API allocations where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API allocations when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API allocations</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API allocations, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API allocations</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API allocations, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API allocations without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API allocations and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API allocations is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API allocations?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API allocations preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API allocations not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API allocations when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API allocations safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API allocations for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API allocations?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "120-second callout limit",
+      "slug": "bulk/120-second-callout-limit"
+    },
+    "nextTopic": {
+      "title": "Bulk API limits",
+      "slug": "bulk/bulk-api-limits"
+    },
+    "markReviewedKey": "bulk-api-allocations",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-backpressure",
+    "slug": "bulk/backpressure",
+    "relPath": "bulk/backpressure.html",
+    "isSectionOverview": false,
+    "title": "Backpressure",
+    "summary": "Backpressure is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 10 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Backpressure is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Backpressure measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Backpressure where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Backpressure when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Backpressure</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Backpressure, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Backpressure</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Backpressure, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Backpressure without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Backpressure and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Backpressure is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Backpressure?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Backpressure preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Backpressure not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Backpressure when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Backpressure safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Backpressure for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Backpressure?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Streaming and CDC limits",
+      "slug": "bulk/streaming-and-cdc-limits"
+    },
+    "nextTopic": {
+      "title": "Throttling",
+      "slug": "bulk/throttling"
+    },
+    "markReviewedKey": "bulk-backpressure",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-batch-apex",
+    "slug": "bulk/batch-apex",
+    "relPath": "bulk/batch-apex.html",
+    "isSectionOverview": false,
+    "title": "Batch Apex",
+    "summary": "Batch Apex processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 1 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Batch Apex processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It lowers API and callout overhead, controls row locking and governor limits, exposes successful and failed rows, and makes large migrations or nightly synchronization practical.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for migrations, nightly loads, data warehouse synchronization, large account or order updates, and grouped outbound payloads.</p>\n        <p><strong>Do not use when:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use external IDs and source-system keys</li><li>Choose serial or parallel processing based on lock contention</li><li>Keep payload groups within heap, callout, and transaction limits</li><li>Read every failed row or job result</li><li>Reconcile control totals and replay only corrected work</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Bulk API 2.0 uploads 500,000 Account rows and returns a job Id. The operator polls status, downloads failedResults, fixes the source rows, and resubmits only failures.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Batch Apex</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A nightly ERP load creates 200,000 order lines. Salesforce uses serial or parallel mode based on parent locks, external IDs for upserts, and reconciliation totals for success and failure.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>REST API</th><td>Low-to-medium synchronous CRUD.</td></tr>\n    <tr><th>Composite API</th><td>Few related operations with reference IDs and optional all-or-none behavior.</td></tr>\n    <tr><th>Bulk API</th><td>Large asynchronous file/job ingestion.</td></tr>\n    <tr><th>Batch Apex</th><td>Salesforce compute for chunked reads, transformations, and grouped callouts.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>One callout per row</li><li>Ignoring failedResults</li><li>Retrying the complete file after partial success</li><li>Using parallel mode for heavily shared parent records</li><li>No source-to-target total reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Batch Apex and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Batch Apex processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Batch Apex?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Batch Apex preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Batch Apex not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Batch Apex safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Batch Apex for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Batch Apex?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Retention and soft deletion",
+      "slug": "data/retention-and-soft-deletion"
+    },
+    "nextTopic": {
+      "title": "Parallel and serial processing",
+      "slug": "bulk/parallel-and-serial-processing"
+    },
+    "markReviewedKey": "bulk-batch-apex",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-bulk-api-limits",
+    "slug": "bulk/bulk-api-limits",
+    "relPath": "bulk/bulk-api-limits.html",
+    "isSectionOverview": false,
+    "title": "Bulk API limits",
+    "summary": "Bulk API limits processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 8 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Bulk API limits processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It lowers API and callout overhead, controls row locking and governor limits, exposes successful and failed rows, and makes large migrations or nightly synchronization practical.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for migrations, nightly loads, data warehouse synchronization, large account or order updates, and grouped outbound payloads.</p>\n        <p><strong>Do not use when:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use external IDs and source-system keys</li><li>Choose serial or parallel processing based on lock contention</li><li>Keep payload groups within heap, callout, and transaction limits</li><li>Read every failed row or job result</li><li>Reconcile control totals and replay only corrected work</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Bulk API 2.0 uploads 500,000 Account rows and returns a job Id. The operator polls status, downloads failedResults, fixes the source rows, and resubmits only failures.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Bulk API limits</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A nightly ERP load creates 200,000 order lines. Salesforce uses serial or parallel mode based on parent locks, external IDs for upserts, and reconciliation totals for success and failure.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>REST API</th><td>Low-to-medium synchronous CRUD.</td></tr>\n    <tr><th>Composite API</th><td>Few related operations with reference IDs and optional all-or-none behavior.</td></tr>\n    <tr><th>Bulk API</th><td>Large asynchronous file/job ingestion.</td></tr>\n    <tr><th>Batch Apex</th><td>Salesforce compute for chunked reads, transformations, and grouped callouts.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>One callout per row</li><li>Ignoring failedResults</li><li>Retrying the complete file after partial success</li><li>Using parallel mode for heavily shared parent records</li><li>No source-to-target total reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Bulk API limits and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Bulk API limits processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Bulk API limits?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Bulk API limits preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Bulk API limits not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Bulk API limits safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Bulk API limits for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Bulk API limits?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "API allocations",
+      "slug": "bulk/api-allocations"
+    },
+    "nextTopic": {
+      "title": "Streaming and CDC limits",
+      "slug": "bulk/streaming-and-cdc-limits"
+    },
+    "markReviewedKey": "bulk-bulk-api-limits",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-chunk-sizing",
+    "slug": "bulk/chunk-sizing",
+    "relPath": "bulk/chunk-sizing.html",
+    "isSectionOverview": false,
+    "title": "Chunk sizing",
+    "summary": "Chunk sizing is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 3 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Chunk sizing is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Chunk sizing measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Chunk sizing where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Chunk sizing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Chunk sizing</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Chunk sizing, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Chunk sizing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Chunk sizing, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Chunk sizing without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Chunk sizing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Chunk sizing is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Chunk sizing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Chunk sizing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Chunk sizing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Chunk sizing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Chunk sizing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Chunk sizing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Chunk sizing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Parallel and serial processing",
+      "slug": "bulk/parallel-and-serial-processing"
+    },
+    "nextTopic": {
+      "title": "Governor limits",
+      "slug": "bulk/governor-limits"
+    },
+    "markReviewedKey": "bulk-chunk-sizing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-governor-limits",
+    "slug": "bulk/governor-limits",
+    "relPath": "bulk/governor-limits.html",
+    "isSectionOverview": false,
+    "title": "Governor limits",
+    "summary": "Governor limits is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 4 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Governor limits is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Governor limits measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Governor limits where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Governor limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Governor limits</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Governor limits, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Governor limits</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Governor limits, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Governor limits without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Governor limits and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Governor limits is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Governor limits?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Governor limits preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Governor limits not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Governor limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Governor limits safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Governor limits for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Governor limits?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Chunk sizing",
+      "slug": "bulk/chunk-sizing"
+    },
+    "nextTopic": {
+      "title": "Lock contention",
+      "slug": "bulk/lock-contention"
+    },
+    "markReviewedKey": "bulk-governor-limits",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-large-payload-design",
+    "slug": "bulk/large-payload-design",
+    "relPath": "bulk/large-payload-design.html",
+    "isSectionOverview": false,
+    "title": "Large payload design",
+    "summary": "Large payload design is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 12 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Large payload design is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Large payload design measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Large payload design where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Large payload design when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Large payload design</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Large payload design, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Large payload design</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Large payload design, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Large payload design without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Large payload design and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Large payload design is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Large payload design?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Large payload design preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Large payload design not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Large payload design when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Large payload design safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Large payload design for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Large payload design?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Throttling",
+      "slug": "bulk/throttling"
+    },
+    "nextTopic": {
+      "title": "Queue depth",
+      "slug": "bulk/queue-depth"
+    },
+    "markReviewedKey": "bulk-large-payload-design",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-load-testing",
+    "slug": "bulk/load-testing",
+    "relPath": "bulk/load-testing.html",
+    "isSectionOverview": false,
+    "title": "Load testing",
+    "summary": "Load testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 15 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Load testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Load testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Load testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Load testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Load testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Load testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Load testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Load testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Load testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Load testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Partitioning",
+      "slug": "bulk/partitioning"
+    },
+    "nextTopic": {
+      "title": "Correlation and trace IDs",
+      "slug": "reliability/correlation-and-trace-ids"
+    },
+    "markReviewedKey": "bulk-load-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-lock-contention",
+    "slug": "bulk/lock-contention",
+    "relPath": "bulk/lock-contention.html",
+    "isSectionOverview": false,
+    "title": "Lock contention",
+    "summary": "Lock contention is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 5 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Lock contention is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Lock contention measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Lock contention where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Lock contention when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Lock contention</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Lock contention, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Lock contention</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Lock contention, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Lock contention without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Lock contention and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Lock contention is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Lock contention?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Lock contention preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Lock contention not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Lock contention when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Lock contention safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Lock contention for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Lock contention?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Governor limits",
+      "slug": "bulk/governor-limits"
+    },
+    "nextTopic": {
+      "title": "120-second callout limit",
+      "slug": "bulk/120-second-callout-limit"
+    },
+    "markReviewedKey": "bulk-lock-contention",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-parallel-and-serial-processing",
+    "slug": "bulk/parallel-and-serial-processing",
+    "relPath": "bulk/parallel-and-serial-processing.html",
+    "isSectionOverview": false,
+    "title": "Parallel and serial processing",
+    "summary": "Parallel and serial processing is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 2 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Parallel and serial processing is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Parallel and serial processing measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Parallel and serial processing where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Parallel and serial processing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Parallel and serial processing</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Parallel and serial processing, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Parallel and serial processing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Parallel and serial processing, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Parallel and serial processing without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/streaming-and-cdc-limits.html\">\n      Streaming and CDC limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Parallel and serial processing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Parallel and serial processing is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Parallel and serial processing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Parallel and serial processing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Parallel and serial processing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Parallel and serial processing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Parallel and serial processing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Parallel and serial processing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Parallel and serial processing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      },
+      {
+        "title": "Streaming and CDC limits",
+        "slug": "bulk/streaming-and-cdc-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Batch Apex",
+      "slug": "bulk/batch-apex"
+    },
+    "nextTopic": {
+      "title": "Chunk sizing",
+      "slug": "bulk/chunk-sizing"
+    },
+    "markReviewedKey": "bulk-parallel-and-serial-processing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-partitioning",
+    "slug": "bulk/partitioning",
+    "relPath": "bulk/partitioning.html",
+    "isSectionOverview": false,
+    "title": "Partitioning",
+    "summary": "Partitioning is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 14 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Partitioning is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Partitioning measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Partitioning where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Partitioning when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Partitioning</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Partitioning, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Partitioning</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Partitioning, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Partitioning without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Partitioning and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Partitioning is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Partitioning?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Partitioning preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Partitioning not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Partitioning when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Partitioning safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Partitioning for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Partitioning?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Queue depth",
+      "slug": "bulk/queue-depth"
+    },
+    "nextTopic": {
+      "title": "Load testing",
+      "slug": "bulk/load-testing"
+    },
+    "markReviewedKey": "bulk-partitioning",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-queue-depth",
+    "slug": "bulk/queue-depth",
+    "relPath": "bulk/queue-depth.html",
+    "isSectionOverview": false,
+    "title": "Queue depth",
+    "summary": "Queue depth communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 13 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Queue depth communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Queue depth</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Queue depth and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Queue depth communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Queue depth?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Queue depth preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Queue depth not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Queue depth safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Queue depth for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Queue depth?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Large payload design",
+      "slug": "bulk/large-payload-design"
+    },
+    "nextTopic": {
+      "title": "Partitioning",
+      "slug": "bulk/partitioning"
+    },
+    "markReviewedKey": "bulk-queue-depth",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-streaming-and-cdc-limits",
+    "slug": "bulk/streaming-and-cdc-limits",
+    "relPath": "bulk/streaming-and-cdc-limits.html",
+    "isSectionOverview": false,
+    "title": "Streaming and CDC limits",
+    "summary": "Streaming and CDC limits communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 9 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Streaming and CDC limits communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Streaming and CDC limits</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Streaming and CDC limits and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Streaming and CDC limits communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Streaming and CDC limits?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Streaming and CDC limits preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Streaming and CDC limits not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Streaming and CDC limits safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Streaming and CDC limits for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Streaming and CDC limits?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Bulk API limits",
+      "slug": "bulk/bulk-api-limits"
+    },
+    "nextTopic": {
+      "title": "Backpressure",
+      "slug": "bulk/backpressure"
+    },
+    "markReviewedKey": "bulk-streaming-and-cdc-limits",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "bulk-throttling",
+    "slug": "bulk/throttling",
+    "relPath": "bulk/throttling.html",
+    "isSectionOverview": false,
+    "title": "Throttling",
+    "summary": "Throttling is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Bulk and High-Volume Integration",
+    "sectionSlug": "bulk",
+    "eyebrow": "Section 10 · Topic 11 of 15",
+    "chips": [
+      "Bulk and High-Volume Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Throttling is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Throttling measurable by defining ownership, expected behavior, limits, security, and failure handling within bulk and high-volume integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Throttling where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Throttling when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Throttling</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Throttling, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Throttling</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Throttling, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Throttling without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/bulk/batch-apex.html\">\n      Batch Apex\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/parallel-and-serial-processing.html\">\n      Parallel and serial processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/chunk-sizing.html\">\n      Chunk sizing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/governor-limits.html\">\n      Governor limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/lock-contention.html\">\n      Lock contention\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/120-second-callout-limit.html\">\n      120-second callout limit\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/api-allocations.html\">\n      API allocations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/bulk/bulk-api-limits.html\">\n      Bulk API limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Throttling and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Throttling is a Salesforce integration bulk and high-volume integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Throttling?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Throttling preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Throttling not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Throttling when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Throttling safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Throttling for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Throttling?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Batch Apex",
+        "slug": "bulk/batch-apex"
+      },
+      {
+        "title": "Parallel and serial processing",
+        "slug": "bulk/parallel-and-serial-processing"
+      },
+      {
+        "title": "Chunk sizing",
+        "slug": "bulk/chunk-sizing"
+      },
+      {
+        "title": "Governor limits",
+        "slug": "bulk/governor-limits"
+      },
+      {
+        "title": "Lock contention",
+        "slug": "bulk/lock-contention"
+      },
+      {
+        "title": "120-second callout limit",
+        "slug": "bulk/120-second-callout-limit"
+      },
+      {
+        "title": "API allocations",
+        "slug": "bulk/api-allocations"
+      },
+      {
+        "title": "Bulk API limits",
+        "slug": "bulk/bulk-api-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Backpressure",
+      "slug": "bulk/backpressure"
+    },
+    "nextTopic": {
+      "title": "Large payload design",
+      "slug": "bulk/large-payload-design"
+    },
+    "markReviewedKey": "bulk-throttling",
+    "markReviewedType": "topic"
+  }
+]

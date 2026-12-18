@@ -1,0 +1,1132 @@
+[
+  {
+    "id": "connectivity-api-proxy-topology",
+    "slug": "connectivity/api-proxy-topology",
+    "relPath": "connectivity/api-proxy-topology.html",
+    "isSectionOverview": false,
+    "title": "API proxy topology",
+    "summary": "API proxy topology is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 10 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API proxy topology is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API proxy topology measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API proxy topology where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API proxy topology when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API proxy topology</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API proxy topology, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API proxy topology</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API proxy topology, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API proxy topology without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API proxy topology and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API proxy topology is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API proxy topology?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API proxy topology preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API proxy topology not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API proxy topology when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API proxy topology safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API proxy topology for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API proxy topology?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      }
+    ],
+    "prevTopic": {
+      "title": "Network latency budgets",
+      "slug": "connectivity/network-latency-budgets"
+    },
+    "nextTopic": {
+      "title": "CDC versus Streaming versus scheduled replication",
+      "slug": "sync/cdc-versus-streaming-versus-scheduled-replication"
+    },
+    "markReviewedKey": "connectivity-api-proxy-topology",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-ca-signed-certificates",
+    "slug": "connectivity/ca-signed-certificates",
+    "relPath": "connectivity/ca-signed-certificates.html",
+    "isSectionOverview": false,
+    "title": "CA-signed certificates",
+    "summary": "CA-signed certificates controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 5 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>CA-signed certificates controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>CA-signed certificates</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define CA-signed certificates and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> CA-signed certificates controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to CA-signed certificates?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does CA-signed certificates preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should CA-signed certificates not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make CA-signed certificates safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test CA-signed certificates for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor CA-signed certificates?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "DNS and certificate management",
+      "slug": "connectivity/dns-and-certificate-management"
+    },
+    "nextTopic": {
+      "title": "Trusted IP ranges",
+      "slug": "connectivity/trusted-ip-ranges"
+    },
+    "markReviewedKey": "connectivity-ca-signed-certificates",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-dns-and-certificate-management",
+    "slug": "connectivity/dns-and-certificate-management",
+    "relPath": "connectivity/dns-and-certificate-management.html",
+    "isSectionOverview": false,
+    "title": "DNS and certificate management",
+    "summary": "DNS and certificate management controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 4 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>DNS and certificate management controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>DNS and certificate management</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define DNS and certificate management and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> DNS and certificate management controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to DNS and certificate management?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does DNS and certificate management preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should DNS and certificate management not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make DNS and certificate management safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test DNS and certificate management for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor DNS and certificate management?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "Firewall allowlisting",
+      "slug": "connectivity/firewall-allowlisting"
+    },
+    "nextTopic": {
+      "title": "CA-signed certificates",
+      "slug": "connectivity/ca-signed-certificates"
+    },
+    "markReviewedKey": "connectivity-dns-and-certificate-management",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-firewall-allowlisting",
+    "slug": "connectivity/firewall-allowlisting",
+    "relPath": "connectivity/firewall-allowlisting.html",
+    "isSectionOverview": false,
+    "title": "Firewall allowlisting",
+    "summary": "Firewall allowlisting is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 3 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Firewall allowlisting is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Firewall allowlisting measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Firewall allowlisting where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Firewall allowlisting when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Firewall allowlisting</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Firewall allowlisting, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Firewall allowlisting</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Firewall allowlisting, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Firewall allowlisting without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Firewall allowlisting and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Firewall allowlisting is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Firewall allowlisting?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Firewall allowlisting preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Firewall allowlisting not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Firewall allowlisting when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Firewall allowlisting safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Firewall allowlisting for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Firewall allowlisting?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "VPN and private endpoints",
+      "slug": "connectivity/vpn-and-private-endpoints"
+    },
+    "nextTopic": {
+      "title": "DNS and certificate management",
+      "slug": "connectivity/dns-and-certificate-management"
+    },
+    "markReviewedKey": "connectivity-firewall-allowlisting",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-hybrid-and-on-premises-connectivity",
+    "slug": "connectivity/hybrid-and-on-premises-connectivity",
+    "relPath": "connectivity/hybrid-and-on-premises-connectivity.html",
+    "isSectionOverview": false,
+    "title": "Hybrid and on-premises connectivity",
+    "summary": "Hybrid and on-premises connectivity is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 7 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Hybrid and on-premises connectivity is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Hybrid and on-premises connectivity measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Hybrid and on-premises connectivity where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Hybrid and on-premises connectivity when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Hybrid and on-premises connectivity</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Hybrid and on-premises connectivity, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Hybrid and on-premises connectivity</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Hybrid and on-premises connectivity, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Hybrid and on-premises connectivity without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Hybrid and on-premises connectivity and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Hybrid and on-premises connectivity is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Hybrid and on-premises connectivity?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Hybrid and on-premises connectivity preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Hybrid and on-premises connectivity not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Hybrid and on-premises connectivity when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Hybrid and on-premises connectivity safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Hybrid and on-premises connectivity for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Hybrid and on-premises connectivity?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "Trusted IP ranges",
+      "slug": "connectivity/trusted-ip-ranges"
+    },
+    "nextTopic": {
+      "title": "Mutual TLS troubleshooting",
+      "slug": "connectivity/mutual-tls-troubleshooting"
+    },
+    "markReviewedKey": "connectivity-hybrid-and-on-premises-connectivity",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-mutual-tls-troubleshooting",
+    "slug": "connectivity/mutual-tls-troubleshooting",
+    "relPath": "connectivity/mutual-tls-troubleshooting.html",
+    "isSectionOverview": false,
+    "title": "Mutual TLS troubleshooting",
+    "summary": "Mutual TLS troubleshooting is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 8 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Mutual TLS troubleshooting is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Mutual TLS troubleshooting measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Mutual TLS troubleshooting where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Mutual TLS troubleshooting when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Mutual TLS troubleshooting</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Mutual TLS troubleshooting, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Mutual TLS troubleshooting</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Mutual TLS troubleshooting, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Mutual TLS troubleshooting without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Mutual TLS troubleshooting and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Mutual TLS troubleshooting is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Mutual TLS troubleshooting?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Mutual TLS troubleshooting preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Mutual TLS troubleshooting not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Mutual TLS troubleshooting when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Mutual TLS troubleshooting safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Mutual TLS troubleshooting for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Mutual TLS troubleshooting?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "Hybrid and on-premises connectivity",
+      "slug": "connectivity/hybrid-and-on-premises-connectivity"
+    },
+    "nextTopic": {
+      "title": "Network latency budgets",
+      "slug": "connectivity/network-latency-budgets"
+    },
+    "markReviewedKey": "connectivity-mutual-tls-troubleshooting",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-network-latency-budgets",
+    "slug": "connectivity/network-latency-budgets",
+    "relPath": "connectivity/network-latency-budgets.html",
+    "isSectionOverview": false,
+    "title": "Network latency budgets",
+    "summary": "Network latency budgets is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 9 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Network latency budgets is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Network latency budgets measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Network latency budgets where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Network latency budgets when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Network latency budgets</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Network latency budgets, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Network latency budgets</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Network latency budgets, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Network latency budgets without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Network latency budgets and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Network latency budgets is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Network latency budgets?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Network latency budgets preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Network latency budgets not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Network latency budgets when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Network latency budgets safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Network latency budgets for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Network latency budgets?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      }
+    ],
+    "prevTopic": {
+      "title": "Mutual TLS troubleshooting",
+      "slug": "connectivity/mutual-tls-troubleshooting"
+    },
+    "nextTopic": {
+      "title": "API proxy topology",
+      "slug": "connectivity/api-proxy-topology"
+    },
+    "markReviewedKey": "connectivity-network-latency-budgets",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-private-connect",
+    "slug": "connectivity/private-connect",
+    "relPath": "connectivity/private-connect.html",
+    "isSectionOverview": false,
+    "title": "Private Connect",
+    "summary": "Private Connect is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 1 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Private Connect is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Private Connect measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Private Connect where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Private Connect when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Private Connect</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Private Connect, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Private Connect</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Private Connect, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Private Connect without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Private Connect and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Private Connect is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Private Connect?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Private Connect preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Private Connect not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Private Connect when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Private Connect safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Private Connect for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Private Connect?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "Security enforcement",
+      "slug": "salesforce-connect/security-enforcement"
+    },
+    "nextTopic": {
+      "title": "VPN and private endpoints",
+      "slug": "connectivity/vpn-and-private-endpoints"
+    },
+    "markReviewedKey": "connectivity-private-connect",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-trusted-ip-ranges",
+    "slug": "connectivity/trusted-ip-ranges",
+    "relPath": "connectivity/trusted-ip-ranges.html",
+    "isSectionOverview": false,
+    "title": "Trusted IP ranges",
+    "summary": "Trusted IP ranges is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 6 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Trusted IP ranges is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Trusted IP ranges measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Trusted IP ranges where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Trusted IP ranges when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Trusted IP ranges</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Trusted IP ranges, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Trusted IP ranges</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Trusted IP ranges, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Trusted IP ranges without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/vpn-and-private-endpoints.html\">\n      VPN and private endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Trusted IP ranges and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Trusted IP ranges is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Trusted IP ranges?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Trusted IP ranges preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Trusted IP ranges not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Trusted IP ranges when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Trusted IP ranges safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Trusted IP ranges for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Trusted IP ranges?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "VPN and private endpoints",
+        "slug": "connectivity/vpn-and-private-endpoints"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "CA-signed certificates",
+      "slug": "connectivity/ca-signed-certificates"
+    },
+    "nextTopic": {
+      "title": "Hybrid and on-premises connectivity",
+      "slug": "connectivity/hybrid-and-on-premises-connectivity"
+    },
+    "markReviewedKey": "connectivity-trusted-ip-ranges",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "connectivity-vpn-and-private-endpoints",
+    "slug": "connectivity/vpn-and-private-endpoints",
+    "relPath": "connectivity/vpn-and-private-endpoints.html",
+    "isSectionOverview": false,
+    "title": "VPN and private endpoints",
+    "summary": "VPN and private endpoints is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Network and Connectivity",
+    "sectionSlug": "connectivity",
+    "eyebrow": "Section 18 · Topic 2 of 10",
+    "chips": [
+      "Network and Connectivity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>VPN and private endpoints is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes VPN and private endpoints measurable by defining ownership, expected behavior, limits, security, and failure handling within network and connectivity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use VPN and private endpoints where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid VPN and private endpoints when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for VPN and private endpoints</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies VPN and private endpoints, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>VPN and private endpoints</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes VPN and private endpoints, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using VPN and private endpoints without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/connectivity/private-connect.html\">\n      Private Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/firewall-allowlisting.html\">\n      Firewall allowlisting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/dns-and-certificate-management.html\">\n      DNS and certificate management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/ca-signed-certificates.html\">\n      CA-signed certificates\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/trusted-ip-ranges.html\">\n      Trusted IP ranges\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/hybrid-and-on-premises-connectivity.html\">\n      Hybrid and on-premises connectivity\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/mutual-tls-troubleshooting.html\">\n      Mutual TLS troubleshooting\n    </a>\n    <a class=\"related-link\" href=\"/integrations/connectivity/network-latency-budgets.html\">\n      Network latency budgets\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define VPN and private endpoints and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> VPN and private endpoints is a Salesforce integration network and connectivity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to VPN and private endpoints?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does VPN and private endpoints preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should VPN and private endpoints not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid VPN and private endpoints when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make VPN and private endpoints safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test VPN and private endpoints for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor VPN and private endpoints?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Private Connect",
+        "slug": "connectivity/private-connect"
+      },
+      {
+        "title": "Firewall allowlisting",
+        "slug": "connectivity/firewall-allowlisting"
+      },
+      {
+        "title": "DNS and certificate management",
+        "slug": "connectivity/dns-and-certificate-management"
+      },
+      {
+        "title": "CA-signed certificates",
+        "slug": "connectivity/ca-signed-certificates"
+      },
+      {
+        "title": "Trusted IP ranges",
+        "slug": "connectivity/trusted-ip-ranges"
+      },
+      {
+        "title": "Hybrid and on-premises connectivity",
+        "slug": "connectivity/hybrid-and-on-premises-connectivity"
+      },
+      {
+        "title": "Mutual TLS troubleshooting",
+        "slug": "connectivity/mutual-tls-troubleshooting"
+      },
+      {
+        "title": "Network latency budgets",
+        "slug": "connectivity/network-latency-budgets"
+      }
+    ],
+    "prevTopic": {
+      "title": "Private Connect",
+      "slug": "connectivity/private-connect"
+    },
+    "nextTopic": {
+      "title": "Firewall allowlisting",
+      "slug": "connectivity/firewall-allowlisting"
+    },
+    "markReviewedKey": "connectivity-vpn-and-private-endpoints",
+    "markReviewedType": "topic"
+  }
+]

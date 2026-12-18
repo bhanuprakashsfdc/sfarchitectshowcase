@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "industry-agentforce-actions-and-grounding",
+    "slug": "industry/agentforce-actions-and-grounding",
+    "relPath": "industry/agentforce-actions-and-grounding.html",
+    "isSectionOverview": false,
+    "title": "Agentforce actions and grounding",
+    "summary": "Agentforce actions and grounding is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 11 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Agentforce actions and grounding is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Agentforce actions and grounding measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Agentforce actions and grounding where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Agentforce actions and grounding when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Agentforce actions and grounding</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Agentforce actions and grounding, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Agentforce actions and grounding</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Agentforce actions and grounding, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Agentforce actions and grounding without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Agentforce actions and grounding and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Agentforce actions and grounding is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Agentforce actions and grounding?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Agentforce actions and grounding preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Agentforce actions and grounding not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Agentforce actions and grounding when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Agentforce actions and grounding safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Agentforce actions and grounding for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Agentforce actions and grounding?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      }
+    ],
+    "prevTopic": {
+      "title": "Cloud pub-sub platforms",
+      "slug": "industry/cloud-pub-sub-platforms"
+    },
+    "nextTopic": {
+      "title": "Multi-currency",
+      "slug": "salesforce-data/multi-currency"
+    },
+    "markReviewedKey": "industry-agentforce-actions-and-grounding",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-b2b-commerce-pricing-promotions-and-checkout",
+    "slug": "industry/b2b-commerce-pricing-promotions-and-checkout",
+    "relPath": "industry/b2b-commerce-pricing-promotions-and-checkout.html",
+    "isSectionOverview": false,
+    "title": "B2B Commerce, pricing, promotions, and checkout",
+    "summary": "B2B Commerce, pricing, promotions, and checkout is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 1 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>B2B Commerce, pricing, promotions, and checkout is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes B2B Commerce, pricing, promotions, and checkout measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use B2B Commerce, pricing, promotions, and checkout where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid B2B Commerce, pricing, promotions, and checkout when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for B2B Commerce, pricing, promotions, and checkout</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies B2B Commerce, pricing, promotions, and checkout, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>B2B Commerce, pricing, promotions, and checkout</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes B2B Commerce, pricing, promotions, and checkout, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using B2B Commerce, pricing, promotions, and checkout without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define B2B Commerce, pricing, promotions, and checkout and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> B2B Commerce, pricing, promotions, and checkout is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to B2B Commerce, pricing, promotions, and checkout?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does B2B Commerce, pricing, promotions, and checkout preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should B2B Commerce, pricing, promotions, and checkout not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid B2B Commerce, pricing, promotions, and checkout when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make B2B Commerce, pricing, promotions, and checkout safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test B2B Commerce, pricing, promotions, and checkout for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor B2B Commerce, pricing, promotions, and checkout?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "Active-passive failover",
+      "slug": "resilience/active-passive-failover"
+    },
+    "nextTopic": {
+      "title": "OMS and fulfillment",
+      "slug": "industry/oms-and-fulfillment"
+    },
+    "markReviewedKey": "industry-b2b-commerce-pricing-promotions-and-checkout",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-cloud-pub-sub-platforms",
+    "slug": "industry/cloud-pub-sub-platforms",
+    "relPath": "industry/cloud-pub-sub-platforms.html",
+    "isSectionOverview": false,
+    "title": "Cloud pub-sub platforms",
+    "summary": "Cloud pub-sub platforms is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 10 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Cloud pub-sub platforms is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Cloud pub-sub platforms measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Cloud pub-sub platforms where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Cloud pub-sub platforms when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Cloud pub-sub platforms</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Cloud pub-sub platforms, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Cloud pub-sub platforms</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Cloud pub-sub platforms, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Cloud pub-sub platforms without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Cloud pub-sub platforms and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Cloud pub-sub platforms is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Cloud pub-sub platforms?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Cloud pub-sub platforms preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Cloud pub-sub platforms not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Cloud pub-sub platforms when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Cloud pub-sub platforms safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Cloud pub-sub platforms for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Cloud pub-sub platforms?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      }
+    ],
+    "prevTopic": {
+      "title": "Data Cloud ingestion and activation",
+      "slug": "industry/data-cloud-ingestion-and-activation"
+    },
+    "nextTopic": {
+      "title": "Agentforce actions and grounding",
+      "slug": "industry/agentforce-actions-and-grounding"
+    },
+    "markReviewedKey": "industry-cloud-pub-sub-platforms",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-consent-and-identity-resolution",
+    "slug": "industry/consent-and-identity-resolution",
+    "relPath": "industry/consent-and-identity-resolution.html",
+    "isSectionOverview": false,
+    "title": "Consent and identity resolution",
+    "summary": "Consent and identity resolution is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 7 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Consent and identity resolution is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Consent and identity resolution measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Consent and identity resolution where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Consent and identity resolution when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Consent and identity resolution</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Consent and identity resolution, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Consent and identity resolution</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Consent and identity resolution, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Consent and identity resolution without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Consent and identity resolution and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Consent and identity resolution is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Consent and identity resolution?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Consent and identity resolution preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Consent and identity resolution not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Consent and identity resolution when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Consent and identity resolution safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Consent and identity resolution for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Consent and identity resolution?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "Core banking, payments, AML, and KYC",
+      "slug": "industry/core-banking-payments-aml-and-kyc"
+    },
+    "nextTopic": {
+      "title": "Marketing suppression",
+      "slug": "industry/marketing-suppression"
+    },
+    "markReviewedKey": "industry-consent-and-identity-resolution",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-core-banking-payments-aml-and-kyc",
+    "slug": "industry/core-banking-payments-aml-and-kyc",
+    "relPath": "industry/core-banking-payments-aml-and-kyc.html",
+    "isSectionOverview": false,
+    "title": "Core banking, payments, AML, and KYC",
+    "summary": "Core banking, payments, AML, and KYC is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 6 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Core banking, payments, AML, and KYC is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Core banking, payments, AML, and KYC measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Core banking, payments, AML, and KYC where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Core banking, payments, AML, and KYC when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Core banking, payments, AML, and KYC</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Core banking, payments, AML, and KYC, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Core banking, payments, AML, and KYC</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Core banking, payments, AML, and KYC, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Core banking, payments, AML, and KYC without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Core banking, payments, AML, and KYC and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Core banking, payments, AML, and KYC is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Core banking, payments, AML, and KYC?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Core banking, payments, AML, and KYC preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Core banking, payments, AML, and KYC not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Core banking, payments, AML, and KYC when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Core banking, payments, AML, and KYC safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Core banking, payments, AML, and KYC for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Core banking, payments, AML, and KYC?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "EHR, FHIR, and HL7",
+      "slug": "industry/ehr-fhir-and-hl7"
+    },
+    "nextTopic": {
+      "title": "Consent and identity resolution",
+      "slug": "industry/consent-and-identity-resolution"
+    },
+    "markReviewedKey": "industry-core-banking-payments-aml-and-kyc",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-data-cloud-ingestion-and-activation",
+    "slug": "industry/data-cloud-ingestion-and-activation",
+    "relPath": "industry/data-cloud-ingestion-and-activation.html",
+    "isSectionOverview": false,
+    "title": "Data Cloud ingestion and activation",
+    "summary": "Data Cloud ingestion and activation is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 9 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Data Cloud ingestion and activation is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Data Cloud ingestion and activation measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Data Cloud ingestion and activation where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Data Cloud ingestion and activation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Data Cloud ingestion and activation</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Data Cloud ingestion and activation, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Data Cloud ingestion and activation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Data Cloud ingestion and activation, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Data Cloud ingestion and activation without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Data Cloud ingestion and activation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Data Cloud ingestion and activation is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Data Cloud ingestion and activation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Data Cloud ingestion and activation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Data Cloud ingestion and activation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Data Cloud ingestion and activation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Data Cloud ingestion and activation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Data Cloud ingestion and activation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Data Cloud ingestion and activation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      }
+    ],
+    "prevTopic": {
+      "title": "Marketing suppression",
+      "slug": "industry/marketing-suppression"
+    },
+    "nextTopic": {
+      "title": "Cloud pub-sub platforms",
+      "slug": "industry/cloud-pub-sub-platforms"
+    },
+    "markReviewedKey": "industry-data-cloud-ingestion-and-activation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-ehr-fhir-and-hl7",
+    "slug": "industry/ehr-fhir-and-hl7",
+    "relPath": "industry/ehr-fhir-and-hl7.html",
+    "isSectionOverview": false,
+    "title": "EHR, FHIR, and HL7",
+    "summary": "EHR, FHIR, and HL7 is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 5 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>EHR, FHIR, and HL7 is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes EHR, FHIR, and HL7 measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use EHR, FHIR, and HL7 where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid EHR, FHIR, and HL7 when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for EHR, FHIR, and HL7</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies EHR, FHIR, and HL7, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>EHR, FHIR, and HL7</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes EHR, FHIR, and HL7, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using EHR, FHIR, and HL7 without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define EHR, FHIR, and HL7 and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> EHR, FHIR, and HL7 is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to EHR, FHIR, and HL7?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does EHR, FHIR, and HL7 preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should EHR, FHIR, and HL7 not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid EHR, FHIR, and HL7 when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make EHR, FHIR, and HL7 safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test EHR, FHIR, and HL7 for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor EHR, FHIR, and HL7?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "Manufacturing and IoT",
+      "slug": "industry/manufacturing-and-iot"
+    },
+    "nextTopic": {
+      "title": "Core banking, payments, AML, and KYC",
+      "slug": "industry/core-banking-payments-aml-and-kyc"
+    },
+    "markReviewedKey": "industry-ehr-fhir-and-hl7",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-erp-and-mes",
+    "slug": "industry/erp-and-mes",
+    "relPath": "industry/erp-and-mes.html",
+    "isSectionOverview": false,
+    "title": "ERP and MES",
+    "summary": "ERP and MES is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 3 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>ERP and MES is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes ERP and MES measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use ERP and MES where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid ERP and MES when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for ERP and MES</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies ERP and MES, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>ERP and MES</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes ERP and MES, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using ERP and MES without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define ERP and MES and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> ERP and MES is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to ERP and MES?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does ERP and MES preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should ERP and MES not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid ERP and MES when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make ERP and MES safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test ERP and MES for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor ERP and MES?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "OMS and fulfillment",
+      "slug": "industry/oms-and-fulfillment"
+    },
+    "nextTopic": {
+      "title": "Manufacturing and IoT",
+      "slug": "industry/manufacturing-and-iot"
+    },
+    "markReviewedKey": "industry-erp-and-mes",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-manufacturing-and-iot",
+    "slug": "industry/manufacturing-and-iot",
+    "relPath": "industry/manufacturing-and-iot.html",
+    "isSectionOverview": false,
+    "title": "Manufacturing and IoT",
+    "summary": "Manufacturing and IoT is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 4 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Manufacturing and IoT is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Manufacturing and IoT measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Manufacturing and IoT where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Manufacturing and IoT when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Manufacturing and IoT</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Manufacturing and IoT, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Manufacturing and IoT</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Manufacturing and IoT, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Manufacturing and IoT without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Manufacturing and IoT and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Manufacturing and IoT is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Manufacturing and IoT?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Manufacturing and IoT preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Manufacturing and IoT not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Manufacturing and IoT when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Manufacturing and IoT safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Manufacturing and IoT for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Manufacturing and IoT?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "ERP and MES",
+      "slug": "industry/erp-and-mes"
+    },
+    "nextTopic": {
+      "title": "EHR, FHIR, and HL7",
+      "slug": "industry/ehr-fhir-and-hl7"
+    },
+    "markReviewedKey": "industry-manufacturing-and-iot",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-marketing-suppression",
+    "slug": "industry/marketing-suppression",
+    "relPath": "industry/marketing-suppression.html",
+    "isSectionOverview": false,
+    "title": "Marketing suppression",
+    "summary": "Marketing suppression is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 8 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Marketing suppression is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Marketing suppression measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Marketing suppression where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Marketing suppression when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Marketing suppression</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Marketing suppression, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Marketing suppression</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Marketing suppression, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Marketing suppression without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/oms-and-fulfillment.html\">\n      OMS and fulfillment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Marketing suppression and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Marketing suppression is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Marketing suppression?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Marketing suppression preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Marketing suppression not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Marketing suppression when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Marketing suppression safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Marketing suppression for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Marketing suppression?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "OMS and fulfillment",
+        "slug": "industry/oms-and-fulfillment"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "Consent and identity resolution",
+      "slug": "industry/consent-and-identity-resolution"
+    },
+    "nextTopic": {
+      "title": "Data Cloud ingestion and activation",
+      "slug": "industry/data-cloud-ingestion-and-activation"
+    },
+    "markReviewedKey": "industry-marketing-suppression",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "industry-oms-and-fulfillment",
+    "slug": "industry/oms-and-fulfillment",
+    "relPath": "industry/oms-and-fulfillment.html",
+    "isSectionOverview": false,
+    "title": "OMS and fulfillment",
+    "summary": "OMS and fulfillment is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Industry and Platform-Specific Integration",
+    "sectionSlug": "industry",
+    "eyebrow": "Section 23 · Topic 2 of 11",
+    "chips": [
+      "Industry and Platform-Specific Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>OMS and fulfillment is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes OMS and fulfillment measurable by defining ownership, expected behavior, limits, security, and failure handling within industry and platform-specific integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use OMS and fulfillment where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid OMS and fulfillment when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for OMS and fulfillment</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies OMS and fulfillment, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>OMS and fulfillment</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes OMS and fulfillment, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using OMS and fulfillment without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/industry/b2b-commerce-pricing-promotions-and-checkout.html\">\n      B2B Commerce, pricing, promotions, and checkout\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/erp-and-mes.html\">\n      ERP and MES\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/manufacturing-and-iot.html\">\n      Manufacturing and IoT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/ehr-fhir-and-hl7.html\">\n      EHR, FHIR, and HL7\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/core-banking-payments-aml-and-kyc.html\">\n      Core banking, payments, AML, and KYC\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/consent-and-identity-resolution.html\">\n      Consent and identity resolution\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/marketing-suppression.html\">\n      Marketing suppression\n    </a>\n    <a class=\"related-link\" href=\"/integrations/industry/data-cloud-ingestion-and-activation.html\">\n      Data Cloud ingestion and activation\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define OMS and fulfillment and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> OMS and fulfillment is a Salesforce integration industry and platform-specific integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to OMS and fulfillment?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does OMS and fulfillment preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should OMS and fulfillment not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid OMS and fulfillment when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make OMS and fulfillment safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test OMS and fulfillment for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor OMS and fulfillment?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "B2B Commerce, pricing, promotions, and checkout",
+        "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+      },
+      {
+        "title": "ERP and MES",
+        "slug": "industry/erp-and-mes"
+      },
+      {
+        "title": "Manufacturing and IoT",
+        "slug": "industry/manufacturing-and-iot"
+      },
+      {
+        "title": "EHR, FHIR, and HL7",
+        "slug": "industry/ehr-fhir-and-hl7"
+      },
+      {
+        "title": "Core banking, payments, AML, and KYC",
+        "slug": "industry/core-banking-payments-aml-and-kyc"
+      },
+      {
+        "title": "Consent and identity resolution",
+        "slug": "industry/consent-and-identity-resolution"
+      },
+      {
+        "title": "Marketing suppression",
+        "slug": "industry/marketing-suppression"
+      },
+      {
+        "title": "Data Cloud ingestion and activation",
+        "slug": "industry/data-cloud-ingestion-and-activation"
+      }
+    ],
+    "prevTopic": {
+      "title": "B2B Commerce, pricing, promotions, and checkout",
+      "slug": "industry/b2b-commerce-pricing-promotions-and-checkout"
+    },
+    "nextTopic": {
+      "title": "ERP and MES",
+      "slug": "industry/erp-and-mes"
+    },
+    "markReviewedKey": "industry-oms-and-fulfillment",
+    "markReviewedType": "topic"
+  }
+]

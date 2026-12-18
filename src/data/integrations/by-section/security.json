@@ -1,0 +1,1923 @@
+[
+  {
+    "id": "security-api-only-users",
+    "slug": "security/api-only-users",
+    "relPath": "security/api-only-users.html",
+    "isSectionOverview": false,
+    "title": "API-only users",
+    "summary": "API-only users is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 15 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API-only users is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API-only users measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API-only users where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API-only users when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API-only users</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API-only users, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API-only users</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API-only users, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API-only users without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API-only users and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API-only users is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API-only users?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API-only users preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API-only users not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API-only users when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API-only users safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API-only users for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API-only users?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration users and Permission Sets",
+      "slug": "security/integration-users-and-permission-sets"
+    },
+    "nextTopic": {
+      "title": "Refresh tokens and revocation",
+      "slug": "security/refresh-tokens-and-revocation"
+    },
+    "markReviewedKey": "security-api-only-users",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-api-scopes",
+    "slug": "security/api-scopes",
+    "relPath": "security/api-scopes.html",
+    "isSectionOverview": false,
+    "title": "API scopes",
+    "summary": "API scopes is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 11 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API scopes is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API scopes measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API scopes where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API scopes when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API scopes</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API scopes, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API scopes</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API scopes, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API scopes without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API scopes and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API scopes is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API scopes?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API scopes preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API scopes not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API scopes when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API scopes safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API scopes for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API scopes?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "IP restrictions",
+      "slug": "security/ip-restrictions"
+    },
+    "nextTopic": {
+      "title": "Least privilege",
+      "slug": "security/least-privilege"
+    },
+    "markReviewedKey": "security-api-scopes",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-authorization-code-flow",
+    "slug": "security/authorization-code-flow",
+    "relPath": "security/authorization-code-flow.html",
+    "isSectionOverview": false,
+    "title": "Authorization code flow",
+    "summary": "Authorization code flow is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 2 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Authorization code flow is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Authorization code flow measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Authorization code flow where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Authorization code flow when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Authorization code flow</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Authorization code flow, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Authorization code flow</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Authorization code flow, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Authorization code flow without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Authorization code flow and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Authorization code flow is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Authorization code flow?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Authorization code flow preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Authorization code flow not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Authorization code flow when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Authorization code flow safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Authorization code flow for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Authorization code flow?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "OAuth 2.0",
+      "slug": "security/oauth-2-0"
+    },
+    "nextTopic": {
+      "title": "JWT bearer flow",
+      "slug": "security/jwt-bearer-flow"
+    },
+    "markReviewedKey": "security-authorization-code-flow",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-certificates-and-signatures",
+    "slug": "security/certificates-and-signatures",
+    "relPath": "security/certificates-and-signatures.html",
+    "isSectionOverview": false,
+    "title": "Certificates and signatures",
+    "summary": "Certificates and signatures controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 9 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Certificates and signatures controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Certificates and signatures</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Certificates and signatures and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Certificates and signatures controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Certificates and signatures?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Certificates and signatures preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Certificates and signatures not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Certificates and signatures safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Certificates and signatures for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Certificates and signatures?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "Connected Apps",
+      "slug": "security/connected-apps"
+    },
+    "nextTopic": {
+      "title": "IP restrictions",
+      "slug": "security/ip-restrictions"
+    },
+    "markReviewedKey": "security-certificates-and-signatures",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-client-credentials-flow",
+    "slug": "security/client-credentials-flow",
+    "relPath": "security/client-credentials-flow.html",
+    "isSectionOverview": false,
+    "title": "Client credentials flow",
+    "summary": "Client credentials flow controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 4 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Client credentials flow controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Client credentials flow</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Client credentials flow and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Client credentials flow controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Client credentials flow?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Client credentials flow preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Client credentials flow not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Client credentials flow safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Client credentials flow for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Client credentials flow?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "JWT bearer flow",
+      "slug": "security/jwt-bearer-flow"
+    },
+    "nextTopic": {
+      "title": "SAML and OpenID Connect",
+      "slug": "security/saml-and-openid-connect"
+    },
+    "markReviewedKey": "security-client-credentials-flow",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-connected-apps",
+    "slug": "security/connected-apps",
+    "relPath": "security/connected-apps.html",
+    "isSectionOverview": false,
+    "title": "Connected Apps",
+    "summary": "Connected Apps is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 8 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Connected Apps is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Connected Apps measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Connected Apps where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Connected Apps when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Connected Apps</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Connected Apps, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Connected Apps</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Connected Apps, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Connected Apps without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Connected Apps and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Connected Apps is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Connected Apps?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Connected Apps preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Connected Apps not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Connected Apps when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Connected Apps safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Connected Apps for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Connected Apps?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "Named and External Credentials",
+      "slug": "security/named-and-external-credentials"
+    },
+    "nextTopic": {
+      "title": "Certificates and signatures",
+      "slug": "security/certificates-and-signatures"
+    },
+    "markReviewedKey": "security-connected-apps",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-integration-users-and-permission-sets",
+    "slug": "security/integration-users-and-permission-sets",
+    "relPath": "security/integration-users-and-permission-sets.html",
+    "isSectionOverview": false,
+    "title": "Integration users and Permission Sets",
+    "summary": "Integration users and Permission Sets is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 14 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Integration users and Permission Sets is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Integration users and Permission Sets measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Integration users and Permission Sets where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Integration users and Permission Sets when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Integration users and Permission Sets</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Integration users and Permission Sets, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Integration users and Permission Sets</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Integration users and Permission Sets, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Integration users and Permission Sets without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Integration users and Permission Sets and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Integration users and Permission Sets is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Integration users and Permission Sets?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Integration users and Permission Sets preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Integration users and Permission Sets not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Integration users and Permission Sets when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Integration users and Permission Sets safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Integration users and Permission Sets for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Integration users and Permission Sets?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "Secret rotation",
+      "slug": "security/secret-rotation"
+    },
+    "nextTopic": {
+      "title": "API-only users",
+      "slug": "security/api-only-users"
+    },
+    "markReviewedKey": "security-integration-users-and-permission-sets",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-ip-restrictions",
+    "slug": "security/ip-restrictions",
+    "relPath": "security/ip-restrictions.html",
+    "isSectionOverview": false,
+    "title": "IP restrictions",
+    "summary": "REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 10 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>REST makes modern Salesforce APIs easier for mobile, web, middleware, and partner developers to consume, test, version, and observe.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use REST for resource CRUD, mobile and web calls, modern JSON APIs, and custom Salesforce endpoints that need clear HTTP status and idempotency behavior.</p>\n        <p><strong>Do not use when:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Resource and HTTP method define the operation</li><li>Use 400/401/403/404/429/5xx intentionally</li><li>Accept bulk lists when possible and return per-record results</li><li>Map External Id and idempotency key before mutation</li><li>Version the contract and keep response errors free of stack traces</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>POST /services/apexrest/v1/orders with an External_Id__c returns 201 and an order status; PATCH /.../ORD-2401 updates the same record without creating a duplicate.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>IP restrictions</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>An Experience Cloud checkout sends order data to an Apex REST service. The service validates account entitlement, creates or updates records with an External Id, and returns per-line status.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>SOAP</th><td>XML/WSDL contract; strong typing and legacy interoperability, but more ceremony.</td></tr>\n    <tr><th>Composite API</th><td>Combines several REST operations and supports dependent reference IDs.</td></tr>\n    <tr><th>Bulk API</th><td>Better for large asynchronous loads than interactive REST.</td></tr>\n    <tr><th>Platform Events</th><td>Asynchronous fan-out instead of a request/response result.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Returning 200 for REST business errors</li><li>Using POST for every operation</li><li>Requiring a Salesforce Id instead of a stable External Id</li><li>No payload size limit or per-record status</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define IP restrictions and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to IP restrictions?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does IP restrictions preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should IP restrictions not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make IP restrictions safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test IP restrictions for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor IP restrictions?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "Certificates and signatures",
+      "slug": "security/certificates-and-signatures"
+    },
+    "nextTopic": {
+      "title": "API scopes",
+      "slug": "security/api-scopes"
+    },
+    "markReviewedKey": "security-ip-restrictions",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-jwt-bearer-flow",
+    "slug": "security/jwt-bearer-flow",
+    "relPath": "security/jwt-bearer-flow.html",
+    "isSectionOverview": false,
+    "title": "JWT bearer flow",
+    "summary": "JWT bearer flow is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 3 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>JWT bearer flow is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes JWT bearer flow measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use JWT bearer flow where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid JWT bearer flow when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for JWT bearer flow</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies JWT bearer flow, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>JWT bearer flow</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes JWT bearer flow, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using JWT bearer flow without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define JWT bearer flow and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> JWT bearer flow is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to JWT bearer flow?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does JWT bearer flow preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should JWT bearer flow not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid JWT bearer flow when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make JWT bearer flow safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test JWT bearer flow for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor JWT bearer flow?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "Authorization code flow",
+      "slug": "security/authorization-code-flow"
+    },
+    "nextTopic": {
+      "title": "Client credentials flow",
+      "slug": "security/client-credentials-flow"
+    },
+    "markReviewedKey": "security-jwt-bearer-flow",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-least-privilege",
+    "slug": "security/least-privilege",
+    "relPath": "security/least-privilege.html",
+    "isSectionOverview": false,
+    "title": "Least privilege",
+    "summary": "Least privilege is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 12 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Least privilege is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Least privilege measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Least privilege where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Least privilege when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Least privilege</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Least privilege, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Least privilege</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Least privilege, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Least privilege without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Least privilege and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Least privilege is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Least privilege?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Least privilege preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Least privilege not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Least privilege when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Least privilege safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Least privilege for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Least privilege?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "API scopes",
+      "slug": "security/api-scopes"
+    },
+    "nextTopic": {
+      "title": "Secret rotation",
+      "slug": "security/secret-rotation"
+    },
+    "markReviewedKey": "security-least-privilege",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-mutual-tls",
+    "slug": "security/mutual-tls",
+    "relPath": "security/mutual-tls.html",
+    "isSectionOverview": false,
+    "title": "Mutual TLS",
+    "summary": "Mutual TLS is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 6 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Mutual TLS is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Mutual TLS measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Mutual TLS where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Mutual TLS when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Mutual TLS</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Mutual TLS, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Mutual TLS</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Mutual TLS, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Mutual TLS without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Mutual TLS and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Mutual TLS is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Mutual TLS?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Mutual TLS preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Mutual TLS not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Mutual TLS when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Mutual TLS safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Mutual TLS for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Mutual TLS?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "SAML and OpenID Connect",
+      "slug": "security/saml-and-openid-connect"
+    },
+    "nextTopic": {
+      "title": "Named and External Credentials",
+      "slug": "security/named-and-external-credentials"
+    },
+    "markReviewedKey": "security-mutual-tls",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-named-and-external-credentials",
+    "slug": "security/named-and-external-credentials",
+    "relPath": "security/named-and-external-credentials.html",
+    "isSectionOverview": false,
+    "title": "Named and External Credentials",
+    "summary": "Named and External Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 7 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Named and External Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Named and External Credentials</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Named and External Credentials and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Named and External Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Named and External Credentials?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Named and External Credentials preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Named and External Credentials not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Named and External Credentials safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Named and External Credentials for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Named and External Credentials?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "Mutual TLS",
+      "slug": "security/mutual-tls"
+    },
+    "nextTopic": {
+      "title": "Connected Apps",
+      "slug": "security/connected-apps"
+    },
+    "markReviewedKey": "security-named-and-external-credentials",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-oauth-2-0",
+    "slug": "security/oauth-2-0",
+    "relPath": "security/oauth-2-0.html",
+    "isSectionOverview": false,
+    "title": "OAuth 2.0",
+    "summary": "OAuth 2.0 controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 1 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>OAuth 2.0 controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>OAuth 2.0</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define OAuth 2.0 and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> OAuth 2.0 controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to OAuth 2.0?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does OAuth 2.0 preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should OAuth 2.0 not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make OAuth 2.0 safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test OAuth 2.0 for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor OAuth 2.0?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "Saga pattern",
+      "slug": "middleware/saga-pattern"
+    },
+    "nextTopic": {
+      "title": "Authorization code flow",
+      "slug": "security/authorization-code-flow"
+    },
+    "markReviewedKey": "security-oauth-2-0",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-refresh-tokens-and-revocation",
+    "slug": "security/refresh-tokens-and-revocation",
+    "relPath": "security/refresh-tokens-and-revocation.html",
+    "isSectionOverview": false,
+    "title": "Refresh tokens and revocation",
+    "summary": "Refresh tokens and revocation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 16 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Refresh tokens and revocation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Refresh tokens and revocation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Refresh tokens and revocation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Refresh tokens and revocation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Refresh tokens and revocation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Refresh tokens and revocation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Refresh tokens and revocation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Refresh tokens and revocation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Refresh tokens and revocation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Refresh tokens and revocation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "API-only users",
+      "slug": "security/api-only-users"
+    },
+    "nextTopic": {
+      "title": "Sandbox and production credential separation",
+      "slug": "security/sandbox-and-production-credential-separation"
+    },
+    "markReviewedKey": "security-refresh-tokens-and-revocation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-saml-and-openid-connect",
+    "slug": "security/saml-and-openid-connect",
+    "relPath": "security/saml-and-openid-connect.html",
+    "isSectionOverview": false,
+    "title": "SAML and OpenID Connect",
+    "summary": "SAML and OpenID Connect controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 5 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>SAML and OpenID Connect controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>SAML and OpenID Connect</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/certificates-and-signatures.html\">\n      Certificates and signatures\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define SAML and OpenID Connect and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> SAML and OpenID Connect controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to SAML and OpenID Connect?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does SAML and OpenID Connect preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should SAML and OpenID Connect not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make SAML and OpenID Connect safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test SAML and OpenID Connect for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor SAML and OpenID Connect?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      },
+      {
+        "title": "Certificates and signatures",
+        "slug": "security/certificates-and-signatures"
+      }
+    ],
+    "prevTopic": {
+      "title": "Client credentials flow",
+      "slug": "security/client-credentials-flow"
+    },
+    "nextTopic": {
+      "title": "Mutual TLS",
+      "slug": "security/mutual-tls"
+    },
+    "markReviewedKey": "security-saml-and-openid-connect",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-sandbox-and-production-credential-separation",
+    "slug": "security/sandbox-and-production-credential-separation",
+    "relPath": "security/sandbox-and-production-credential-separation.html",
+    "isSectionOverview": false,
+    "title": "Sandbox and production credential separation",
+    "summary": "Sandbox and production credential separation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 17 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Sandbox and production credential separation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Sandbox and production credential separation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Sandbox and production credential separation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Sandbox and production credential separation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Sandbox and production credential separation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Sandbox and production credential separation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Sandbox and production credential separation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Sandbox and production credential separation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Sandbox and production credential separation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Sandbox and production credential separation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "Refresh tokens and revocation",
+      "slug": "security/refresh-tokens-and-revocation"
+    },
+    "nextTopic": {
+      "title": "ETL and ELT",
+      "slug": "data/etl-and-elt"
+    },
+    "markReviewedKey": "security-sandbox-and-production-credential-separation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "security-secret-rotation",
+    "slug": "security/secret-rotation",
+    "relPath": "security/secret-rotation.html",
+    "isSectionOverview": false,
+    "title": "Secret rotation",
+    "summary": "Secret rotation is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Security and Identity",
+    "sectionSlug": "security",
+    "eyebrow": "Section 8 · Topic 13 of 17",
+    "chips": [
+      "Security and Identity",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Secret rotation is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Secret rotation measurable by defining ownership, expected behavior, limits, security, and failure handling within security and identity, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Secret rotation where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Secret rotation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Secret rotation</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Secret rotation, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Secret rotation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Secret rotation, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Secret rotation without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/security/oauth-2-0.html\">\n      OAuth 2.0\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/authorization-code-flow.html\">\n      Authorization code flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/jwt-bearer-flow.html\">\n      JWT bearer flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/client-credentials-flow.html\">\n      Client credentials flow\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/saml-and-openid-connect.html\">\n      SAML and OpenID Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/mutual-tls.html\">\n      Mutual TLS\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/named-and-external-credentials.html\">\n      Named and External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/security/connected-apps.html\">\n      Connected Apps\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Secret rotation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Secret rotation is a Salesforce integration security and identity control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Secret rotation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Secret rotation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Secret rotation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Secret rotation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Secret rotation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Secret rotation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Secret rotation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "OAuth 2.0",
+        "slug": "security/oauth-2-0"
+      },
+      {
+        "title": "Authorization code flow",
+        "slug": "security/authorization-code-flow"
+      },
+      {
+        "title": "JWT bearer flow",
+        "slug": "security/jwt-bearer-flow"
+      },
+      {
+        "title": "Client credentials flow",
+        "slug": "security/client-credentials-flow"
+      },
+      {
+        "title": "SAML and OpenID Connect",
+        "slug": "security/saml-and-openid-connect"
+      },
+      {
+        "title": "Mutual TLS",
+        "slug": "security/mutual-tls"
+      },
+      {
+        "title": "Named and External Credentials",
+        "slug": "security/named-and-external-credentials"
+      },
+      {
+        "title": "Connected Apps",
+        "slug": "security/connected-apps"
+      }
+    ],
+    "prevTopic": {
+      "title": "Least privilege",
+      "slug": "security/least-privilege"
+    },
+    "nextTopic": {
+      "title": "Integration users and Permission Sets",
+      "slug": "security/integration-users-and-permission-sets"
+    },
+    "markReviewedKey": "security-secret-rotation",
+    "markReviewedType": "topic"
+  }
+]
