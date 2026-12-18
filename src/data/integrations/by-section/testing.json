@@ -1,0 +1,1584 @@
+[
+  {
+    "id": "testing-apex-unit-testing",
+    "slug": "testing/apex-unit-testing",
+    "relPath": "testing/apex-unit-testing.html",
+    "isSectionOverview": false,
+    "title": "Apex unit testing",
+    "summary": "Apex unit testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 1 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Apex unit testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Apex unit testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Apex unit testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Apex unit testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Apex unit testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Apex unit testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Apex unit testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Apex unit testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Apex unit testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Apex unit testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "AI and Agentforce services",
+      "slug": "platforms/ai-and-agentforce-services"
+    },
+    "nextTopic": {
+      "title": "HttpCalloutMock",
+      "slug": "testing/httpcalloutmock"
+    },
+    "markReviewedKey": "testing-apex-unit-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-api-schema-validation",
+    "slug": "testing/api-schema-validation",
+    "relPath": "testing/api-schema-validation.html",
+    "isSectionOverview": false,
+    "title": "API schema validation",
+    "summary": "API schema validation is a Salesforce integration testing integration solutions control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 6 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API schema validation is a Salesforce integration testing integration solutions control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API schema validation measurable by defining ownership, expected behavior, limits, security, and failure handling within testing integration solutions, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API schema validation where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API schema validation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API schema validation</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API schema validation, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API schema validation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API schema validation, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API schema validation without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API schema validation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API schema validation is a Salesforce integration testing integration solutions control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API schema validation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API schema validation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API schema validation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API schema validation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API schema validation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API schema validation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API schema validation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Contract testing",
+      "slug": "testing/contract-testing"
+    },
+    "nextTopic": {
+      "title": "Integration and end-to-end testing",
+      "slug": "testing/integration-and-end-to-end-testing"
+    },
+    "markReviewedKey": "testing-api-schema-validation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-chaos-and-resilience-testing",
+    "slug": "testing/chaos-and-resilience-testing",
+    "relPath": "testing/chaos-and-resilience-testing.html",
+    "isSectionOverview": false,
+    "title": "Chaos and resilience testing",
+    "summary": "Chaos and resilience testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 11 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Chaos and resilience testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Chaos and resilience testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Chaos and resilience testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Chaos and resilience testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Chaos and resilience testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Chaos and resilience testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Chaos and resilience testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Chaos and resilience testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Chaos and resilience testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Chaos and resilience testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Load and performance testing",
+      "slug": "testing/load-and-performance-testing"
+    },
+    "nextTopic": {
+      "title": "Test data ownership and masking",
+      "slug": "testing/test-data-ownership-and-masking"
+    },
+    "markReviewedKey": "testing-chaos-and-resilience-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-contract-testing",
+    "slug": "testing/contract-testing",
+    "relPath": "testing/contract-testing.html",
+    "isSectionOverview": false,
+    "title": "Contract testing",
+    "summary": "Contract testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 5 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Contract testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Contract testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Contract testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Contract testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Contract testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Contract testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Contract testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Contract testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Contract testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Contract testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Static and dynamic mocks",
+      "slug": "testing/static-and-dynamic-mocks"
+    },
+    "nextTopic": {
+      "title": "API schema validation",
+      "slug": "testing/api-schema-validation"
+    },
+    "markReviewedKey": "testing-contract-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-duplicate-and-replay-testing",
+    "slug": "testing/duplicate-and-replay-testing",
+    "relPath": "testing/duplicate-and-replay-testing.html",
+    "isSectionOverview": false,
+    "title": "Duplicate and replay testing",
+    "summary": "Duplicate and replay testing makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 9 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Duplicate and replay testing makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Duplicate and replay testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Duplicate and replay testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Duplicate and replay testing makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Duplicate and replay testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Duplicate and replay testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Duplicate and replay testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Duplicate and replay testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Duplicate and replay testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Duplicate and replay testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Negative and timeout testing",
+      "slug": "testing/negative-and-timeout-testing"
+    },
+    "nextTopic": {
+      "title": "Load and performance testing",
+      "slug": "testing/load-and-performance-testing"
+    },
+    "markReviewedKey": "testing-duplicate-and-replay-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-httpcalloutmock",
+    "slug": "testing/httpcalloutmock",
+    "relPath": "testing/httpcalloutmock.html",
+    "isSectionOverview": false,
+    "title": "HttpCalloutMock",
+    "summary": "HttpCalloutMock verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 2 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>HttpCalloutMock verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>HttpCalloutMock</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define HttpCalloutMock and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> HttpCalloutMock verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to HttpCalloutMock?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does HttpCalloutMock preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should HttpCalloutMock not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make HttpCalloutMock safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test HttpCalloutMock for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor HttpCalloutMock?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Apex unit testing",
+      "slug": "testing/apex-unit-testing"
+    },
+    "nextTopic": {
+      "title": "Test.startTest and Test.stopTest",
+      "slug": "testing/test-starttest-and-test-stoptest"
+    },
+    "markReviewedKey": "testing-httpcalloutmock",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-integration-and-end-to-end-testing",
+    "slug": "testing/integration-and-end-to-end-testing",
+    "relPath": "testing/integration-and-end-to-end-testing.html",
+    "isSectionOverview": false,
+    "title": "Integration and end-to-end testing",
+    "summary": "Integration and end-to-end testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 7 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Integration and end-to-end testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Integration and end-to-end testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Integration and end-to-end testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Integration and end-to-end testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Integration and end-to-end testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Integration and end-to-end testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Integration and end-to-end testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Integration and end-to-end testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Integration and end-to-end testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Integration and end-to-end testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "API schema validation",
+      "slug": "testing/api-schema-validation"
+    },
+    "nextTopic": {
+      "title": "Negative and timeout testing",
+      "slug": "testing/negative-and-timeout-testing"
+    },
+    "markReviewedKey": "testing-integration-and-end-to-end-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-load-and-performance-testing",
+    "slug": "testing/load-and-performance-testing",
+    "relPath": "testing/load-and-performance-testing.html",
+    "isSectionOverview": false,
+    "title": "Load and performance testing",
+    "summary": "Load and performance testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 10 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Load and performance testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Load and performance testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Load and performance testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Load and performance testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Load and performance testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Load and performance testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Load and performance testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Load and performance testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Load and performance testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Load and performance testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Duplicate and replay testing",
+      "slug": "testing/duplicate-and-replay-testing"
+    },
+    "nextTopic": {
+      "title": "Chaos and resilience testing",
+      "slug": "testing/chaos-and-resilience-testing"
+    },
+    "markReviewedKey": "testing-load-and-performance-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-negative-and-timeout-testing",
+    "slug": "testing/negative-and-timeout-testing",
+    "relPath": "testing/negative-and-timeout-testing.html",
+    "isSectionOverview": false,
+    "title": "Negative and timeout testing",
+    "summary": "Negative and timeout testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 8 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Negative and timeout testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Negative and timeout testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Negative and timeout testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Negative and timeout testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Negative and timeout testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Negative and timeout testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Negative and timeout testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Negative and timeout testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Negative and timeout testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Negative and timeout testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration and end-to-end testing",
+      "slug": "testing/integration-and-end-to-end-testing"
+    },
+    "nextTopic": {
+      "title": "Duplicate and replay testing",
+      "slug": "testing/duplicate-and-replay-testing"
+    },
+    "markReviewedKey": "testing-negative-and-timeout-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-poison-message-testing",
+    "slug": "testing/poison-message-testing",
+    "relPath": "testing/poison-message-testing.html",
+    "isSectionOverview": false,
+    "title": "Poison-message testing",
+    "summary": "Poison-message testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 14 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Poison-message testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Poison-message testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Poison-message testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Poison-message testing verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Poison-message testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Poison-message testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Poison-message testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Poison-message testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Poison-message testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Poison-message testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Sandbox synchronization",
+      "slug": "testing/sandbox-synchronization"
+    },
+    "nextTopic": {
+      "title": "API design standards",
+      "slug": "governance/api-design-standards"
+    },
+    "markReviewedKey": "testing-poison-message-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-sandbox-synchronization",
+    "slug": "testing/sandbox-synchronization",
+    "relPath": "testing/sandbox-synchronization.html",
+    "isSectionOverview": false,
+    "title": "Sandbox synchronization",
+    "summary": "Sandbox synchronization is a Salesforce integration testing integration solutions control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 13 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Sandbox synchronization is a Salesforce integration testing integration solutions control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Sandbox synchronization measurable by defining ownership, expected behavior, limits, security, and failure handling within testing integration solutions, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Sandbox synchronization where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Sandbox synchronization when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Sandbox synchronization</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Sandbox synchronization, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Sandbox synchronization</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Sandbox synchronization, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Sandbox synchronization without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Sandbox synchronization and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Sandbox synchronization is a Salesforce integration testing integration solutions control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Sandbox synchronization?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Sandbox synchronization preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Sandbox synchronization not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Sandbox synchronization when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Sandbox synchronization safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Sandbox synchronization for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Sandbox synchronization?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Test data ownership and masking",
+      "slug": "testing/test-data-ownership-and-masking"
+    },
+    "nextTopic": {
+      "title": "Poison-message testing",
+      "slug": "testing/poison-message-testing"
+    },
+    "markReviewedKey": "testing-sandbox-synchronization",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-static-and-dynamic-mocks",
+    "slug": "testing/static-and-dynamic-mocks",
+    "relPath": "testing/static-and-dynamic-mocks.html",
+    "isSectionOverview": false,
+    "title": "Static and dynamic mocks",
+    "summary": "Static and dynamic mocks verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 4 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Static and dynamic mocks verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Static and dynamic mocks</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Static and dynamic mocks and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Static and dynamic mocks verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Static and dynamic mocks?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Static and dynamic mocks preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Static and dynamic mocks not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Static and dynamic mocks safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Static and dynamic mocks for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Static and dynamic mocks?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Test.startTest and Test.stopTest",
+      "slug": "testing/test-starttest-and-test-stoptest"
+    },
+    "nextTopic": {
+      "title": "Contract testing",
+      "slug": "testing/contract-testing"
+    },
+    "markReviewedKey": "testing-static-and-dynamic-mocks",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-test-data-ownership-and-masking",
+    "slug": "testing/test-data-ownership-and-masking",
+    "relPath": "testing/test-data-ownership-and-masking.html",
+    "isSectionOverview": false,
+    "title": "Test data ownership and masking",
+    "summary": "Test data ownership and masking verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 12 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Test data ownership and masking verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Test data ownership and masking</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/test-starttest-and-test-stoptest.html\">\n      Test.startTest and Test.stopTest\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Test data ownership and masking and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Test data ownership and masking verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Test data ownership and masking?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Test data ownership and masking preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Test data ownership and masking not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Test data ownership and masking safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Test data ownership and masking for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Test data ownership and masking?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Test.startTest and Test.stopTest",
+        "slug": "testing/test-starttest-and-test-stoptest"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "Chaos and resilience testing",
+      "slug": "testing/chaos-and-resilience-testing"
+    },
+    "nextTopic": {
+      "title": "Sandbox synchronization",
+      "slug": "testing/sandbox-synchronization"
+    },
+    "markReviewedKey": "testing-test-data-ownership-and-masking",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "testing-test-starttest-and-test-stoptest",
+    "slug": "testing/test-starttest-and-test-stoptest",
+    "relPath": "testing/test-starttest-and-test-stoptest.html",
+    "isSectionOverview": false,
+    "title": "Test.startTest and Test.stopTest",
+    "summary": "Test.startTest and Test.stopTest verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Testing Integration Solutions",
+    "sectionSlug": "testing",
+    "eyebrow": "Section 14 · Topic 3 of 14",
+    "chips": [
+      "Testing Integration Solutions",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Test.startTest and Test.stopTest verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Test.startTest and Test.stopTest</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/testing/apex-unit-testing.html\">\n      Apex unit testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/httpcalloutmock.html\">\n      HttpCalloutMock\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/static-and-dynamic-mocks.html\">\n      Static and dynamic mocks\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/contract-testing.html\">\n      Contract testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/api-schema-validation.html\">\n      API schema validation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/integration-and-end-to-end-testing.html\">\n      Integration and end-to-end testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/negative-and-timeout-testing.html\">\n      Negative and timeout testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/testing/duplicate-and-replay-testing.html\">\n      Duplicate and replay testing\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Test.startTest and Test.stopTest and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Test.startTest and Test.stopTest verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Test.startTest and Test.stopTest?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Test.startTest and Test.stopTest preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Test.startTest and Test.stopTest not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Test.startTest and Test.stopTest safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Test.startTest and Test.stopTest for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Test.startTest and Test.stopTest?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Apex unit testing",
+        "slug": "testing/apex-unit-testing"
+      },
+      {
+        "title": "HttpCalloutMock",
+        "slug": "testing/httpcalloutmock"
+      },
+      {
+        "title": "Static and dynamic mocks",
+        "slug": "testing/static-and-dynamic-mocks"
+      },
+      {
+        "title": "Contract testing",
+        "slug": "testing/contract-testing"
+      },
+      {
+        "title": "API schema validation",
+        "slug": "testing/api-schema-validation"
+      },
+      {
+        "title": "Integration and end-to-end testing",
+        "slug": "testing/integration-and-end-to-end-testing"
+      },
+      {
+        "title": "Negative and timeout testing",
+        "slug": "testing/negative-and-timeout-testing"
+      },
+      {
+        "title": "Duplicate and replay testing",
+        "slug": "testing/duplicate-and-replay-testing"
+      }
+    ],
+    "prevTopic": {
+      "title": "HttpCalloutMock",
+      "slug": "testing/httpcalloutmock"
+    },
+    "nextTopic": {
+      "title": "Static and dynamic mocks",
+      "slug": "testing/static-and-dynamic-mocks"
+    },
+    "markReviewedKey": "testing-test-starttest-and-test-stoptest",
+    "markReviewedType": "topic"
+  }
+]

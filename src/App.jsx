@@ -16,6 +16,9 @@ const ArchitectReference = lazy(() => import('./ArchitectReference.jsx'))
 const GlobalSearchModal = lazy(() => import('./GlobalSearchModal.jsx'))
 const Blog = lazy(() => import('./Blog.jsx'))
 const IntegrationWorkbook = lazy(() => import('./IntegrationWorkbook.jsx'))
+const IntegrationTopicPage = lazy(() => import('./IntegrationPages.jsx').then(m => ({ default: m.IntegrationTopicPage })))
+const IntegrationSectionPage = lazy(() => import('./IntegrationPages.jsx').then(m => ({ default: m.IntegrationSectionPage })))
+const IntegrationHubPage = lazy(() => import('./IntegrationPages.jsx').then(m => ({ default: m.IntegrationHubPage })))
 
 const TAB_ROUTES = {
   roadmap: '/roadmap.html',
@@ -37,7 +40,7 @@ const routeToTab = (pathname) => {
   if (route === '/cta-cases.html' || route === '/scenarios.html') return 'scenarios'
   if (route === '/interview.html') return 'interview'
   if (route === '/blog.html' || route.startsWith('/blog/')) return 'blog'
-  if (route === '/integrations.html') return 'integrations'
+  if (route === '/integrations.html' || route.startsWith('/integrations/')) return 'integrations'
   if (route === '/workbooks.html' || route.startsWith('/workbooks/')) return 'library'
   return 'roadmap'
 }
@@ -311,12 +314,22 @@ const App = () => {
     if (initialPath === '/' || !initialPath.toLowerCase().endsWith('.html')) {
       pushRoute(initialPath === '/' ? '/index.html' : '/index.html', true)
     }
+    // Set initial navIntent for integrations
+    const initialTab = routeToTab(initialPath)
+    if (initialTab === 'integrations') {
+      setNavIntent({ tab: 'integrations', path: initialPath, nonce: Date.now() })
+    }
 
     const onPopState = () => {
-      const tab = routeToTab(window.location.pathname)
+      const pathname = window.location.pathname
+      const tab = routeToTab(pathname)
       setActiveTab(tab)
-      setNavIntent(null)
-      const workbookId = workbookIdFromRoute(window.location.pathname)
+      if (tab === 'integrations') {
+        setNavIntent({ tab: 'integrations', path: pathname, nonce: Date.now() })
+      } else {
+        setNavIntent(null)
+      }
+      const workbookId = workbookIdFromRoute(pathname)
       if (workbookId) {
         const match = projects.find(p => p.id === workbookId || p.id.startsWith(workbookId))
         setSelectedProject(match || null)
@@ -371,6 +384,15 @@ const App = () => {
 
   const navigateTo = useCallback((tab, intent = {}) => {
     const targetTab = tab || 'roadmap'
+    
+    // Handle integration internal navigation (topic/section paths)
+    if (targetTab === 'integrations' && typeof tab === 'string' && tab.startsWith('/integrations/')) {
+      setNavIntent({ tab: 'integrations', path: tab, nonce: Date.now() })
+      pushRoute(tab)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    
     if (targetTab === 'library' && intent?.workbookId) {
       const match = projects.find(p => p.id === intent.workbookId || p.id.startsWith(intent.workbookId))
       if (match) {
@@ -466,9 +488,41 @@ const App = () => {
           <Blog />
         </Suspense>
       ) : activeTab === 'integrations' ? (
-        <Suspense fallback={<div className="loading">Loading Integration Workbook…</div>}>
-          <IntegrationWorkbook />
-        </Suspense>
+        (() => {
+          const path = navIntent?.path || window.location.pathname
+          const isHub = path === '/integrations.html'
+          const isSection = path.match(/^\/integrations\/([^/]+)\.html$/)
+          const isTopic = path.match(/^\/integrations\/.+\.html$/) && !isSection
+          
+          if (isHub) {
+            return (
+              <Suspense fallback={<div className="loading">Loading Integration Hub…</div>}>
+                <IntegrationHubPage onNavigate={navigateTo} />
+              </Suspense>
+            )
+          }
+          if (isSection) {
+            const sectionSlug = path.match(/^\/integrations\/([^/]+)\.html$/)[1]
+            return (
+              <Suspense fallback={<div className="loading">Loading Integration Section…</div>}>
+                <IntegrationSectionPage slug={sectionSlug} onNavigate={navigateTo} />
+              </Suspense>
+            )
+          }
+          if (isTopic) {
+            const topicSlug = path.replace('/integrations/', '').replace('.html', '')
+            return (
+              <Suspense fallback={<div className="loading">Loading Integration Topic…</div>}>
+                <IntegrationTopicPage slug={topicSlug} onNavigate={navigateTo} />
+              </Suspense>
+            )
+          }
+          return (
+            <Suspense fallback={<div className="loading">Loading Integration Workbook…</div>}>
+              <IntegrationWorkbook />
+            </Suspense>
+          )
+        })()
       ) : selectedProject ? (
         <Workbook
           project={selectedProject}

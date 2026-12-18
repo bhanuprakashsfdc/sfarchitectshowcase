@@ -1,0 +1,1697 @@
+[
+  {
+    "id": "assessment-apply-oauth-and-least-privilege",
+    "slug": "assessment/apply-oauth-and-least-privilege",
+    "relPath": "assessment/apply-oauth-and-least-privilege.html",
+    "isSectionOverview": false,
+    "title": "Apply OAuth and least privilege",
+    "summary": "Apply OAuth and least privilege controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 5 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Apply OAuth and least privilege controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Apply OAuth and least privilege</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Apply OAuth and least privilege and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Apply OAuth and least privilege controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Apply OAuth and least privilege?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Apply OAuth and least privilege preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Apply OAuth and least privilege not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Apply OAuth and least privilege safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Apply OAuth and least privilege for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Apply OAuth and least privilege?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Use external IDs and idempotency",
+      "slug": "assessment/use-external-ids-and-idempotency"
+    },
+    "nextTopic": {
+      "title": "Recognize trigger callout limits",
+      "slug": "assessment/recognize-trigger-callout-limits"
+    },
+    "markReviewedKey": "assessment-apply-oauth-and-least-privilege",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-build-replay-and-dead-letter-recovery",
+    "slug": "assessment/build-replay-and-dead-letter-recovery",
+    "relPath": "assessment/build-replay-and-dead-letter-recovery.html",
+    "isSectionOverview": false,
+    "title": "Build replay and dead-letter recovery",
+    "summary": "Build replay and dead-letter recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 10 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Build replay and dead-letter recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Build replay and dead-letter recovery</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Build replay and dead-letter recovery and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Build replay and dead-letter recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Build replay and dead-letter recovery?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Build replay and dead-letter recovery preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Build replay and dead-letter recovery not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Build replay and dead-letter recovery safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Build replay and dead-letter recovery for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Build replay and dead-letter recovery?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      }
+    ],
+    "prevTopic": {
+      "title": "Explain CDC and Platform Events",
+      "slug": "assessment/explain-cdc-and-platform-events"
+    },
+    "nextTopic": {
+      "title": "Reconcile source and target records",
+      "slug": "assessment/reconcile-source-and-target-records"
+    },
+    "markReviewedKey": "assessment-build-replay-and-dead-letter-recovery",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-classify-retry-behavior",
+    "slug": "assessment/classify-retry-behavior",
+    "relPath": "assessment/classify-retry-behavior.html",
+    "isSectionOverview": false,
+    "title": "Classify retry behavior",
+    "summary": "Classify retry behavior makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 7 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Classify retry behavior makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Classify retry behavior</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Classify retry behavior and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Classify retry behavior makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Classify retry behavior?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Classify retry behavior preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Classify retry behavior not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Classify retry behavior safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Classify retry behavior for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Classify retry behavior?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Recognize trigger callout limits",
+      "slug": "assessment/recognize-trigger-callout-limits"
+    },
+    "nextTopic": {
+      "title": "Design for bulk volume",
+      "slug": "assessment/design-for-bulk-volume"
+    },
+    "markReviewedKey": "assessment-classify-retry-behavior",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-design-for-bulk-volume",
+    "slug": "assessment/design-for-bulk-volume",
+    "relPath": "assessment/design-for-bulk-volume.html",
+    "isSectionOverview": false,
+    "title": "Design for bulk volume",
+    "summary": "Design for bulk volume processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 8 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Design for bulk volume processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It lowers API and callout overhead, controls row locking and governor limits, exposes successful and failed rows, and makes large migrations or nightly synchronization practical.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for migrations, nightly loads, data warehouse synchronization, large account or order updates, and grouped outbound payloads.</p>\n        <p><strong>Do not use when:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use external IDs and source-system keys</li><li>Choose serial or parallel processing based on lock contention</li><li>Keep payload groups within heap, callout, and transaction limits</li><li>Read every failed row or job result</li><li>Reconcile control totals and replay only corrected work</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Bulk API 2.0 uploads 500,000 Account rows and returns a job Id. The operator polls status, downloads failedResults, fixes the source rows, and resubmits only failures.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Design for bulk volume</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A nightly ERP load creates 200,000 order lines. Salesforce uses serial or parallel mode based on parent locks, external IDs for upserts, and reconciliation totals for success and failure.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>REST API</th><td>Low-to-medium synchronous CRUD.</td></tr>\n    <tr><th>Composite API</th><td>Few related operations with reference IDs and optional all-or-none behavior.</td></tr>\n    <tr><th>Bulk API</th><td>Large asynchronous file/job ingestion.</td></tr>\n    <tr><th>Batch Apex</th><td>Salesforce compute for chunked reads, transformations, and grouped callouts.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>One callout per row</li><li>Ignoring failedResults</li><li>Retrying the complete file after partial success</li><li>Using parallel mode for heavily shared parent records</li><li>No source-to-target total reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Design for bulk volume and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Design for bulk volume processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Design for bulk volume?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Design for bulk volume preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Design for bulk volume not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Design for bulk volume safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Design for bulk volume for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Design for bulk volume?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Classify retry behavior",
+      "slug": "assessment/classify-retry-behavior"
+    },
+    "nextTopic": {
+      "title": "Explain CDC and Platform Events",
+      "slug": "assessment/explain-cdc-and-platform-events"
+    },
+    "markReviewedKey": "assessment-design-for-bulk-volume",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-design-sync-and-async-interfaces",
+    "slug": "assessment/design-sync-and-async-interfaces",
+    "relPath": "assessment/design-sync-and-async-interfaces.html",
+    "isSectionOverview": false,
+    "title": "Design sync and async interfaces",
+    "summary": "Design sync and async interfaces is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 3 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Design sync and async interfaces is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Design sync and async interfaces measurable by defining ownership, expected behavior, limits, security, and failure handling within assessment checklist, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Design sync and async interfaces where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Design sync and async interfaces when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Design sync and async interfaces</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Design sync and async interfaces, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Design sync and async interfaces</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Design sync and async interfaces, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Design sync and async interfaces without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Design sync and async interfaces and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Design sync and async interfaces is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Design sync and async interfaces?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Design sync and async interfaces preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Design sync and async interfaces not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Design sync and async interfaces when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Design sync and async interfaces safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Design sync and async interfaces for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Design sync and async interfaces?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Explain API versus event trade-offs",
+      "slug": "assessment/explain-api-versus-event-trade-offs"
+    },
+    "nextTopic": {
+      "title": "Use external IDs and idempotency",
+      "slug": "assessment/use-external-ids-and-idempotency"
+    },
+    "markReviewedKey": "assessment-design-sync-and-async-interfaces",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-document-integration-contracts",
+    "slug": "assessment/document-integration-contracts",
+    "relPath": "assessment/document-integration-contracts.html",
+    "isSectionOverview": false,
+    "title": "Document integration contracts",
+    "summary": "Document integration contracts verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 12 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Document integration contracts verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Most integration failures occur at boundaries: schemas, authentication, limits, partial success, retry behavior, and downstream outages rather than the happy path.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use unit mocks for Apex callouts, contract tests for API compatibility, sandbox integration tests for endpoints, and load or chaos tests for capacity and resilience.</p>\n        <p><strong>Do not use when:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Test success and every major failure category</li><li>Use masked integration test data</li><li>Verify External Id and duplicate behavior</li><li>Run contract and schema compatibility checks</li><li>Test load and dependency outage recovery</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Apex HttpCalloutMock returns 201, 400, 429, and 503. Tests verify one record mutation, no retry for permanent errors, replay safety, and correlation log writes.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Document integration contracts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A CI pipeline validates OpenAPI compatibility, runs Salesforce tests, performs sandbox order creation, and blocks deployment if duplicate or replay scenarios fail.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Apex unit test</th><td>Fast Salesforce logic and callout mock coverage.</td></tr>\n    <tr><th>Contract test</th><td>Validates producer and consumer payload compatibility.</td></tr>\n    <tr><th>Integration test</th><td>Runs Salesforce and external components together.</td></tr>\n    <tr><th>Load/chaos test</th><td>Validates capacity and resilience under stress or outage.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Testing only the happy path</li><li>Mocking every response as 200</li><li>Production credentials in test code</li><li>No schema compatibility test</li><li>No partial-success or replay test</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Document integration contracts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Document integration contracts verifies integration behavior through executable Salesforce and external-system tests, including success, negative, timeout, duplicate, replay, load, and contract scenarios. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Document integration contracts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Document integration contracts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Document integration contracts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not return only HTTP 200 mocks or test solely against production. Do not treat an external system manual acceptance test as automated regression coverage. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Document integration contracts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Document integration contracts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Document integration contracts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      }
+    ],
+    "prevTopic": {
+      "title": "Reconcile source and target records",
+      "slug": "assessment/reconcile-source-and-target-records"
+    },
+    "nextTopic": {
+      "title": "Troubleshoot end to end",
+      "slug": "assessment/troubleshoot-end-to-end"
+    },
+    "markReviewedKey": "assessment-document-integration-contracts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-explain-api-versus-event-trade-offs",
+    "slug": "assessment/explain-api-versus-event-trade-offs",
+    "relPath": "assessment/explain-api-versus-event-trade-offs.html",
+    "isSectionOverview": false,
+    "title": "Explain API versus event trade-offs",
+    "summary": "Explain API versus event trade-offs is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 2 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Explain API versus event trade-offs is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Explain API versus event trade-offs measurable by defining ownership, expected behavior, limits, security, and failure handling within assessment checklist, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Explain API versus event trade-offs where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Explain API versus event trade-offs when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Explain API versus event trade-offs</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Explain API versus event trade-offs, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Explain API versus event trade-offs</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Explain API versus event trade-offs, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Explain API versus event trade-offs without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Explain API versus event trade-offs and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Explain API versus event trade-offs is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Explain API versus event trade-offs?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Explain API versus event trade-offs preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Explain API versus event trade-offs not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Explain API versus event trade-offs when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Explain API versus event trade-offs safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Explain API versus event trade-offs for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Explain API versus event trade-offs?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Select the correct mechanism",
+      "slug": "assessment/select-the-correct-mechanism"
+    },
+    "nextTopic": {
+      "title": "Design sync and async interfaces",
+      "slug": "assessment/design-sync-and-async-interfaces"
+    },
+    "markReviewedKey": "assessment-explain-api-versus-event-trade-offs",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-explain-architecture-alternatives",
+    "slug": "assessment/explain-architecture-alternatives",
+    "relPath": "assessment/explain-architecture-alternatives.html",
+    "isSectionOverview": false,
+    "title": "Explain architecture alternatives",
+    "summary": "Explain architecture alternatives is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 14 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Explain architecture alternatives is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Explain architecture alternatives measurable by defining ownership, expected behavior, limits, security, and failure handling within assessment checklist, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Explain architecture alternatives where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Explain architecture alternatives when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Explain architecture alternatives</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Explain architecture alternatives, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Explain architecture alternatives</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Explain architecture alternatives, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Explain architecture alternatives without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Explain architecture alternatives and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Explain architecture alternatives is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Explain architecture alternatives?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Explain architecture alternatives preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Explain architecture alternatives not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Explain architecture alternatives when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Explain architecture alternatives safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Explain architecture alternatives for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Explain architecture alternatives?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      }
+    ],
+    "prevTopic": {
+      "title": "Troubleshoot end to end",
+      "slug": "assessment/troubleshoot-end-to-end"
+    },
+    "nextTopic": {
+      "title": "Plan cutover, rollback, and hypercare",
+      "slug": "assessment/plan-cutover-rollback-and-hypercare"
+    },
+    "markReviewedKey": "assessment-explain-architecture-alternatives",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-explain-cdc-and-platform-events",
+    "slug": "assessment/explain-cdc-and-platform-events",
+    "relPath": "assessment/explain-cdc-and-platform-events.html",
+    "isSectionOverview": false,
+    "title": "Explain CDC and Platform Events",
+    "summary": "Explain CDC and Platform Events communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 9 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Explain CDC and Platform Events communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Explain CDC and Platform Events</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Explain CDC and Platform Events and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Explain CDC and Platform Events communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Explain CDC and Platform Events?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Explain CDC and Platform Events preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Explain CDC and Platform Events not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Explain CDC and Platform Events safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Explain CDC and Platform Events for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Explain CDC and Platform Events?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      }
+    ],
+    "prevTopic": {
+      "title": "Design for bulk volume",
+      "slug": "assessment/design-for-bulk-volume"
+    },
+    "nextTopic": {
+      "title": "Build replay and dead-letter recovery",
+      "slug": "assessment/build-replay-and-dead-letter-recovery"
+    },
+    "markReviewedKey": "assessment-explain-cdc-and-platform-events",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-plan-cutover-rollback-and-hypercare",
+    "slug": "assessment/plan-cutover-rollback-and-hypercare",
+    "relPath": "assessment/plan-cutover-rollback-and-hypercare.html",
+    "isSectionOverview": false,
+    "title": "Plan cutover, rollback, and hypercare",
+    "summary": "Plan cutover, rollback, and hypercare controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 15 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Plan cutover, rollback, and hypercare controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Integration cutovers involve endpoints, credentials, schemas, data movement, dependent releases, and operational ownership. A release plan is needed to prevent partial activation.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use a formal deployment and cutover plan for new interfaces, contract migrations, credential changes, bulk cutover, or changes in system of record.</p>\n        <p><strong>Do not use when:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use environment-specific configuration</li><li>Validate credentials and certificates before go-live</li><li>Sequence producer, contract, consumer, and data migration</li><li>Define entry/exit and rollback criteria</li><li>Run hypercare reconciliation and support handoff</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A release first deploys Salesforce metadata and disabled feature flags, validates Named Credentials in staging, activates consumers, flips the cutover flag, and reconciles the first control totals.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Plan cutover, rollback, and hypercare</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>The ERP replacement cutover deploys new endpoints, migrates External Id values, enables CDC consumers, runs smoke tests, and retains the old adapter for 30 days.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Blue/green</th><td>Moves traffic between complete versions with fast rollback.</td></tr>\n    <tr><th>Canary</th><td>Activates a small controlled audience or record set.</td></tr>\n    <tr><th>Big-bang cutover</th><td>Fast but highest rollback and reconciliation risk.</td></tr>\n    <tr><th>Feature flag</th><td>Controls behavior independently of metadata deployment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Deploying secrets outside the approved credential process</li><li>Activating bidirectional sync before conflict rules</li><li>No cutover owner or rollback trigger</li><li>Skipping sandbox contract compatibility</li><li>No post-cutover reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Plan cutover, rollback, and hypercare and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Plan cutover, rollback, and hypercare controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Plan cutover, rollback, and hypercare?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Plan cutover, rollback, and hypercare preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Plan cutover, rollback, and hypercare not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Plan cutover, rollback, and hypercare safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Plan cutover, rollback, and hypercare for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Plan cutover, rollback, and hypercare?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      }
+    ],
+    "prevTopic": {
+      "title": "Explain architecture alternatives",
+      "slug": "assessment/explain-architecture-alternatives"
+    },
+    "nextTopic": {
+      "title": "Finish workbook",
+      "slug": "/integrations"
+    },
+    "markReviewedKey": "assessment-plan-cutover-rollback-and-hypercare",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-recognize-trigger-callout-limits",
+    "slug": "assessment/recognize-trigger-callout-limits",
+    "relPath": "assessment/recognize-trigger-callout-limits.html",
+    "isSectionOverview": false,
+    "title": "Recognize trigger callout limits",
+    "summary": "Recognize trigger callout limits is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 6 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Recognize trigger callout limits is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Recognize trigger callout limits measurable by defining ownership, expected behavior, limits, security, and failure handling within assessment checklist, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Recognize trigger callout limits where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Recognize trigger callout limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Recognize trigger callout limits</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Recognize trigger callout limits, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Recognize trigger callout limits</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Recognize trigger callout limits, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Recognize trigger callout limits without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Recognize trigger callout limits and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Recognize trigger callout limits is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Recognize trigger callout limits?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Recognize trigger callout limits preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Recognize trigger callout limits not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Recognize trigger callout limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Recognize trigger callout limits safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Recognize trigger callout limits for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Recognize trigger callout limits?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Apply OAuth and least privilege",
+      "slug": "assessment/apply-oauth-and-least-privilege"
+    },
+    "nextTopic": {
+      "title": "Classify retry behavior",
+      "slug": "assessment/classify-retry-behavior"
+    },
+    "markReviewedKey": "assessment-recognize-trigger-callout-limits",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-reconcile-source-and-target-records",
+    "slug": "assessment/reconcile-source-and-target-records",
+    "relPath": "assessment/reconcile-source-and-target-records.html",
+    "isSectionOverview": false,
+    "title": "Reconcile source and target records",
+    "summary": "Reconcile source and target records is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 11 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Reconcile source and target records is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Reconcile source and target records measurable by defining ownership, expected behavior, limits, security, and failure handling within assessment checklist, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Reconcile source and target records where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Reconcile source and target records when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Reconcile source and target records</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Reconcile source and target records, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Reconcile source and target records</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Reconcile source and target records, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Reconcile source and target records without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Reconcile source and target records and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Reconcile source and target records is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Reconcile source and target records?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Reconcile source and target records preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Reconcile source and target records not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Reconcile source and target records when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Reconcile source and target records safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Reconcile source and target records for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Reconcile source and target records?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      }
+    ],
+    "prevTopic": {
+      "title": "Build replay and dead-letter recovery",
+      "slug": "assessment/build-replay-and-dead-letter-recovery"
+    },
+    "nextTopic": {
+      "title": "Document integration contracts",
+      "slug": "assessment/document-integration-contracts"
+    },
+    "markReviewedKey": "assessment-reconcile-source-and-target-records",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-select-the-correct-mechanism",
+    "slug": "assessment/select-the-correct-mechanism",
+    "relPath": "assessment/select-the-correct-mechanism.html",
+    "isSectionOverview": false,
+    "title": "Select the correct mechanism",
+    "summary": "Select the correct mechanism is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 1 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Select the correct mechanism is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Select the correct mechanism measurable by defining ownership, expected behavior, limits, security, and failure handling within assessment checklist, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Select the correct mechanism where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Select the correct mechanism when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Select the correct mechanism</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Select the correct mechanism, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Select the correct mechanism</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Select the correct mechanism, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Select the correct mechanism without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Select the correct mechanism and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Select the correct mechanism is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Select the correct mechanism?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Select the correct mechanism preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Select the correct mechanism not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Select the correct mechanism when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Select the correct mechanism safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Select the correct mechanism for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Select the correct mechanism?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Privacy and data residency",
+      "slug": "capstone/privacy-and-data-residency"
+    },
+    "nextTopic": {
+      "title": "Explain API versus event trade-offs",
+      "slug": "assessment/explain-api-versus-event-trade-offs"
+    },
+    "markReviewedKey": "assessment-select-the-correct-mechanism",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-troubleshoot-end-to-end",
+    "slug": "assessment/troubleshoot-end-to-end",
+    "relPath": "assessment/troubleshoot-end-to-end.html",
+    "isSectionOverview": false,
+    "title": "Troubleshoot end to end",
+    "summary": "Troubleshoot end to end is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 13 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Troubleshoot end to end is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Troubleshoot end to end measurable by defining ownership, expected behavior, limits, security, and failure handling within assessment checklist, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Troubleshoot end to end where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Troubleshoot end to end when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Troubleshoot end to end</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Troubleshoot end to end, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Troubleshoot end to end</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Troubleshoot end to end, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Troubleshoot end to end without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/use-external-ids-and-idempotency.html\">\n      Use external IDs and idempotency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Troubleshoot end to end and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Troubleshoot end to end is a Salesforce integration assessment checklist control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Troubleshoot end to end?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Troubleshoot end to end preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Troubleshoot end to end not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Troubleshoot end to end when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Troubleshoot end to end safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Troubleshoot end to end for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Troubleshoot end to end?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Use external IDs and idempotency",
+        "slug": "assessment/use-external-ids-and-idempotency"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      }
+    ],
+    "prevTopic": {
+      "title": "Document integration contracts",
+      "slug": "assessment/document-integration-contracts"
+    },
+    "nextTopic": {
+      "title": "Explain architecture alternatives",
+      "slug": "assessment/explain-architecture-alternatives"
+    },
+    "markReviewedKey": "assessment-troubleshoot-end-to-end",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "assessment-use-external-ids-and-idempotency",
+    "slug": "assessment/use-external-ids-and-idempotency",
+    "relPath": "assessment/use-external-ids-and-idempotency.html",
+    "isSectionOverview": false,
+    "title": "Use external IDs and idempotency",
+    "summary": "Use external IDs and idempotency makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Assessment Checklist",
+    "sectionSlug": "assessment",
+    "eyebrow": "Section 28 · Topic 4 of 15",
+    "chips": [
+      "Assessment Checklist",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Use external IDs and idempotency makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Use external IDs and idempotency</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/assessment/select-the-correct-mechanism.html\">\n      Select the correct mechanism\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-api-versus-event-trade-offs.html\">\n      Explain API versus event trade-offs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-sync-and-async-interfaces.html\">\n      Design sync and async interfaces\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/apply-oauth-and-least-privilege.html\">\n      Apply OAuth and least privilege\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/recognize-trigger-callout-limits.html\">\n      Recognize trigger callout limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/classify-retry-behavior.html\">\n      Classify retry behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/design-for-bulk-volume.html\">\n      Design for bulk volume\n    </a>\n    <a class=\"related-link\" href=\"/integrations/assessment/explain-cdc-and-platform-events.html\">\n      Explain CDC and Platform Events\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Use external IDs and idempotency and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Use external IDs and idempotency makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Use external IDs and idempotency?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Use external IDs and idempotency preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Use external IDs and idempotency not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Use external IDs and idempotency safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Use external IDs and idempotency for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Use external IDs and idempotency?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Select the correct mechanism",
+        "slug": "assessment/select-the-correct-mechanism"
+      },
+      {
+        "title": "Explain API versus event trade-offs",
+        "slug": "assessment/explain-api-versus-event-trade-offs"
+      },
+      {
+        "title": "Design sync and async interfaces",
+        "slug": "assessment/design-sync-and-async-interfaces"
+      },
+      {
+        "title": "Apply OAuth and least privilege",
+        "slug": "assessment/apply-oauth-and-least-privilege"
+      },
+      {
+        "title": "Recognize trigger callout limits",
+        "slug": "assessment/recognize-trigger-callout-limits"
+      },
+      {
+        "title": "Classify retry behavior",
+        "slug": "assessment/classify-retry-behavior"
+      },
+      {
+        "title": "Design for bulk volume",
+        "slug": "assessment/design-for-bulk-volume"
+      },
+      {
+        "title": "Explain CDC and Platform Events",
+        "slug": "assessment/explain-cdc-and-platform-events"
+      }
+    ],
+    "prevTopic": {
+      "title": "Design sync and async interfaces",
+      "slug": "assessment/design-sync-and-async-interfaces"
+    },
+    "nextTopic": {
+      "title": "Apply OAuth and least privilege",
+      "slug": "assessment/apply-oauth-and-least-privilege"
+    },
+    "markReviewedKey": "assessment-use-external-ids-and-idempotency",
+    "markReviewedType": "topic"
+  }
+]

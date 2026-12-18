@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "salesforce-connect-cache-and-freshness",
+    "slug": "salesforce-connect/cache-and-freshness",
+    "relPath": "salesforce-connect/cache-and-freshness.html",
+    "isSectionOverview": false,
+    "title": "Cache and freshness",
+    "summary": "Cache and freshness is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 8 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Cache and freshness is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Cache and freshness measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Cache and freshness where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Cache and freshness when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Cache and freshness</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Cache and freshness, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Cache and freshness</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Cache and freshness, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Cache and freshness without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Cache and freshness and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Cache and freshness is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Cache and freshness?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Cache and freshness preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Cache and freshness not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Cache and freshness when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Cache and freshness safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Cache and freshness for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Cache and freshness?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "Query, sorting, and pagination limits",
+      "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+    },
+    "nextTopic": {
+      "title": "Virtual versus replicated data",
+      "slug": "salesforce-connect/virtual-versus-replicated-data"
+    },
+    "markReviewedKey": "salesforce-connect-cache-and-freshness",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-cross-org-adapter-architecture",
+    "slug": "salesforce-connect/cross-org-adapter-architecture",
+    "relPath": "salesforce-connect/cross-org-adapter-architecture.html",
+    "isSectionOverview": false,
+    "title": "Cross-org adapter architecture",
+    "summary": "Cross-org adapter architecture is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 6 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Cross-org adapter architecture is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Cross-org adapter architecture measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Cross-org adapter architecture where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Cross-org adapter architecture when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Cross-org adapter architecture</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Cross-org adapter architecture, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Cross-org adapter architecture</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Cross-org adapter architecture, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Cross-org adapter architecture without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Cross-org adapter architecture and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Cross-org adapter architecture is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Cross-org adapter architecture?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Cross-org adapter architecture preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Cross-org adapter architecture not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Cross-org adapter architecture when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Cross-org adapter architecture safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Cross-org adapter architecture for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Cross-org adapter architecture?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "External Connector services",
+      "slug": "salesforce-connect/external-connector-services"
+    },
+    "nextTopic": {
+      "title": "Query, sorting, and pagination limits",
+      "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+    },
+    "markReviewedKey": "salesforce-connect-cross-org-adapter-architecture",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-external-availability-and-latency",
+    "slug": "salesforce-connect/external-availability-and-latency",
+    "relPath": "salesforce-connect/external-availability-and-latency.html",
+    "isSectionOverview": false,
+    "title": "External availability and latency",
+    "summary": "External availability and latency is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 10 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>External availability and latency is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes External availability and latency measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use External availability and latency where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid External availability and latency when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for External availability and latency</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies External availability and latency, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>External availability and latency</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes External availability and latency, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using External availability and latency without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define External availability and latency and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> External availability and latency is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to External availability and latency?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does External availability and latency preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should External availability and latency not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid External availability and latency when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make External availability and latency safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test External availability and latency for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor External availability and latency?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      }
+    ],
+    "prevTopic": {
+      "title": "Virtual versus replicated data",
+      "slug": "salesforce-connect/virtual-versus-replicated-data"
+    },
+    "nextTopic": {
+      "title": "Security enforcement",
+      "slug": "salesforce-connect/security-enforcement"
+    },
+    "markReviewedKey": "salesforce-connect-external-availability-and-latency",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-external-connector-services",
+    "slug": "salesforce-connect/external-connector-services",
+    "relPath": "salesforce-connect/external-connector-services.html",
+    "isSectionOverview": false,
+    "title": "External Connector services",
+    "summary": "External Connector services is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 5 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>External Connector services is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes External Connector services measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use External Connector services where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid External Connector services when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for External Connector services</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies External Connector services, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>External Connector services</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes External Connector services, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using External Connector services without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define External Connector services and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> External Connector services is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to External Connector services?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does External Connector services preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should External Connector services not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid External Connector services when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make External Connector services safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test External Connector services for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor External Connector services?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "OData adapters",
+      "slug": "salesforce-connect/odata-adapters"
+    },
+    "nextTopic": {
+      "title": "Cross-org adapter architecture",
+      "slug": "salesforce-connect/cross-org-adapter-architecture"
+    },
+    "markReviewedKey": "salesforce-connect-external-connector-services",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-external-lookup-relationships",
+    "slug": "salesforce-connect/external-lookup-relationships",
+    "relPath": "salesforce-connect/external-lookup-relationships.html",
+    "isSectionOverview": false,
+    "title": "External Lookup relationships",
+    "summary": "External Lookup relationships is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 3 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>External Lookup relationships is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes External Lookup relationships measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use External Lookup relationships where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid External Lookup relationships when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for External Lookup relationships</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies External Lookup relationships, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>External Lookup relationships</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes External Lookup relationships, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using External Lookup relationships without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define External Lookup relationships and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> External Lookup relationships is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to External Lookup relationships?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does External Lookup relationships preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should External Lookup relationships not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid External Lookup relationships when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make External Lookup relationships safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test External Lookup relationships for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor External Lookup relationships?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "External Objects",
+      "slug": "salesforce-connect/external-objects"
+    },
+    "nextTopic": {
+      "title": "OData adapters",
+      "slug": "salesforce-connect/odata-adapters"
+    },
+    "markReviewedKey": "salesforce-connect-external-lookup-relationships",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-external-objects",
+    "slug": "salesforce-connect/external-objects",
+    "relPath": "salesforce-connect/external-objects.html",
+    "isSectionOverview": false,
+    "title": "External Objects",
+    "summary": "External Objects is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 2 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>External Objects is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes External Objects measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use External Objects where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid External Objects when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for External Objects</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies External Objects, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>External Objects</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes External Objects, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using External Objects without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define External Objects and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> External Objects is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to External Objects?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does External Objects preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should External Objects not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid External Objects when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make External Objects safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test External Objects for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor External Objects?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "Salesforce Connect",
+      "slug": "salesforce-connect/salesforce-connect"
+    },
+    "nextTopic": {
+      "title": "External Lookup relationships",
+      "slug": "salesforce-connect/external-lookup-relationships"
+    },
+    "markReviewedKey": "salesforce-connect-external-objects",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-odata-adapters",
+    "slug": "salesforce-connect/odata-adapters",
+    "relPath": "salesforce-connect/odata-adapters.html",
+    "isSectionOverview": false,
+    "title": "OData adapters",
+    "summary": "OData adapters is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 4 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>OData adapters is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes OData adapters measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use OData adapters where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid OData adapters when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for OData adapters</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies OData adapters, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>OData adapters</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes OData adapters, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using OData adapters without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define OData adapters and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> OData adapters is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to OData adapters?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does OData adapters preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should OData adapters not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid OData adapters when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make OData adapters safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test OData adapters for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor OData adapters?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "External Lookup relationships",
+      "slug": "salesforce-connect/external-lookup-relationships"
+    },
+    "nextTopic": {
+      "title": "External Connector services",
+      "slug": "salesforce-connect/external-connector-services"
+    },
+    "markReviewedKey": "salesforce-connect-odata-adapters",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-query-sorting-and-pagination-limits",
+    "slug": "salesforce-connect/query-sorting-and-pagination-limits",
+    "relPath": "salesforce-connect/query-sorting-and-pagination-limits.html",
+    "isSectionOverview": false,
+    "title": "Query, sorting, and pagination limits",
+    "summary": "Query, sorting, and pagination limits is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 7 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Query, sorting, and pagination limits is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Query, sorting, and pagination limits measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Query, sorting, and pagination limits where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Query, sorting, and pagination limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Query, sorting, and pagination limits</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Query, sorting, and pagination limits, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Query, sorting, and pagination limits</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Query, sorting, and pagination limits, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Query, sorting, and pagination limits without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Query, sorting, and pagination limits and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Query, sorting, and pagination limits is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Query, sorting, and pagination limits?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Query, sorting, and pagination limits preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Query, sorting, and pagination limits not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Query, sorting, and pagination limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Query, sorting, and pagination limits safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Query, sorting, and pagination limits for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Query, sorting, and pagination limits?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "Cross-org adapter architecture",
+      "slug": "salesforce-connect/cross-org-adapter-architecture"
+    },
+    "nextTopic": {
+      "title": "Cache and freshness",
+      "slug": "salesforce-connect/cache-and-freshness"
+    },
+    "markReviewedKey": "salesforce-connect-query-sorting-and-pagination-limits",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-salesforce-connect",
+    "slug": "salesforce-connect/salesforce-connect",
+    "relPath": "salesforce-connect/salesforce-connect.html",
+    "isSectionOverview": false,
+    "title": "Salesforce Connect",
+    "summary": "Salesforce Connect is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 1 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Salesforce Connect is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Salesforce Connect measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Salesforce Connect where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Salesforce Connect when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Salesforce Connect</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Salesforce Connect, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Salesforce Connect</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Salesforce Connect, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Salesforce Connect without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/virtual-versus-replicated-data.html\">\n      Virtual versus replicated data\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Salesforce Connect and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Salesforce Connect is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Salesforce Connect?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Salesforce Connect preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Salesforce Connect not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Salesforce Connect when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Salesforce Connect safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Salesforce Connect for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Salesforce Connect?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      },
+      {
+        "title": "Virtual versus replicated data",
+        "slug": "salesforce-connect/virtual-versus-replicated-data"
+      }
+    ],
+    "prevTopic": {
+      "title": "HIPAA and PCI-sensitive flows",
+      "slug": "scenarios/hipaa-and-pci-sensitive-flows"
+    },
+    "nextTopic": {
+      "title": "External Objects",
+      "slug": "salesforce-connect/external-objects"
+    },
+    "markReviewedKey": "salesforce-connect-salesforce-connect",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-security-enforcement",
+    "slug": "salesforce-connect/security-enforcement",
+    "relPath": "salesforce-connect/security-enforcement.html",
+    "isSectionOverview": false,
+    "title": "Security enforcement",
+    "summary": "Security enforcement is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 11 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Security enforcement is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Security enforcement measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Security enforcement where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Security enforcement when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Security enforcement</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Security enforcement, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Security enforcement</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Security enforcement, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Security enforcement without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Security enforcement and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Security enforcement is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Security enforcement?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Security enforcement preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Security enforcement not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Security enforcement when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Security enforcement safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Security enforcement for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Security enforcement?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      }
+    ],
+    "prevTopic": {
+      "title": "External availability and latency",
+      "slug": "salesforce-connect/external-availability-and-latency"
+    },
+    "nextTopic": {
+      "title": "Private Connect",
+      "slug": "connectivity/private-connect"
+    },
+    "markReviewedKey": "salesforce-connect-security-enforcement",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-connect-virtual-versus-replicated-data",
+    "slug": "salesforce-connect/virtual-versus-replicated-data",
+    "relPath": "salesforce-connect/virtual-versus-replicated-data.html",
+    "isSectionOverview": false,
+    "title": "Virtual versus replicated data",
+    "summary": "Virtual versus replicated data is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Connect and Virtual Data",
+    "sectionSlug": "salesforce-connect",
+    "eyebrow": "Section 17 · Topic 9 of 11",
+    "chips": [
+      "Salesforce Connect and Virtual Data",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Virtual versus replicated data is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Virtual versus replicated data measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce connect and virtual data, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Virtual versus replicated data where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Virtual versus replicated data when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Virtual versus replicated data</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Virtual versus replicated data, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Virtual versus replicated data</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Virtual versus replicated data, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Virtual versus replicated data without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/salesforce-connect.html\">\n      Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-lookup-relationships.html\">\n      External Lookup relationships\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/odata-adapters.html\">\n      OData adapters\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/external-connector-services.html\">\n      External Connector services\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cross-org-adapter-architecture.html\">\n      Cross-org adapter architecture\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/query-sorting-and-pagination-limits.html\">\n      Query, sorting, and pagination limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-connect/cache-and-freshness.html\">\n      Cache and freshness\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Virtual versus replicated data and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Virtual versus replicated data is a Salesforce integration salesforce connect and virtual data control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Virtual versus replicated data?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Virtual versus replicated data preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Virtual versus replicated data not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Virtual versus replicated data when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Virtual versus replicated data safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Virtual versus replicated data for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Virtual versus replicated data?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Salesforce Connect",
+        "slug": "salesforce-connect/salesforce-connect"
+      },
+      {
+        "title": "External Objects",
+        "slug": "salesforce-connect/external-objects"
+      },
+      {
+        "title": "External Lookup relationships",
+        "slug": "salesforce-connect/external-lookup-relationships"
+      },
+      {
+        "title": "OData adapters",
+        "slug": "salesforce-connect/odata-adapters"
+      },
+      {
+        "title": "External Connector services",
+        "slug": "salesforce-connect/external-connector-services"
+      },
+      {
+        "title": "Cross-org adapter architecture",
+        "slug": "salesforce-connect/cross-org-adapter-architecture"
+      },
+      {
+        "title": "Query, sorting, and pagination limits",
+        "slug": "salesforce-connect/query-sorting-and-pagination-limits"
+      },
+      {
+        "title": "Cache and freshness",
+        "slug": "salesforce-connect/cache-and-freshness"
+      }
+    ],
+    "prevTopic": {
+      "title": "Cache and freshness",
+      "slug": "salesforce-connect/cache-and-freshness"
+    },
+    "nextTopic": {
+      "title": "External availability and latency",
+      "slug": "salesforce-connect/external-availability-and-latency"
+    },
+    "markReviewedKey": "salesforce-connect-virtual-versus-replicated-data",
+    "markReviewedType": "topic"
+  }
+]

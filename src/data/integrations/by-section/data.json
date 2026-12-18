@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "data-data-quality",
+    "slug": "data/data-quality",
+    "relPath": "data/data-quality.html",
+    "isSectionOverview": false,
+    "title": "Data quality",
+    "summary": "Data quality is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 6 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Data quality is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Data quality measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Data quality where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Data quality when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Data quality</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Data quality, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Data quality</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Data quality, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Data quality without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Data quality and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Data quality is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Data quality?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Data quality preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Data quality not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Data quality when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Data quality safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Data quality for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Data quality?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Mapping and transformation",
+      "slug": "data/mapping-and-transformation"
+    },
+    "nextTopic": {
+      "title": "Deduplication",
+      "slug": "data/deduplication"
+    },
+    "markReviewedKey": "data-data-quality",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-deduplication",
+    "slug": "data/deduplication",
+    "relPath": "data/deduplication.html",
+    "isSectionOverview": false,
+    "title": "Deduplication",
+    "summary": "Deduplication is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 7 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Deduplication is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Deduplication measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Deduplication where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Deduplication when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Deduplication</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Deduplication, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Deduplication</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Deduplication, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Deduplication without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Deduplication and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Deduplication is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Deduplication?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Deduplication preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Deduplication not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Deduplication when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Deduplication safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Deduplication for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Deduplication?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Data quality",
+      "slug": "data/data-quality"
+    },
+    "nextTopic": {
+      "title": "Master data management",
+      "slug": "data/master-data-management"
+    },
+    "markReviewedKey": "data-deduplication",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-delta-detection",
+    "slug": "data/delta-detection",
+    "relPath": "data/delta-detection.html",
+    "isSectionOverview": false,
+    "title": "Delta detection",
+    "summary": "Delta detection is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 3 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Delta detection is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Delta detection measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Delta detection where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Delta detection when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Delta detection</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Delta detection, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Delta detection</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Delta detection, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Delta detection without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Delta detection and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Delta detection is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Delta detection?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Delta detection preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Delta detection not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Delta detection when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Delta detection safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Delta detection for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Delta detection?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Full and incremental loads",
+      "slug": "data/full-and-incremental-loads"
+    },
+    "nextTopic": {
+      "title": "Upsert and external IDs",
+      "slug": "data/upsert-and-external-ids"
+    },
+    "markReviewedKey": "data-delta-detection",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-etl-and-elt",
+    "slug": "data/etl-and-elt",
+    "relPath": "data/etl-and-elt.html",
+    "isSectionOverview": false,
+    "title": "ETL and ELT",
+    "summary": "ETL and ELT is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 1 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>ETL and ELT is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes ETL and ELT measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use ETL and ELT where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid ETL and ELT when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for ETL and ELT</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies ETL and ELT, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>ETL and ELT</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes ETL and ELT, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using ETL and ELT without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define ETL and ELT and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> ETL and ELT is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to ETL and ELT?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does ETL and ELT preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should ETL and ELT not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid ETL and ELT when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make ETL and ELT safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test ETL and ELT for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor ETL and ELT?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Sandbox and production credential separation",
+      "slug": "security/sandbox-and-production-credential-separation"
+    },
+    "nextTopic": {
+      "title": "Full and incremental loads",
+      "slug": "data/full-and-incremental-loads"
+    },
+    "markReviewedKey": "data-etl-and-elt",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-full-and-incremental-loads",
+    "slug": "data/full-and-incremental-loads",
+    "relPath": "data/full-and-incremental-loads.html",
+    "isSectionOverview": false,
+    "title": "Full and incremental loads",
+    "summary": "Full and incremental loads is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 2 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Full and incremental loads is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Full and incremental loads measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Full and incremental loads where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Full and incremental loads when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Full and incremental loads</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Full and incremental loads, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Full and incremental loads</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Full and incremental loads, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Full and incremental loads without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Full and incremental loads and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Full and incremental loads is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Full and incremental loads?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Full and incremental loads preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Full and incremental loads not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Full and incremental loads when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Full and incremental loads safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Full and incremental loads for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Full and incremental loads?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "ETL and ELT",
+      "slug": "data/etl-and-elt"
+    },
+    "nextTopic": {
+      "title": "Delta detection",
+      "slug": "data/delta-detection"
+    },
+    "markReviewedKey": "data-full-and-incremental-loads",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-large-volume-migration",
+    "slug": "data/large-volume-migration",
+    "relPath": "data/large-volume-migration.html",
+    "isSectionOverview": false,
+    "title": "Large-volume migration",
+    "summary": "Large-volume migration is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 11 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Large-volume migration is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Large-volume migration measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Large-volume migration where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Large-volume migration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Large-volume migration</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Large-volume migration, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Large-volume migration</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Large-volume migration, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Large-volume migration without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Large-volume migration and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Large-volume migration is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Large-volume migration?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Large-volume migration preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Large-volume migration not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Large-volume migration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Large-volume migration safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Large-volume migration for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Large-volume migration?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      }
+    ],
+    "prevTopic": {
+      "title": "Referential integrity",
+      "slug": "data/referential-integrity"
+    },
+    "nextTopic": {
+      "title": "Reconciliation",
+      "slug": "data/reconciliation"
+    },
+    "markReviewedKey": "data-large-volume-migration",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-mapping-and-transformation",
+    "slug": "data/mapping-and-transformation",
+    "relPath": "data/mapping-and-transformation.html",
+    "isSectionOverview": false,
+    "title": "Mapping and transformation",
+    "summary": "Mapping and transformation is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 5 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Mapping and transformation is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Mapping and transformation measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Mapping and transformation where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Mapping and transformation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Mapping and transformation</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Mapping and transformation, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Mapping and transformation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Mapping and transformation, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Mapping and transformation without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Mapping and transformation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Mapping and transformation is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Mapping and transformation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Mapping and transformation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Mapping and transformation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Mapping and transformation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Mapping and transformation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Mapping and transformation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Mapping and transformation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Upsert and external IDs",
+      "slug": "data/upsert-and-external-ids"
+    },
+    "nextTopic": {
+      "title": "Data quality",
+      "slug": "data/data-quality"
+    },
+    "markReviewedKey": "data-mapping-and-transformation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-master-data-management",
+    "slug": "data/master-data-management",
+    "relPath": "data/master-data-management.html",
+    "isSectionOverview": false,
+    "title": "Master data management",
+    "summary": "Master data management is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 8 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Master data management is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Master data management measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Master data management where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Master data management when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Master data management</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Master data management, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Master data management</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Master data management, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Master data management without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Master data management and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Master data management is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Master data management?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Master data management preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Master data management not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Master data management when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Master data management safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Master data management for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Master data management?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Deduplication",
+      "slug": "data/deduplication"
+    },
+    "nextTopic": {
+      "title": "Record ownership",
+      "slug": "data/record-ownership"
+    },
+    "markReviewedKey": "data-master-data-management",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-reconciliation",
+    "slug": "data/reconciliation",
+    "relPath": "data/reconciliation.html",
+    "isSectionOverview": false,
+    "title": "Reconciliation",
+    "summary": "Reconciliation is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 12 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Reconciliation is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Reconciliation measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Reconciliation where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Reconciliation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Reconciliation</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Reconciliation, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Reconciliation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Reconciliation, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Reconciliation without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Reconciliation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Reconciliation is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Reconciliation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Reconciliation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Reconciliation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Reconciliation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Reconciliation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Reconciliation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Reconciliation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      }
+    ],
+    "prevTopic": {
+      "title": "Large-volume migration",
+      "slug": "data/large-volume-migration"
+    },
+    "nextTopic": {
+      "title": "Retention and soft deletion",
+      "slug": "data/retention-and-soft-deletion"
+    },
+    "markReviewedKey": "data-reconciliation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-record-ownership",
+    "slug": "data/record-ownership",
+    "relPath": "data/record-ownership.html",
+    "isSectionOverview": false,
+    "title": "Record ownership",
+    "summary": "Record ownership is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 9 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Record ownership is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Record ownership measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Record ownership where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Record ownership when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Record ownership</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Record ownership, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Record ownership</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Record ownership, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Record ownership without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Record ownership and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Record ownership is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Record ownership?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Record ownership preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Record ownership not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Record ownership when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Record ownership safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Record ownership for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Record ownership?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      }
+    ],
+    "prevTopic": {
+      "title": "Master data management",
+      "slug": "data/master-data-management"
+    },
+    "nextTopic": {
+      "title": "Referential integrity",
+      "slug": "data/referential-integrity"
+    },
+    "markReviewedKey": "data-record-ownership",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-referential-integrity",
+    "slug": "data/referential-integrity",
+    "relPath": "data/referential-integrity.html",
+    "isSectionOverview": false,
+    "title": "Referential integrity",
+    "summary": "Referential integrity is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 10 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Referential integrity is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Referential integrity measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Referential integrity where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Referential integrity when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Referential integrity</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Referential integrity, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Referential integrity</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Referential integrity, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Referential integrity without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Referential integrity and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Referential integrity is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Referential integrity?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Referential integrity preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Referential integrity not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Referential integrity when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Referential integrity safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Referential integrity for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Referential integrity?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      }
+    ],
+    "prevTopic": {
+      "title": "Record ownership",
+      "slug": "data/record-ownership"
+    },
+    "nextTopic": {
+      "title": "Large-volume migration",
+      "slug": "data/large-volume-migration"
+    },
+    "markReviewedKey": "data-referential-integrity",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-retention-and-soft-deletion",
+    "slug": "data/retention-and-soft-deletion",
+    "relPath": "data/retention-and-soft-deletion.html",
+    "isSectionOverview": false,
+    "title": "Retention and soft deletion",
+    "summary": "Retention and soft deletion is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 13 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Retention and soft deletion is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Retention and soft deletion measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Retention and soft deletion where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Retention and soft deletion when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Retention and soft deletion</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Retention and soft deletion, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Retention and soft deletion</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Retention and soft deletion, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Retention and soft deletion without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/upsert-and-external-ids.html\">\n      Upsert and external IDs\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Retention and soft deletion and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Retention and soft deletion is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Retention and soft deletion?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Retention and soft deletion preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Retention and soft deletion not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Retention and soft deletion when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Retention and soft deletion safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Retention and soft deletion for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Retention and soft deletion?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Upsert and external IDs",
+        "slug": "data/upsert-and-external-ids"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      }
+    ],
+    "prevTopic": {
+      "title": "Reconciliation",
+      "slug": "data/reconciliation"
+    },
+    "nextTopic": {
+      "title": "Batch Apex",
+      "slug": "bulk/batch-apex"
+    },
+    "markReviewedKey": "data-retention-and-soft-deletion",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "data-upsert-and-external-ids",
+    "slug": "data/upsert-and-external-ids",
+    "relPath": "data/upsert-and-external-ids.html",
+    "isSectionOverview": false,
+    "title": "Upsert and external IDs",
+    "summary": "Upsert and external IDs is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Data Integration",
+    "sectionSlug": "data",
+    "eyebrow": "Section 9 · Topic 4 of 13",
+    "chips": [
+      "Data Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Upsert and external IDs is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Upsert and external IDs measurable by defining ownership, expected behavior, limits, security, and failure handling within data integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Upsert and external IDs where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Upsert and external IDs when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Upsert and external IDs</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Upsert and external IDs, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Upsert and external IDs</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Upsert and external IDs, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Upsert and external IDs without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/data/etl-and-elt.html\">\n      ETL and ELT\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/full-and-incremental-loads.html\">\n      Full and incremental loads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/delta-detection.html\">\n      Delta detection\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/mapping-and-transformation.html\">\n      Mapping and transformation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/data-quality.html\">\n      Data quality\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/deduplication.html\">\n      Deduplication\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/master-data-management.html\">\n      Master data management\n    </a>\n    <a class=\"related-link\" href=\"/integrations/data/record-ownership.html\">\n      Record ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Upsert and external IDs and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Upsert and external IDs is a Salesforce integration data integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Upsert and external IDs?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Upsert and external IDs preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Upsert and external IDs not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Upsert and external IDs when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Upsert and external IDs safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Upsert and external IDs for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Upsert and external IDs?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "ETL and ELT",
+        "slug": "data/etl-and-elt"
+      },
+      {
+        "title": "Full and incremental loads",
+        "slug": "data/full-and-incremental-loads"
+      },
+      {
+        "title": "Delta detection",
+        "slug": "data/delta-detection"
+      },
+      {
+        "title": "Mapping and transformation",
+        "slug": "data/mapping-and-transformation"
+      },
+      {
+        "title": "Data quality",
+        "slug": "data/data-quality"
+      },
+      {
+        "title": "Deduplication",
+        "slug": "data/deduplication"
+      },
+      {
+        "title": "Master data management",
+        "slug": "data/master-data-management"
+      },
+      {
+        "title": "Record ownership",
+        "slug": "data/record-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Delta detection",
+      "slug": "data/delta-detection"
+    },
+    "nextTopic": {
+      "title": "Mapping and transformation",
+      "slug": "data/mapping-and-transformation"
+    },
+    "markReviewedKey": "data-upsert-and-external-ids",
+    "markReviewedType": "topic"
+  }
+]

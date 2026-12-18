@@ -1,0 +1,1132 @@
+[
+  {
+    "id": "learning-architect-middleware-observability-governance-resilience",
+    "slug": "learning/architect-middleware-observability-governance-resilience",
+    "relPath": "learning/architect-middleware-observability-governance-resilience.html",
+    "isSectionOverview": false,
+    "title": "Architect: middleware, observability, governance, resilience",
+    "summary": "Architect: middleware, observability, governance, resilience is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 3 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Architect: middleware, observability, governance, resilience is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Architect: middleware, observability, governance, resilience measurable by defining ownership, expected behavior, limits, security, and failure handling within recommended learning sequence, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Architect: middleware, observability, governance, resilience where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Architect: middleware, observability, governance, resilience when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Architect: middleware, observability, governance, resilience</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Architect: middleware, observability, governance, resilience, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Architect: middleware, observability, governance, resilience</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Architect: middleware, observability, governance, resilience, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Architect: middleware, observability, governance, resilience without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Architect: middleware, observability, governance, resilience and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Architect: middleware, observability, governance, resilience is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Architect: middleware, observability, governance, resilience?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Architect: middleware, observability, governance, resilience preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Architect: middleware, observability, governance, resilience not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Architect: middleware, observability, governance, resilience when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Architect: middleware, observability, governance, resilience safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Architect: middleware, observability, governance, resilience for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Architect: middleware, observability, governance, resilience?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+      "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+    },
+    "nextTopic": {
+      "title": "Specialist: MuleSoft",
+      "slug": "learning/specialist-mulesoft"
+    },
+    "markReviewedKey": "learning-architect-middleware-observability-governance-resilience",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-developer-apex-rest-callouts-async-apex-events-testing",
+    "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing",
+    "relPath": "learning/developer-apex-rest-callouts-async-apex-events-testing.html",
+    "isSectionOverview": false,
+    "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+    "summary": "REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 2 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>REST makes modern Salesforce APIs easier for mobile, web, middleware, and partner developers to consume, test, version, and observe.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use REST for resource CRUD, mobile and web calls, modern JSON APIs, and custom Salesforce endpoints that need clear HTTP status and idempotency behavior.</p>\n        <p><strong>Do not use when:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Resource and HTTP method define the operation</li><li>Use 400/401/403/404/429/5xx intentionally</li><li>Accept bulk lists when possible and return per-record results</li><li>Map External Id and idempotency key before mutation</li><li>Version the contract and keep response errors free of stack traces</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>POST /services/apexrest/v1/orders with an External_Id__c returns 201 and an order status; PATCH /.../ORD-2401 updates the same record without creating a duplicate.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Developer: Apex REST, callouts, async Apex, events, testing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>An Experience Cloud checkout sends order data to an Apex REST service. The service validates account entitlement, creates or updates records with an External Id, and returns per-line status.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>SOAP</th><td>XML/WSDL contract; strong typing and legacy interoperability, but more ceremony.</td></tr>\n    <tr><th>Composite API</th><td>Combines several REST operations and supports dependent reference IDs.</td></tr>\n    <tr><th>Bulk API</th><td>Better for large asynchronous loads than interactive REST.</td></tr>\n    <tr><th>Platform Events</th><td>Asynchronous fan-out instead of a request/response result.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Returning 200 for REST business errors</li><li>Using POST for every operation</li><li>Requiring a Salesforce Id instead of a stable External Id</li><li>No payload size limit or per-record status</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Developer: Apex REST, callouts, async Apex, events, testing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Developer: Apex REST, callouts, async Apex, events, testing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Developer: Apex REST, callouts, async Apex, events, testing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Developer: Apex REST, callouts, async Apex, events, testing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Developer: Apex REST, callouts, async Apex, events, testing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Developer: Apex REST, callouts, async Apex, events, testing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Developer: Apex REST, callouts, async Apex, events, testing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+      "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+    },
+    "nextTopic": {
+      "title": "Architect: middleware, observability, governance, resilience",
+      "slug": "learning/architect-middleware-observability-governance-resilience"
+    },
+    "markReviewedKey": "learning-developer-apex-rest-callouts-async-apex-events-testing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-foundation-rest-soap-http-json-xml-apis-oauth",
+    "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth",
+    "relPath": "learning/foundation-rest-soap-http-json-xml-apis-oauth.html",
+    "isSectionOverview": false,
+    "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+    "summary": "REST and SOAP are two API contract styles. REST uses resource URIs and standard HTTP semantics, usually with JSON; SOAP uses XML envelopes and commonly relies on WSDL/XSD for strongly typed operations. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 1 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>REST and SOAP are two API contract styles. REST uses resource URIs and standard HTTP semantics, usually with JSON; SOAP uses XML envelopes and commonly relies on WSDL/XSD for strongly typed operations.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>REST makes modern Salesforce APIs easier for mobile, web, middleware, and partner developers to consume, test, version, and observe.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use REST for resource CRUD, mobile and web calls, modern JSON APIs, and custom Salesforce endpoints that need clear HTTP status and idempotency behavior.</p>\n        <p><strong>Do not use when:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Resource and HTTP method define the operation</li><li>Use 400/401/403/404/429/5xx intentionally</li><li>Accept bulk lists when possible and return per-record results</li><li>Map External Id and idempotency key before mutation</li><li>Version the contract and keep response errors free of stack traces</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>POST /services/apexrest/v1/orders with an External_Id__c returns 201 and an order status; PATCH /.../ORD-2401 updates the same record without creating a duplicate.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>An Experience Cloud checkout sends order data to an Apex REST service. The service validates account entitlement, creates or updates records with an External Id, and returns per-line status.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>SOAP</th><td>XML/WSDL contract; strong typing and legacy interoperability, but more ceremony.</td></tr>\n    <tr><th>Composite API</th><td>Combines several REST operations and supports dependent reference IDs.</td></tr>\n    <tr><th>Bulk API</th><td>Better for large asynchronous loads than interactive REST.</td></tr>\n    <tr><th>Platform Events</th><td>Asynchronous fan-out instead of a request/response result.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Returning 200 for REST business errors</li><li>Using POST for every operation</li><li>Requiring a Salesforce Id instead of a stable External Id</li><li>No payload size limit or per-record status</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> REST and SOAP are two API contract styles. REST uses resource URIs and standard HTTP semantics, usually with JSON; SOAP uses XML envelopes and commonly relies on WSDL/XSD for strongly typed operations. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Credential validation",
+      "slug": "deployment/credential-validation"
+    },
+    "nextTopic": {
+      "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+      "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+    },
+    "markReviewedKey": "learning-foundation-rest-soap-http-json-xml-apis-oauth",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-specialist-agentforce-and-ai-integration",
+    "slug": "learning/specialist-agentforce-and-ai-integration",
+    "relPath": "learning/specialist-agentforce-and-ai-integration.html",
+    "isSectionOverview": false,
+    "title": "Specialist: Agentforce and AI integration",
+    "summary": "Specialist: Agentforce and AI integration is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 10 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Specialist: Agentforce and AI integration is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Specialist: Agentforce and AI integration measurable by defining ownership, expected behavior, limits, security, and failure handling within recommended learning sequence, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Specialist: Agentforce and AI integration where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Specialist: Agentforce and AI integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Specialist: Agentforce and AI integration</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Specialist: Agentforce and AI integration, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Specialist: Agentforce and AI integration</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Specialist: Agentforce and AI integration, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Specialist: Agentforce and AI integration without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Specialist: Agentforce and AI integration and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Specialist: Agentforce and AI integration is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Specialist: Agentforce and AI integration?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Specialist: Agentforce and AI integration preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Specialist: Agentforce and AI integration not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Specialist: Agentforce and AI integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Specialist: Agentforce and AI integration safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Specialist: Agentforce and AI integration for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Specialist: Agentforce and AI integration?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      }
+    ],
+    "prevTopic": {
+      "title": "Specialist: Pub/Sub API",
+      "slug": "learning/specialist-pub-sub-api"
+    },
+    "nextTopic": {
+      "title": "Customer and product synchronization",
+      "slug": "capstone/customer-and-product-synchronization"
+    },
+    "markReviewedKey": "learning-specialist-agentforce-and-ai-integration",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-specialist-aws-azure-and-google-cloud",
+    "slug": "learning/specialist-aws-azure-and-google-cloud",
+    "relPath": "learning/specialist-aws-azure-and-google-cloud.html",
+    "isSectionOverview": false,
+    "title": "Specialist: AWS, Azure, and Google Cloud",
+    "summary": "Specialist: AWS, Azure, and Google Cloud is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 6 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Specialist: AWS, Azure, and Google Cloud is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Specialist: AWS, Azure, and Google Cloud measurable by defining ownership, expected behavior, limits, security, and failure handling within recommended learning sequence, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Specialist: AWS, Azure, and Google Cloud where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Specialist: AWS, Azure, and Google Cloud when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Specialist: AWS, Azure, and Google Cloud</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Specialist: AWS, Azure, and Google Cloud, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Specialist: AWS, Azure, and Google Cloud</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Specialist: AWS, Azure, and Google Cloud, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Specialist: AWS, Azure, and Google Cloud without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Specialist: AWS, Azure, and Google Cloud and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Specialist: AWS, Azure, and Google Cloud is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Specialist: AWS, Azure, and Google Cloud?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Specialist: AWS, Azure, and Google Cloud preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Specialist: AWS, Azure, and Google Cloud not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Specialist: AWS, Azure, and Google Cloud when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Specialist: AWS, Azure, and Google Cloud safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Specialist: AWS, Azure, and Google Cloud for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Specialist: AWS, Azure, and Google Cloud?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Specialist: SAP and ERP",
+      "slug": "learning/specialist-sap-and-erp"
+    },
+    "nextTopic": {
+      "title": "Specialist: Salesforce Connect",
+      "slug": "learning/specialist-salesforce-connect"
+    },
+    "markReviewedKey": "learning-specialist-aws-azure-and-google-cloud",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-specialist-data-migration",
+    "slug": "learning/specialist-data-migration",
+    "relPath": "learning/specialist-data-migration.html",
+    "isSectionOverview": false,
+    "title": "Specialist: Data migration",
+    "summary": "Specialist: Data migration is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 8 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Specialist: Data migration is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Specialist: Data migration measurable by defining ownership, expected behavior, limits, security, and failure handling within recommended learning sequence, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Specialist: Data migration where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Specialist: Data migration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Specialist: Data migration</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Specialist: Data migration, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Specialist: Data migration</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Specialist: Data migration, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Specialist: Data migration without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Specialist: Data migration and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Specialist: Data migration is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Specialist: Data migration?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Specialist: Data migration preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Specialist: Data migration not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Specialist: Data migration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Specialist: Data migration safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Specialist: Data migration for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Specialist: Data migration?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Specialist: Salesforce Connect",
+      "slug": "learning/specialist-salesforce-connect"
+    },
+    "nextTopic": {
+      "title": "Specialist: Pub/Sub API",
+      "slug": "learning/specialist-pub-sub-api"
+    },
+    "markReviewedKey": "learning-specialist-data-migration",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-specialist-mulesoft",
+    "slug": "learning/specialist-mulesoft",
+    "relPath": "learning/specialist-mulesoft.html",
+    "isSectionOverview": false,
+    "title": "Specialist: MuleSoft",
+    "summary": "Specialist: MuleSoft is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 4 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Specialist: MuleSoft is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Specialist: MuleSoft measurable by defining ownership, expected behavior, limits, security, and failure handling within recommended learning sequence, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Specialist: MuleSoft where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Specialist: MuleSoft when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Specialist: MuleSoft</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Specialist: MuleSoft, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Specialist: MuleSoft</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Specialist: MuleSoft, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Specialist: MuleSoft without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Specialist: MuleSoft and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Specialist: MuleSoft is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Specialist: MuleSoft?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Specialist: MuleSoft preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Specialist: MuleSoft not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Specialist: MuleSoft when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Specialist: MuleSoft safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Specialist: MuleSoft for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Specialist: MuleSoft?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Architect: middleware, observability, governance, resilience",
+      "slug": "learning/architect-middleware-observability-governance-resilience"
+    },
+    "nextTopic": {
+      "title": "Specialist: SAP and ERP",
+      "slug": "learning/specialist-sap-and-erp"
+    },
+    "markReviewedKey": "learning-specialist-mulesoft",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-specialist-pub-sub-api",
+    "slug": "learning/specialist-pub-sub-api",
+    "relPath": "learning/specialist-pub-sub-api.html",
+    "isSectionOverview": false,
+    "title": "Specialist: Pub/Sub API",
+    "summary": "Specialist: Pub/Sub API communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 9 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Specialist: Pub/Sub API communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Specialist: Pub/Sub API</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Specialist: Pub/Sub API and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Specialist: Pub/Sub API communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Specialist: Pub/Sub API?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Specialist: Pub/Sub API preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Specialist: Pub/Sub API not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Specialist: Pub/Sub API safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Specialist: Pub/Sub API for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Specialist: Pub/Sub API?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      }
+    ],
+    "prevTopic": {
+      "title": "Specialist: Data migration",
+      "slug": "learning/specialist-data-migration"
+    },
+    "nextTopic": {
+      "title": "Specialist: Agentforce and AI integration",
+      "slug": "learning/specialist-agentforce-and-ai-integration"
+    },
+    "markReviewedKey": "learning-specialist-pub-sub-api",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-specialist-salesforce-connect",
+    "slug": "learning/specialist-salesforce-connect",
+    "relPath": "learning/specialist-salesforce-connect.html",
+    "isSectionOverview": false,
+    "title": "Specialist: Salesforce Connect",
+    "summary": "Specialist: Salesforce Connect is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 7 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Specialist: Salesforce Connect is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Specialist: Salesforce Connect measurable by defining ownership, expected behavior, limits, security, and failure handling within recommended learning sequence, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Specialist: Salesforce Connect where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Specialist: Salesforce Connect when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Specialist: Salesforce Connect</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Specialist: Salesforce Connect, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Specialist: Salesforce Connect</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Specialist: Salesforce Connect, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Specialist: Salesforce Connect without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-sap-and-erp.html\">\n      Specialist: SAP and ERP\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Specialist: Salesforce Connect and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Specialist: Salesforce Connect is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Specialist: Salesforce Connect?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Specialist: Salesforce Connect preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Specialist: Salesforce Connect not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Specialist: Salesforce Connect when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Specialist: Salesforce Connect safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Specialist: Salesforce Connect for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Specialist: Salesforce Connect?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: SAP and ERP",
+        "slug": "learning/specialist-sap-and-erp"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Specialist: AWS, Azure, and Google Cloud",
+      "slug": "learning/specialist-aws-azure-and-google-cloud"
+    },
+    "nextTopic": {
+      "title": "Specialist: Data migration",
+      "slug": "learning/specialist-data-migration"
+    },
+    "markReviewedKey": "learning-specialist-salesforce-connect",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "learning-specialist-sap-and-erp",
+    "slug": "learning/specialist-sap-and-erp",
+    "relPath": "learning/specialist-sap-and-erp.html",
+    "isSectionOverview": false,
+    "title": "Specialist: SAP and ERP",
+    "summary": "Specialist: SAP and ERP is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Recommended Learning Sequence",
+    "sectionSlug": "learning",
+    "eyebrow": "Section 26 · Topic 5 of 10",
+    "chips": [
+      "Recommended Learning Sequence",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Specialist: SAP and ERP is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Specialist: SAP and ERP measurable by defining ownership, expected behavior, limits, security, and failure handling within recommended learning sequence, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Specialist: SAP and ERP where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Specialist: SAP and ERP when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Specialist: SAP and ERP</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Specialist: SAP and ERP, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Specialist: SAP and ERP</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Specialist: SAP and ERP, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Specialist: SAP and ERP without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/learning/foundation-rest-soap-http-json-xml-apis-oauth.html\">\n      Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/developer-apex-rest-callouts-async-apex-events-testing.html\">\n      Developer: Apex REST, callouts, async Apex, events, testing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/architect-middleware-observability-governance-resilience.html\">\n      Architect: middleware, observability, governance, resilience\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-mulesoft.html\">\n      Specialist: MuleSoft\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-aws-azure-and-google-cloud.html\">\n      Specialist: AWS, Azure, and Google Cloud\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-salesforce-connect.html\">\n      Specialist: Salesforce Connect\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-data-migration.html\">\n      Specialist: Data migration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/learning/specialist-pub-sub-api.html\">\n      Specialist: Pub/Sub API\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Specialist: SAP and ERP and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Specialist: SAP and ERP is a Salesforce integration recommended learning sequence control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Specialist: SAP and ERP?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Specialist: SAP and ERP preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Specialist: SAP and ERP not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Specialist: SAP and ERP when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Specialist: SAP and ERP safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Specialist: SAP and ERP for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Specialist: SAP and ERP?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+        "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+      },
+      {
+        "title": "Developer: Apex REST, callouts, async Apex, events, testing",
+        "slug": "learning/developer-apex-rest-callouts-async-apex-events-testing"
+      },
+      {
+        "title": "Architect: middleware, observability, governance, resilience",
+        "slug": "learning/architect-middleware-observability-governance-resilience"
+      },
+      {
+        "title": "Specialist: MuleSoft",
+        "slug": "learning/specialist-mulesoft"
+      },
+      {
+        "title": "Specialist: AWS, Azure, and Google Cloud",
+        "slug": "learning/specialist-aws-azure-and-google-cloud"
+      },
+      {
+        "title": "Specialist: Salesforce Connect",
+        "slug": "learning/specialist-salesforce-connect"
+      },
+      {
+        "title": "Specialist: Data migration",
+        "slug": "learning/specialist-data-migration"
+      },
+      {
+        "title": "Specialist: Pub/Sub API",
+        "slug": "learning/specialist-pub-sub-api"
+      }
+    ],
+    "prevTopic": {
+      "title": "Specialist: MuleSoft",
+      "slug": "learning/specialist-mulesoft"
+    },
+    "nextTopic": {
+      "title": "Specialist: AWS, Azure, and Google Cloud",
+      "slug": "learning/specialist-aws-azure-and-google-cloud"
+    },
+    "markReviewedKey": "learning-specialist-sap-and-erp",
+    "markReviewedType": "topic"
+  }
+]
