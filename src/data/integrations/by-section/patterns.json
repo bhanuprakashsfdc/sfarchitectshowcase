@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "patterns-aggregated-payloads",
+    "slug": "patterns/aggregated-payloads",
+    "relPath": "patterns/aggregated-payloads.html",
+    "isSectionOverview": false,
+    "title": "Aggregated payloads",
+    "summary": "Aggregated payloads is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 5 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Aggregated payloads is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Aggregated payloads measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Aggregated payloads where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Aggregated payloads when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Aggregated payloads</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Aggregated payloads, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Aggregated payloads</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Aggregated payloads, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Aggregated payloads without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Aggregated payloads and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Aggregated payloads is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Aggregated payloads?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Aggregated payloads preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Aggregated payloads not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Aggregated payloads when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Aggregated payloads safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Aggregated payloads for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Aggregated payloads?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "Composite requests",
+      "slug": "patterns/composite-requests"
+    },
+    "nextTopic": {
+      "title": "External Objects",
+      "slug": "patterns/external-objects"
+    },
+    "markReviewedKey": "patterns-aggregated-payloads",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-cdc-fan-out",
+    "slug": "patterns/cdc-fan-out",
+    "relPath": "patterns/cdc-fan-out.html",
+    "isSectionOverview": false,
+    "title": "CDC fan-out",
+    "summary": "CDC fan-out is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 3 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>CDC fan-out is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes CDC fan-out measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use CDC fan-out where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid CDC fan-out when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for CDC fan-out</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies CDC fan-out, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>CDC fan-out</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes CDC fan-out, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using CDC fan-out without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define CDC fan-out and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> CDC fan-out is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to CDC fan-out?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does CDC fan-out preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should CDC fan-out not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid CDC fan-out when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make CDC fan-out safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test CDC fan-out for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor CDC fan-out?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "Event-based integration",
+      "slug": "patterns/event-based-integration"
+    },
+    "nextTopic": {
+      "title": "Composite requests",
+      "slug": "patterns/composite-requests"
+    },
+    "markReviewedKey": "patterns-cdc-fan-out",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-composite-requests",
+    "slug": "patterns/composite-requests",
+    "relPath": "patterns/composite-requests.html",
+    "isSectionOverview": false,
+    "title": "Composite requests",
+    "summary": "Composite requests processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 4 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Composite requests processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It lowers API and callout overhead, controls row locking and governor limits, exposes successful and failed rows, and makes large migrations or nightly synchronization practical.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for migrations, nightly loads, data warehouse synchronization, large account or order updates, and grouped outbound payloads.</p>\n        <p><strong>Do not use when:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use external IDs and source-system keys</li><li>Choose serial or parallel processing based on lock contention</li><li>Keep payload groups within heap, callout, and transaction limits</li><li>Read every failed row or job result</li><li>Reconcile control totals and replay only corrected work</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Bulk API 2.0 uploads 500,000 Account rows and returns a job Id. The operator polls status, downloads failedResults, fixes the source rows, and resubmits only failures.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Composite requests</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A nightly ERP load creates 200,000 order lines. Salesforce uses serial or parallel mode based on parent locks, external IDs for upserts, and reconciliation totals for success and failure.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>REST API</th><td>Low-to-medium synchronous CRUD.</td></tr>\n    <tr><th>Composite API</th><td>Few related operations with reference IDs and optional all-or-none behavior.</td></tr>\n    <tr><th>Bulk API</th><td>Large asynchronous file/job ingestion.</td></tr>\n    <tr><th>Batch Apex</th><td>Salesforce compute for chunked reads, transformations, and grouped callouts.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>One callout per row</li><li>Ignoring failedResults</li><li>Retrying the complete file after partial success</li><li>Using parallel mode for heavily shared parent records</li><li>No source-to-target total reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Composite requests and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Composite requests processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Composite requests?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Composite requests preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Composite requests not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Composite requests safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Composite requests for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Composite requests?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "CDC fan-out",
+      "slug": "patterns/cdc-fan-out"
+    },
+    "nextTopic": {
+      "title": "Aggregated payloads",
+      "slug": "patterns/aggregated-payloads"
+    },
+    "markReviewedKey": "patterns-composite-requests",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-distributed-transaction-compensation",
+    "slug": "patterns/distributed-transaction-compensation",
+    "relPath": "patterns/distributed-transaction-compensation.html",
+    "isSectionOverview": false,
+    "title": "Distributed transaction compensation",
+    "summary": "Distributed transaction compensation makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 11 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Distributed transaction compensation makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Distributed transaction compensation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Distributed transaction compensation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Distributed transaction compensation makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Distributed transaction compensation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Distributed transaction compensation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Distributed transaction compensation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Distributed transaction compensation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Distributed transaction compensation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Distributed transaction compensation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      }
+    ],
+    "prevTopic": {
+      "title": "Inbox pattern",
+      "slug": "patterns/inbox-pattern"
+    },
+    "nextTopic": {
+      "title": "Materialized integration view",
+      "slug": "patterns/materialized-integration-view"
+    },
+    "markReviewedKey": "patterns-distributed-transaction-compensation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-event-based-integration",
+    "slug": "patterns/event-based-integration",
+    "relPath": "patterns/event-based-integration.html",
+    "isSectionOverview": false,
+    "title": "Event-based integration",
+    "summary": "Event-based integration is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 2 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Event-based integration is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Event-based integration measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Event-based integration where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Event-based integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Event-based integration</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Event-based integration, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Event-based integration</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Event-based integration, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Event-based integration without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Event-based integration and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Event-based integration is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Event-based integration?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Event-based integration preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Event-based integration not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Event-based integration when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Event-based integration safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Event-based integration for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Event-based integration?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "Trigger to Queueable",
+      "slug": "patterns/trigger-to-queueable"
+    },
+    "nextTopic": {
+      "title": "CDC fan-out",
+      "slug": "patterns/cdc-fan-out"
+    },
+    "markReviewedKey": "patterns-event-based-integration",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-external-objects",
+    "slug": "patterns/external-objects",
+    "relPath": "patterns/external-objects.html",
+    "isSectionOverview": false,
+    "title": "External Objects",
+    "summary": "External Objects is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 6 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>External Objects is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes External Objects measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use External Objects where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid External Objects when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for External Objects</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies External Objects, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>External Objects</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes External Objects, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using External Objects without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define External Objects and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> External Objects is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to External Objects?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does External Objects preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should External Objects not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid External Objects when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make External Objects safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test External Objects for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor External Objects?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "Aggregated payloads",
+      "slug": "patterns/aggregated-payloads"
+    },
+    "nextTopic": {
+      "title": "Named Credential gateway",
+      "slug": "patterns/named-credential-gateway"
+    },
+    "markReviewedKey": "patterns-external-objects",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-idempotent-apex-rest",
+    "slug": "patterns/idempotent-apex-rest",
+    "relPath": "patterns/idempotent-apex-rest.html",
+    "isSectionOverview": false,
+    "title": "Idempotent Apex REST",
+    "summary": "REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 8 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>REST makes modern Salesforce APIs easier for mobile, web, middleware, and partner developers to consume, test, version, and observe.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use REST for resource CRUD, mobile and web calls, modern JSON APIs, and custom Salesforce endpoints that need clear HTTP status and idempotency behavior.</p>\n        <p><strong>Do not use when:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Resource and HTTP method define the operation</li><li>Use 400/401/403/404/429/5xx intentionally</li><li>Accept bulk lists when possible and return per-record results</li><li>Map External Id and idempotency key before mutation</li><li>Version the contract and keep response errors free of stack traces</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>POST /services/apexrest/v1/orders with an External_Id__c returns 201 and an order status; PATCH /.../ORD-2401 updates the same record without creating a duplicate.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Idempotent Apex REST</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>An Experience Cloud checkout sends order data to an Apex REST service. The service validates account entitlement, creates or updates records with an External Id, and returns per-line status.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>SOAP</th><td>XML/WSDL contract; strong typing and legacy interoperability, but more ceremony.</td></tr>\n    <tr><th>Composite API</th><td>Combines several REST operations and supports dependent reference IDs.</td></tr>\n    <tr><th>Bulk API</th><td>Better for large asynchronous loads than interactive REST.</td></tr>\n    <tr><th>Platform Events</th><td>Asynchronous fan-out instead of a request/response result.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Returning 200 for REST business errors</li><li>Using POST for every operation</li><li>Requiring a Salesforce Id instead of a stable External Id</li><li>No payload size limit or per-record status</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Idempotent Apex REST and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> REST is a resource-oriented HTTP style that uses GET, POST, PATCH, PUT, and DELETE to exchange JSON or XML through a versioned API contract. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Idempotent Apex REST?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Idempotent Apex REST preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Idempotent Apex REST not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid REST when the partner mandates SOAP/WSDL or when the interface is a large scheduled file transfer handled better by Bulk API. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Idempotent Apex REST safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Idempotent Apex REST for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Idempotent Apex REST?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "Named Credential gateway",
+      "slug": "patterns/named-credential-gateway"
+    },
+    "nextTopic": {
+      "title": "Outbox pattern",
+      "slug": "patterns/outbox-pattern"
+    },
+    "markReviewedKey": "patterns-idempotent-apex-rest",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-inbox-pattern",
+    "slug": "patterns/inbox-pattern",
+    "relPath": "patterns/inbox-pattern.html",
+    "isSectionOverview": false,
+    "title": "Inbox pattern",
+    "summary": "Inbox pattern is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 10 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Inbox pattern is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Inbox pattern measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Inbox pattern where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Inbox pattern when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Inbox pattern</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Inbox pattern, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Inbox pattern</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Inbox pattern, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Inbox pattern without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Inbox pattern and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Inbox pattern is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Inbox pattern?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Inbox pattern preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Inbox pattern not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Inbox pattern when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Inbox pattern safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Inbox pattern for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Inbox pattern?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      }
+    ],
+    "prevTopic": {
+      "title": "Outbox pattern",
+      "slug": "patterns/outbox-pattern"
+    },
+    "nextTopic": {
+      "title": "Distributed transaction compensation",
+      "slug": "patterns/distributed-transaction-compensation"
+    },
+    "markReviewedKey": "patterns-inbox-pattern",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-materialized-integration-view",
+    "slug": "patterns/materialized-integration-view",
+    "relPath": "patterns/materialized-integration-view.html",
+    "isSectionOverview": false,
+    "title": "Materialized integration view",
+    "summary": "Materialized integration view is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 12 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Materialized integration view is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Materialized integration view measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Materialized integration view where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Materialized integration view when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Materialized integration view</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Materialized integration view, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Materialized integration view</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Materialized integration view, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Materialized integration view without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Materialized integration view and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Materialized integration view is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Materialized integration view?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Materialized integration view preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Materialized integration view not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Materialized integration view when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Materialized integration view safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Materialized integration view for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Materialized integration view?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      }
+    ],
+    "prevTopic": {
+      "title": "Distributed transaction compensation",
+      "slug": "patterns/distributed-transaction-compensation"
+    },
+    "nextTopic": {
+      "title": "Mobile offline synchronization",
+      "slug": "patterns/mobile-offline-synchronization"
+    },
+    "markReviewedKey": "patterns-materialized-integration-view",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-mobile-offline-synchronization",
+    "slug": "patterns/mobile-offline-synchronization",
+    "relPath": "patterns/mobile-offline-synchronization.html",
+    "isSectionOverview": false,
+    "title": "Mobile offline synchronization",
+    "summary": "Mobile offline synchronization is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 13 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Mobile offline synchronization is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Mobile offline synchronization measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Mobile offline synchronization where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Mobile offline synchronization when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Mobile offline synchronization</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Mobile offline synchronization, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Mobile offline synchronization</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Mobile offline synchronization, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Mobile offline synchronization without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Mobile offline synchronization and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Mobile offline synchronization is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Mobile offline synchronization?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Mobile offline synchronization preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Mobile offline synchronization not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Mobile offline synchronization when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Mobile offline synchronization safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Mobile offline synchronization for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Mobile offline synchronization?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      }
+    ],
+    "prevTopic": {
+      "title": "Materialized integration view",
+      "slug": "patterns/materialized-integration-view"
+    },
+    "nextTopic": {
+      "title": "ERP: SAP, Oracle, and NetSuite",
+      "slug": "platforms/erp-sap-oracle-and-netsuite"
+    },
+    "markReviewedKey": "patterns-mobile-offline-synchronization",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-named-credential-gateway",
+    "slug": "patterns/named-credential-gateway",
+    "relPath": "patterns/named-credential-gateway.html",
+    "isSectionOverview": false,
+    "title": "Named Credential gateway",
+    "summary": "Named Credential gateway controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 7 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Named Credential gateway controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Named Credential gateway</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Named Credential gateway and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Named Credential gateway controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Named Credential gateway?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Named Credential gateway preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Named Credential gateway not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Named Credential gateway safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Named Credential gateway for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Named Credential gateway?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "External Objects",
+      "slug": "patterns/external-objects"
+    },
+    "nextTopic": {
+      "title": "Idempotent Apex REST",
+      "slug": "patterns/idempotent-apex-rest"
+    },
+    "markReviewedKey": "patterns-named-credential-gateway",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-outbox-pattern",
+    "slug": "patterns/outbox-pattern",
+    "relPath": "patterns/outbox-pattern.html",
+    "isSectionOverview": false,
+    "title": "Outbox pattern",
+    "summary": "Outbox pattern is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 9 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Outbox pattern is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Outbox pattern measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce-specific integration patterns, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Outbox pattern where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Outbox pattern when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Outbox pattern</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Outbox pattern, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Outbox pattern</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Outbox pattern, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Outbox pattern without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/trigger-to-queueable.html\">\n      Trigger to Queueable\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Outbox pattern and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Outbox pattern is a Salesforce integration salesforce-specific integration patterns control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Outbox pattern?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Outbox pattern preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Outbox pattern not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Outbox pattern when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Outbox pattern safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Outbox pattern for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Outbox pattern?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Trigger to Queueable",
+        "slug": "patterns/trigger-to-queueable"
+      },
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      }
+    ],
+    "prevTopic": {
+      "title": "Idempotent Apex REST",
+      "slug": "patterns/idempotent-apex-rest"
+    },
+    "nextTopic": {
+      "title": "Inbox pattern",
+      "slug": "patterns/inbox-pattern"
+    },
+    "markReviewedKey": "patterns-outbox-pattern",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "patterns-trigger-to-queueable",
+    "slug": "patterns/trigger-to-queueable",
+    "relPath": "patterns/trigger-to-queueable.html",
+    "isSectionOverview": false,
+    "title": "Trigger to Queueable",
+    "summary": "Trigger to Queueable communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce-Specific Integration Patterns",
+    "sectionSlug": "patterns",
+    "eyebrow": "Section 12 · Topic 1 of 13",
+    "chips": [
+      "Salesforce-Specific Integration Patterns",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Trigger to Queueable communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Trigger to Queueable</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/patterns/event-based-integration.html\">\n      Event-based integration\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/cdc-fan-out.html\">\n      CDC fan-out\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/composite-requests.html\">\n      Composite requests\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/aggregated-payloads.html\">\n      Aggregated payloads\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/external-objects.html\">\n      External Objects\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/named-credential-gateway.html\">\n      Named Credential gateway\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/idempotent-apex-rest.html\">\n      Idempotent Apex REST\n    </a>\n    <a class=\"related-link\" href=\"/integrations/patterns/outbox-pattern.html\">\n      Outbox pattern\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Trigger to Queueable and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Trigger to Queueable communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Trigger to Queueable?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Trigger to Queueable preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Trigger to Queueable not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Trigger to Queueable safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Trigger to Queueable for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Trigger to Queueable?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Event-based integration",
+        "slug": "patterns/event-based-integration"
+      },
+      {
+        "title": "CDC fan-out",
+        "slug": "patterns/cdc-fan-out"
+      },
+      {
+        "title": "Composite requests",
+        "slug": "patterns/composite-requests"
+      },
+      {
+        "title": "Aggregated payloads",
+        "slug": "patterns/aggregated-payloads"
+      },
+      {
+        "title": "External Objects",
+        "slug": "patterns/external-objects"
+      },
+      {
+        "title": "Named Credential gateway",
+        "slug": "patterns/named-credential-gateway"
+      },
+      {
+        "title": "Idempotent Apex REST",
+        "slug": "patterns/idempotent-apex-rest"
+      },
+      {
+        "title": "Outbox pattern",
+        "slug": "patterns/outbox-pattern"
+      }
+    ],
+    "prevTopic": {
+      "title": "Support handoff",
+      "slug": "reliability/support-handoff"
+    },
+    "nextTopic": {
+      "title": "Event-based integration",
+      "slug": "patterns/event-based-integration"
+    },
+    "markReviewedKey": "patterns-trigger-to-queueable",
+    "markReviewedType": "topic"
+  }
+]

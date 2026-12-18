@@ -1,0 +1,1217 @@
+[
+  {
+    "id": "fundamentals-api-led-and-event-driven-architectures",
+    "slug": "fundamentals/api-led-and-event-driven-architectures",
+    "relPath": "fundamentals/api-led-and-event-driven-architectures.html",
+    "isSectionOverview": false,
+    "title": "API-led and event-driven architectures",
+    "summary": "API-led and event-driven architectures is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 7 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>API-led and event-driven architectures is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes API-led and event-driven architectures measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use API-led and event-driven architectures where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid API-led and event-driven architectures when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for API-led and event-driven architectures</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies API-led and event-driven architectures, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>API-led and event-driven architectures</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes API-led and event-driven architectures, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using API-led and event-driven architectures without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define API-led and event-driven architectures and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> API-led and event-driven architectures is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to API-led and event-driven architectures?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does API-led and event-driven architectures preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should API-led and event-driven architectures not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid API-led and event-driven architectures when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make API-led and event-driven architectures safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test API-led and event-driven architectures for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor API-led and event-driven architectures?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "Point-to-point and hub-and-spoke architectures",
+      "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+    },
+    "nextTopic": {
+      "title": "Integration requirements and NFR gathering",
+      "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+    },
+    "markReviewedKey": "fundamentals-api-led-and-event-driven-architectures",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-availability-latency-throughput-and-recovery",
+    "slug": "fundamentals/availability-latency-throughput-and-recovery",
+    "relPath": "fundamentals/availability-latency-throughput-and-recovery.html",
+    "isSectionOverview": false,
+    "title": "Availability, latency, throughput, and recovery",
+    "summary": "Availability, latency, throughput, and recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 9 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Availability, latency, throughput, and recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Availability, latency, throughput, and recovery</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Availability, latency, throughput, and recovery and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Availability, latency, throughput, and recovery makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Availability, latency, throughput, and recovery?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Availability, latency, throughput, and recovery preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Availability, latency, throughput, and recovery not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Availability, latency, throughput, and recovery safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Availability, latency, throughput, and recovery for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Availability, latency, throughput, and recovery?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration requirements and NFR gathering",
+      "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+    },
+    "nextTopic": {
+      "title": "Coupling, consistency, and failure-cost trade-offs",
+      "slug": "fundamentals/coupling-consistency-and-failure-cost-trade-offs"
+    },
+    "markReviewedKey": "fundamentals-availability-latency-throughput-and-recovery",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-coupling-consistency-and-failure-cost-trade-offs",
+    "slug": "fundamentals/coupling-consistency-and-failure-cost-trade-offs",
+    "relPath": "fundamentals/coupling-consistency-and-failure-cost-trade-offs.html",
+    "isSectionOverview": false,
+    "title": "Coupling, consistency, and failure-cost trade-offs",
+    "summary": "Coupling, consistency, and failure-cost trade-offs is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 10 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Coupling, consistency, and failure-cost trade-offs is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Coupling, consistency, and failure-cost trade-offs measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Coupling, consistency, and failure-cost trade-offs where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Coupling, consistency, and failure-cost trade-offs when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Coupling, consistency, and failure-cost trade-offs</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Coupling, consistency, and failure-cost trade-offs, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Coupling, consistency, and failure-cost trade-offs</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Coupling, consistency, and failure-cost trade-offs, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Coupling, consistency, and failure-cost trade-offs without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Coupling, consistency, and failure-cost trade-offs and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Coupling, consistency, and failure-cost trade-offs is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Coupling, consistency, and failure-cost trade-offs?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Coupling, consistency, and failure-cost trade-offs preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Coupling, consistency, and failure-cost trade-offs not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Coupling, consistency, and failure-cost trade-offs when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Coupling, consistency, and failure-cost trade-offs safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Coupling, consistency, and failure-cost trade-offs for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Coupling, consistency, and failure-cost trade-offs?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      }
+    ],
+    "prevTopic": {
+      "title": "Availability, latency, throughput, and recovery",
+      "slug": "fundamentals/availability-latency-throughput-and-recovery"
+    },
+    "nextTopic": {
+      "title": "REST and SOAP",
+      "slug": "api-contracts/rest-and-soap"
+    },
+    "markReviewedKey": "fundamentals-coupling-consistency-and-failure-cost-trade-offs",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-data-ownership-and-system-of-record",
+    "slug": "fundamentals/data-ownership-and-system-of-record",
+    "relPath": "fundamentals/data-ownership-and-system-of-record.html",
+    "isSectionOverview": false,
+    "title": "Data ownership and system of record",
+    "summary": "Data ownership and system of record is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 2 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Data ownership and system of record is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Data ownership and system of record measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Data ownership and system of record where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Data ownership and system of record when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Data ownership and system of record</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Data ownership and system of record, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Data ownership and system of record</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Data ownership and system of record, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Data ownership and system of record without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Data ownership and system of record and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Data ownership and system of record is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Data ownership and system of record?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Data ownership and system of record preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Data ownership and system of record not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Data ownership and system of record when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Data ownership and system of record safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Data ownership and system of record for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Data ownership and system of record?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration architecture concepts",
+      "slug": "fundamentals/integration-architecture-concepts"
+    },
+    "nextTopic": {
+      "title": "Inbound, outbound, and bidirectional integrations",
+      "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+    },
+    "markReviewedKey": "fundamentals-data-ownership-and-system-of-record",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-inbound-outbound-and-bidirectional-integrations",
+    "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations",
+    "relPath": "fundamentals/inbound-outbound-and-bidirectional-integrations.html",
+    "isSectionOverview": false,
+    "title": "Inbound, outbound, and bidirectional integrations",
+    "summary": "Inbound, outbound, and bidirectional integrations is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 3 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Inbound, outbound, and bidirectional integrations is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Inbound, outbound, and bidirectional integrations measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Inbound, outbound, and bidirectional integrations where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Inbound, outbound, and bidirectional integrations when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Inbound, outbound, and bidirectional integrations</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Inbound, outbound, and bidirectional integrations, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Inbound, outbound, and bidirectional integrations</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Inbound, outbound, and bidirectional integrations, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Inbound, outbound, and bidirectional integrations without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Inbound, outbound, and bidirectional integrations and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Inbound, outbound, and bidirectional integrations is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Inbound, outbound, and bidirectional integrations?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Inbound, outbound, and bidirectional integrations preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Inbound, outbound, and bidirectional integrations not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Inbound, outbound, and bidirectional integrations when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Inbound, outbound, and bidirectional integrations safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Inbound, outbound, and bidirectional integrations for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Inbound, outbound, and bidirectional integrations?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "Data ownership and system of record",
+      "slug": "fundamentals/data-ownership-and-system-of-record"
+    },
+    "nextTopic": {
+      "title": "Synchronous and asynchronous processing",
+      "slug": "fundamentals/synchronous-and-asynchronous-processing"
+    },
+    "markReviewedKey": "fundamentals-inbound-outbound-and-bidirectional-integrations",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-integration-architecture-concepts",
+    "slug": "fundamentals/integration-architecture-concepts",
+    "relPath": "fundamentals/integration-architecture-concepts.html",
+    "isSectionOverview": false,
+    "title": "Integration architecture concepts",
+    "summary": "Integration architecture concepts is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 1 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Integration architecture concepts is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Integration architecture concepts measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Integration architecture concepts where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Integration architecture concepts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Integration architecture concepts</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Integration architecture concepts, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Integration architecture concepts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Integration architecture concepts, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Integration architecture concepts without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Integration architecture concepts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Integration architecture concepts is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Integration architecture concepts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Integration architecture concepts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Integration architecture concepts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Integration architecture concepts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Integration architecture concepts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Integration architecture concepts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Integration architecture concepts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "Section overview",
+      "slug": "fundamentals"
+    },
+    "nextTopic": {
+      "title": "Data ownership and system of record",
+      "slug": "fundamentals/data-ownership-and-system-of-record"
+    },
+    "markReviewedKey": "fundamentals-integration-architecture-concepts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-integration-requirements-and-nfr-gathering",
+    "slug": "fundamentals/integration-requirements-and-nfr-gathering",
+    "relPath": "fundamentals/integration-requirements-and-nfr-gathering.html",
+    "isSectionOverview": false,
+    "title": "Integration requirements and NFR gathering",
+    "summary": "Integration requirements and NFR gathering is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 8 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Integration requirements and NFR gathering is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Integration requirements and NFR gathering measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Integration requirements and NFR gathering where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Integration requirements and NFR gathering when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Integration requirements and NFR gathering</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Integration requirements and NFR gathering, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Integration requirements and NFR gathering</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Integration requirements and NFR gathering, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Integration requirements and NFR gathering without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Integration requirements and NFR gathering and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Integration requirements and NFR gathering is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Integration requirements and NFR gathering?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Integration requirements and NFR gathering preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Integration requirements and NFR gathering not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Integration requirements and NFR gathering when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Integration requirements and NFR gathering safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Integration requirements and NFR gathering for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Integration requirements and NFR gathering?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "API-led and event-driven architectures",
+      "slug": "fundamentals/api-led-and-event-driven-architectures"
+    },
+    "nextTopic": {
+      "title": "Availability, latency, throughput, and recovery",
+      "slug": "fundamentals/availability-latency-throughput-and-recovery"
+    },
+    "markReviewedKey": "fundamentals-integration-requirements-and-nfr-gathering",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-point-to-point-and-hub-and-spoke-architectures",
+    "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures",
+    "relPath": "fundamentals/point-to-point-and-hub-and-spoke-architectures.html",
+    "isSectionOverview": false,
+    "title": "Point-to-point and hub-and-spoke architectures",
+    "summary": "Point-to-point and hub-and-spoke architectures is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 6 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Point-to-point and hub-and-spoke architectures is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Point-to-point and hub-and-spoke architectures measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Point-to-point and hub-and-spoke architectures where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Point-to-point and hub-and-spoke architectures when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Point-to-point and hub-and-spoke architectures</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Point-to-point and hub-and-spoke architectures, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Point-to-point and hub-and-spoke architectures</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Point-to-point and hub-and-spoke architectures, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Point-to-point and hub-and-spoke architectures without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Point-to-point and hub-and-spoke architectures and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Point-to-point and hub-and-spoke architectures is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Point-to-point and hub-and-spoke architectures?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Point-to-point and hub-and-spoke architectures preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Point-to-point and hub-and-spoke architectures not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Point-to-point and hub-and-spoke architectures when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Point-to-point and hub-and-spoke architectures safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Point-to-point and hub-and-spoke architectures for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Point-to-point and hub-and-spoke architectures?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "Real-time, near-real-time, and batch integrations",
+      "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+    },
+    "nextTopic": {
+      "title": "API-led and event-driven architectures",
+      "slug": "fundamentals/api-led-and-event-driven-architectures"
+    },
+    "markReviewedKey": "fundamentals-point-to-point-and-hub-and-spoke-architectures",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-real-time-near-real-time-and-batch-integrations",
+    "slug": "fundamentals/real-time-near-real-time-and-batch-integrations",
+    "relPath": "fundamentals/real-time-near-real-time-and-batch-integrations.html",
+    "isSectionOverview": false,
+    "title": "Real-time, near-real-time, and batch integrations",
+    "summary": "Real-time, near-real-time, and batch integrations processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 5 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Real-time, near-real-time, and batch integrations processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It lowers API and callout overhead, controls row locking and governor limits, exposes successful and failed rows, and makes large migrations or nightly synchronization practical.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for migrations, nightly loads, data warehouse synchronization, large account or order updates, and grouped outbound payloads.</p>\n        <p><strong>Do not use when:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use external IDs and source-system keys</li><li>Choose serial or parallel processing based on lock contention</li><li>Keep payload groups within heap, callout, and transaction limits</li><li>Read every failed row or job result</li><li>Reconcile control totals and replay only corrected work</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Bulk API 2.0 uploads 500,000 Account rows and returns a job Id. The operator polls status, downloads failedResults, fixes the source rows, and resubmits only failures.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Real-time, near-real-time, and batch integrations</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A nightly ERP load creates 200,000 order lines. Salesforce uses serial or parallel mode based on parent locks, external IDs for upserts, and reconciliation totals for success and failure.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>REST API</th><td>Low-to-medium synchronous CRUD.</td></tr>\n    <tr><th>Composite API</th><td>Few related operations with reference IDs and optional all-or-none behavior.</td></tr>\n    <tr><th>Bulk API</th><td>Large asynchronous file/job ingestion.</td></tr>\n    <tr><th>Batch Apex</th><td>Salesforce compute for chunked reads, transformations, and grouped callouts.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>One callout per row</li><li>Ignoring failedResults</li><li>Retrying the complete file after partial success</li><li>Using parallel mode for heavily shared parent records</li><li>No source-to-target total reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/synchronous-and-asynchronous-processing.html\">\n      Synchronous and asynchronous processing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Real-time, near-real-time, and batch integrations and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Real-time, near-real-time, and batch integrations processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Real-time, near-real-time, and batch integrations?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Real-time, near-real-time, and batch integrations preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Real-time, near-real-time, and batch integrations not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Real-time, near-real-time, and batch integrations safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Real-time, near-real-time, and batch integrations for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Real-time, near-real-time, and batch integrations?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Synchronous and asynchronous processing",
+        "slug": "fundamentals/synchronous-and-asynchronous-processing"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "Synchronous and asynchronous processing",
+      "slug": "fundamentals/synchronous-and-asynchronous-processing"
+    },
+    "nextTopic": {
+      "title": "Point-to-point and hub-and-spoke architectures",
+      "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+    },
+    "markReviewedKey": "fundamentals-real-time-near-real-time-and-batch-integrations",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "fundamentals-synchronous-and-asynchronous-processing",
+    "slug": "fundamentals/synchronous-and-asynchronous-processing",
+    "relPath": "fundamentals/synchronous-and-asynchronous-processing.html",
+    "isSectionOverview": false,
+    "title": "Synchronous and asynchronous processing",
+    "summary": "Synchronous and asynchronous processing is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Fundamentals",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Section 1 · Topic 4 of 10",
+    "chips": [
+      "Integration Fundamentals",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Synchronous and asynchronous processing is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Synchronous and asynchronous processing measurable by defining ownership, expected behavior, limits, security, and failure handling within integration fundamentals, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Synchronous and asynchronous processing where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Synchronous and asynchronous processing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Synchronous and asynchronous processing</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Synchronous and asynchronous processing, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Synchronous and asynchronous processing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Synchronous and asynchronous processing, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Synchronous and asynchronous processing without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-architecture-concepts.html\">\n      Integration architecture concepts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/data-ownership-and-system-of-record.html\">\n      Data ownership and system of record\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/inbound-outbound-and-bidirectional-integrations.html\">\n      Inbound, outbound, and bidirectional integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/real-time-near-real-time-and-batch-integrations.html\">\n      Real-time, near-real-time, and batch integrations\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/point-to-point-and-hub-and-spoke-architectures.html\">\n      Point-to-point and hub-and-spoke architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/api-led-and-event-driven-architectures.html\">\n      API-led and event-driven architectures\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/integration-requirements-and-nfr-gathering.html\">\n      Integration requirements and NFR gathering\n    </a>\n    <a class=\"related-link\" href=\"/integrations/fundamentals/availability-latency-throughput-and-recovery.html\">\n      Availability, latency, throughput, and recovery\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Synchronous and asynchronous processing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Synchronous and asynchronous processing is a Salesforce integration integration fundamentals control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Synchronous and asynchronous processing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Synchronous and asynchronous processing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Synchronous and asynchronous processing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Synchronous and asynchronous processing when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Synchronous and asynchronous processing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Synchronous and asynchronous processing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Synchronous and asynchronous processing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Integration architecture concepts",
+        "slug": "fundamentals/integration-architecture-concepts"
+      },
+      {
+        "title": "Data ownership and system of record",
+        "slug": "fundamentals/data-ownership-and-system-of-record"
+      },
+      {
+        "title": "Inbound, outbound, and bidirectional integrations",
+        "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+      },
+      {
+        "title": "Real-time, near-real-time, and batch integrations",
+        "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+      },
+      {
+        "title": "Point-to-point and hub-and-spoke architectures",
+        "slug": "fundamentals/point-to-point-and-hub-and-spoke-architectures"
+      },
+      {
+        "title": "API-led and event-driven architectures",
+        "slug": "fundamentals/api-led-and-event-driven-architectures"
+      },
+      {
+        "title": "Integration requirements and NFR gathering",
+        "slug": "fundamentals/integration-requirements-and-nfr-gathering"
+      },
+      {
+        "title": "Availability, latency, throughput, and recovery",
+        "slug": "fundamentals/availability-latency-throughput-and-recovery"
+      }
+    ],
+    "prevTopic": {
+      "title": "Inbound, outbound, and bidirectional integrations",
+      "slug": "fundamentals/inbound-outbound-and-bidirectional-integrations"
+    },
+    "nextTopic": {
+      "title": "Real-time, near-real-time, and batch integrations",
+      "slug": "fundamentals/real-time-near-real-time-and-batch-integrations"
+    },
+    "markReviewedKey": "fundamentals-synchronous-and-asynchronous-processing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "scenarios",
+    "slug": "scenarios",
+    "relPath": "scenarios.html",
+    "isSectionOverview": true,
+    "title": "Architecture and Interview Scenarios",
+    "summary": "Defend design decisions through complete, measurable integration scenarios.",
+    "section": "Contents · 28 sections",
+    "sectionSlug": "fundamentals",
+    "eyebrow": "Integration workbook · Section 16",
+    "chips": [
+      "14 topics",
+      "3 practice items"
+    ],
+    "studyCards": {},
+    "interviewQuestions": [],
+    "relatedTopics": [
+      {
+        "title": "Salesforce calls ERP synchronously",
+        "slug": "scenarios/salesforce-calls-erp-synchronously"
+      },
+      {
+        "title": "ERP publishes events",
+        "slug": "scenarios/erp-publishes-events"
+      },
+      {
+        "title": "Real-time order creation",
+        "slug": "scenarios/real-time-order-creation"
+      },
+      {
+        "title": "Nightly migration",
+        "slug": "scenarios/nightly-migration"
+      },
+      {
+        "title": "Mobile integration",
+        "slug": "scenarios/mobile-integration"
+      },
+      {
+        "title": "External inventory",
+        "slug": "scenarios/external-inventory"
+      },
+      {
+        "title": "Payment integration",
+        "slug": "scenarios/payment-integration"
+      },
+      {
+        "title": "Multi-consumer notification",
+        "slug": "scenarios/multi-consumer-notification"
+      },
+      {
+        "title": "System-of-record conflicts",
+        "slug": "scenarios/system-of-record-conflicts"
+      },
+      {
+        "title": "Outage recovery",
+        "slug": "scenarios/outage-recovery"
+      },
+      {
+        "title": "Duplicate replay",
+        "slug": "scenarios/duplicate-replay"
+      },
+      {
+        "title": "Partial failure",
+        "slug": "scenarios/partial-failure"
+      },
+      {
+        "title": "Global residency",
+        "slug": "scenarios/global-residency"
+      },
+      {
+        "title": "HIPAA and PCI-sensitive flows",
+        "slug": "scenarios/hipaa-and-pci-sensitive-flows"
+      }
+    ],
+    "prevTopic": {
+      "title": "Integration Governance",
+      "slug": "governance"
+    },
+    "nextTopic": {
+      "title": "Salesforce Connect and Virtual Data",
+      "slug": "salesforce-connect"
+    },
+    "markReviewedKey": "scenarios",
+    "markReviewedType": "section"
+  }
+]

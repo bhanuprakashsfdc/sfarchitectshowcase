@@ -1,0 +1,1358 @@
+[
+  {
+    "id": "deployment-backward-compatibility",
+    "slug": "deployment/backward-compatibility",
+    "relPath": "deployment/backward-compatibility.html",
+    "isSectionOverview": false,
+    "title": "Backward compatibility",
+    "summary": "Backward compatibility is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 6 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Backward compatibility is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Backward compatibility measurable by defining ownership, expected behavior, limits, security, and failure handling within integration deployment and cutover, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Backward compatibility where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Backward compatibility when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Backward compatibility</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Backward compatibility, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Backward compatibility</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Backward compatibility, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Backward compatibility without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Backward compatibility and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Backward compatibility is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Backward compatibility?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Backward compatibility preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Backward compatibility not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Backward compatibility when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Backward compatibility safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Backward compatibility for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Backward compatibility?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Release sequencing",
+      "slug": "deployment/release-sequencing"
+    },
+    "nextTopic": {
+      "title": "Rollback strategy",
+      "slug": "deployment/rollback-strategy"
+    },
+    "markReviewedKey": "deployment-backward-compatibility",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-blue-green-and-canary-releases",
+    "slug": "deployment/blue-green-and-canary-releases",
+    "relPath": "deployment/blue-green-and-canary-releases.html",
+    "isSectionOverview": false,
+    "title": "Blue/green and canary releases",
+    "summary": "Blue/green and canary releases controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 8 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Blue/green and canary releases controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Integration cutovers involve endpoints, credentials, schemas, data movement, dependent releases, and operational ownership. A release plan is needed to prevent partial activation.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use a formal deployment and cutover plan for new interfaces, contract migrations, credential changes, bulk cutover, or changes in system of record.</p>\n        <p><strong>Do not use when:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use environment-specific configuration</li><li>Validate credentials and certificates before go-live</li><li>Sequence producer, contract, consumer, and data migration</li><li>Define entry/exit and rollback criteria</li><li>Run hypercare reconciliation and support handoff</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A release first deploys Salesforce metadata and disabled feature flags, validates Named Credentials in staging, activates consumers, flips the cutover flag, and reconciles the first control totals.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Blue/green and canary releases</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>The ERP replacement cutover deploys new endpoints, migrates External Id values, enables CDC consumers, runs smoke tests, and retains the old adapter for 30 days.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Blue/green</th><td>Moves traffic between complete versions with fast rollback.</td></tr>\n    <tr><th>Canary</th><td>Activates a small controlled audience or record set.</td></tr>\n    <tr><th>Big-bang cutover</th><td>Fast but highest rollback and reconciliation risk.</td></tr>\n    <tr><th>Feature flag</th><td>Controls behavior independently of metadata deployment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Deploying secrets outside the approved credential process</li><li>Activating bidirectional sync before conflict rules</li><li>No cutover owner or rollback trigger</li><li>Skipping sandbox contract compatibility</li><li>No post-cutover reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Blue/green and canary releases and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Blue/green and canary releases controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Blue/green and canary releases?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Blue/green and canary releases preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Blue/green and canary releases not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Blue/green and canary releases safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Blue/green and canary releases for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Blue/green and canary releases?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Rollback strategy",
+      "slug": "deployment/rollback-strategy"
+    },
+    "nextTopic": {
+      "title": "Versioned consumers",
+      "slug": "deployment/versioned-consumers"
+    },
+    "markReviewedKey": "deployment-blue-green-and-canary-releases",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-certificate-deployment",
+    "slug": "deployment/certificate-deployment",
+    "relPath": "deployment/certificate-deployment.html",
+    "isSectionOverview": false,
+    "title": "Certificate deployment",
+    "summary": "Certificate deployment controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 3 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Certificate deployment controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Certificate deployment</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Certificate deployment and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Certificate deployment controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Certificate deployment?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Certificate deployment preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Certificate deployment not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Certificate deployment safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Certificate deployment for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Certificate deployment?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Named Credential metadata",
+      "slug": "deployment/named-credential-metadata"
+    },
+    "nextTopic": {
+      "title": "Feature flags",
+      "slug": "deployment/feature-flags"
+    },
+    "markReviewedKey": "deployment-certificate-deployment",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-credential-validation",
+    "slug": "deployment/credential-validation",
+    "relPath": "deployment/credential-validation.html",
+    "isSectionOverview": false,
+    "title": "Credential validation",
+    "summary": "Credential validation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 12 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Credential validation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Credential validation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Credential validation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Credential validation controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Credential validation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Credential validation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Credential validation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Credential validation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Credential validation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Credential validation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      }
+    ],
+    "prevTopic": {
+      "title": "Hypercare",
+      "slug": "deployment/hypercare"
+    },
+    "nextTopic": {
+      "title": "Foundation: REST, SOAP, HTTP, JSON, XML, APIs, OAuth",
+      "slug": "learning/foundation-rest-soap-http-json-xml-apis-oauth"
+    },
+    "markReviewedKey": "deployment-credential-validation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-environment-specific-endpoints",
+    "slug": "deployment/environment-specific-endpoints",
+    "relPath": "deployment/environment-specific-endpoints.html",
+    "isSectionOverview": false,
+    "title": "Environment-specific endpoints",
+    "summary": "Environment-specific endpoints is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 1 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Environment-specific endpoints is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Environment-specific endpoints measurable by defining ownership, expected behavior, limits, security, and failure handling within integration deployment and cutover, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Environment-specific endpoints where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Environment-specific endpoints when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Environment-specific endpoints</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Environment-specific endpoints, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Environment-specific endpoints</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Environment-specific endpoints, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Environment-specific endpoints without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Environment-specific endpoints and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Environment-specific endpoints is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Environment-specific endpoints?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Environment-specific endpoints preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Environment-specific endpoints not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Environment-specific endpoints when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Environment-specific endpoints safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Environment-specific endpoints for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Environment-specific endpoints?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Merge and deletion behavior",
+      "slug": "salesforce-data/merge-and-deletion-behavior"
+    },
+    "nextTopic": {
+      "title": "Named Credential metadata",
+      "slug": "deployment/named-credential-metadata"
+    },
+    "markReviewedKey": "deployment-environment-specific-endpoints",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-feature-flags",
+    "slug": "deployment/feature-flags",
+    "relPath": "deployment/feature-flags.html",
+    "isSectionOverview": false,
+    "title": "Feature flags",
+    "summary": "Feature flags is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 4 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Feature flags is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Feature flags measurable by defining ownership, expected behavior, limits, security, and failure handling within integration deployment and cutover, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Feature flags where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Feature flags when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Feature flags</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Feature flags, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Feature flags</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Feature flags, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Feature flags without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Feature flags and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Feature flags is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Feature flags?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Feature flags preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Feature flags not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Feature flags when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Feature flags safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Feature flags for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Feature flags?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Certificate deployment",
+      "slug": "deployment/certificate-deployment"
+    },
+    "nextTopic": {
+      "title": "Release sequencing",
+      "slug": "deployment/release-sequencing"
+    },
+    "markReviewedKey": "deployment-feature-flags",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-hypercare",
+    "slug": "deployment/hypercare",
+    "relPath": "deployment/hypercare.html",
+    "isSectionOverview": false,
+    "title": "Hypercare",
+    "summary": "Hypercare controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 11 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Hypercare controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Integration cutovers involve endpoints, credentials, schemas, data movement, dependent releases, and operational ownership. A release plan is needed to prevent partial activation.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use a formal deployment and cutover plan for new interfaces, contract migrations, credential changes, bulk cutover, or changes in system of record.</p>\n        <p><strong>Do not use when:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use environment-specific configuration</li><li>Validate credentials and certificates before go-live</li><li>Sequence producer, contract, consumer, and data migration</li><li>Define entry/exit and rollback criteria</li><li>Run hypercare reconciliation and support handoff</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A release first deploys Salesforce metadata and disabled feature flags, validates Named Credentials in staging, activates consumers, flips the cutover flag, and reconciles the first control totals.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Hypercare</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>The ERP replacement cutover deploys new endpoints, migrates External Id values, enables CDC consumers, runs smoke tests, and retains the old adapter for 30 days.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Blue/green</th><td>Moves traffic between complete versions with fast rollback.</td></tr>\n    <tr><th>Canary</th><td>Activates a small controlled audience or record set.</td></tr>\n    <tr><th>Big-bang cutover</th><td>Fast but highest rollback and reconciliation risk.</td></tr>\n    <tr><th>Feature flag</th><td>Controls behavior independently of metadata deployment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Deploying secrets outside the approved credential process</li><li>Activating bidirectional sync before conflict rules</li><li>No cutover owner or rollback trigger</li><li>Skipping sandbox contract compatibility</li><li>No post-cutover reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Hypercare and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Hypercare controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Hypercare?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Hypercare preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Hypercare not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Hypercare safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Hypercare for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Hypercare?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      }
+    ],
+    "prevTopic": {
+      "title": "Migration cutover",
+      "slug": "deployment/migration-cutover"
+    },
+    "nextTopic": {
+      "title": "Credential validation",
+      "slug": "deployment/credential-validation"
+    },
+    "markReviewedKey": "deployment-hypercare",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-migration-cutover",
+    "slug": "deployment/migration-cutover",
+    "relPath": "deployment/migration-cutover.html",
+    "isSectionOverview": false,
+    "title": "Migration cutover",
+    "summary": "Migration cutover controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 10 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Migration cutover controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Integration cutovers involve endpoints, credentials, schemas, data movement, dependent releases, and operational ownership. A release plan is needed to prevent partial activation.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use a formal deployment and cutover plan for new interfaces, contract migrations, credential changes, bulk cutover, or changes in system of record.</p>\n        <p><strong>Do not use when:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use environment-specific configuration</li><li>Validate credentials and certificates before go-live</li><li>Sequence producer, contract, consumer, and data migration</li><li>Define entry/exit and rollback criteria</li><li>Run hypercare reconciliation and support handoff</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A release first deploys Salesforce metadata and disabled feature flags, validates Named Credentials in staging, activates consumers, flips the cutover flag, and reconciles the first control totals.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Migration cutover</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>The ERP replacement cutover deploys new endpoints, migrates External Id values, enables CDC consumers, runs smoke tests, and retains the old adapter for 30 days.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Blue/green</th><td>Moves traffic between complete versions with fast rollback.</td></tr>\n    <tr><th>Canary</th><td>Activates a small controlled audience or record set.</td></tr>\n    <tr><th>Big-bang cutover</th><td>Fast but highest rollback and reconciliation risk.</td></tr>\n    <tr><th>Feature flag</th><td>Controls behavior independently of metadata deployment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Deploying secrets outside the approved credential process</li><li>Activating bidirectional sync before conflict rules</li><li>No cutover owner or rollback trigger</li><li>Skipping sandbox contract compatibility</li><li>No post-cutover reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Migration cutover and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Migration cutover controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Migration cutover?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Migration cutover preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Migration cutover not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Migration cutover safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Migration cutover for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Migration cutover?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      }
+    ],
+    "prevTopic": {
+      "title": "Versioned consumers",
+      "slug": "deployment/versioned-consumers"
+    },
+    "nextTopic": {
+      "title": "Hypercare",
+      "slug": "deployment/hypercare"
+    },
+    "markReviewedKey": "deployment-migration-cutover",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-named-credential-metadata",
+    "slug": "deployment/named-credential-metadata",
+    "relPath": "deployment/named-credential-metadata.html",
+    "isSectionOverview": false,
+    "title": "Named Credential metadata",
+    "summary": "Named Credential metadata controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 2 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Named Credential metadata controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Named Credential metadata</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Named Credential metadata and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Named Credential metadata controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Named Credential metadata?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Named Credential metadata preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Named Credential metadata not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Named Credential metadata safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Named Credential metadata for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Named Credential metadata?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Environment-specific endpoints",
+      "slug": "deployment/environment-specific-endpoints"
+    },
+    "nextTopic": {
+      "title": "Certificate deployment",
+      "slug": "deployment/certificate-deployment"
+    },
+    "markReviewedKey": "deployment-named-credential-metadata",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-release-sequencing",
+    "slug": "deployment/release-sequencing",
+    "relPath": "deployment/release-sequencing.html",
+    "isSectionOverview": false,
+    "title": "Release sequencing",
+    "summary": "Release sequencing controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 5 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Release sequencing controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Integration cutovers involve endpoints, credentials, schemas, data movement, dependent releases, and operational ownership. A release plan is needed to prevent partial activation.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use a formal deployment and cutover plan for new interfaces, contract migrations, credential changes, bulk cutover, or changes in system of record.</p>\n        <p><strong>Do not use when:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use environment-specific configuration</li><li>Validate credentials and certificates before go-live</li><li>Sequence producer, contract, consumer, and data migration</li><li>Define entry/exit and rollback criteria</li><li>Run hypercare reconciliation and support handoff</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A release first deploys Salesforce metadata and disabled feature flags, validates Named Credentials in staging, activates consumers, flips the cutover flag, and reconciles the first control totals.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Release sequencing</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>The ERP replacement cutover deploys new endpoints, migrates External Id values, enables CDC consumers, runs smoke tests, and retains the old adapter for 30 days.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Blue/green</th><td>Moves traffic between complete versions with fast rollback.</td></tr>\n    <tr><th>Canary</th><td>Activates a small controlled audience or record set.</td></tr>\n    <tr><th>Big-bang cutover</th><td>Fast but highest rollback and reconciliation risk.</td></tr>\n    <tr><th>Feature flag</th><td>Controls behavior independently of metadata deployment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Deploying secrets outside the approved credential process</li><li>Activating bidirectional sync before conflict rules</li><li>No cutover owner or rollback trigger</li><li>Skipping sandbox contract compatibility</li><li>No post-cutover reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Release sequencing and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Release sequencing controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Release sequencing?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Release sequencing preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Release sequencing not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Release sequencing safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Release sequencing for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Release sequencing?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Feature flags",
+      "slug": "deployment/feature-flags"
+    },
+    "nextTopic": {
+      "title": "Backward compatibility",
+      "slug": "deployment/backward-compatibility"
+    },
+    "markReviewedKey": "deployment-release-sequencing",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-rollback-strategy",
+    "slug": "deployment/rollback-strategy",
+    "relPath": "deployment/rollback-strategy.html",
+    "isSectionOverview": false,
+    "title": "Rollback strategy",
+    "summary": "Rollback strategy controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 7 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Rollback strategy controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Integration cutovers involve endpoints, credentials, schemas, data movement, dependent releases, and operational ownership. A release plan is needed to prevent partial activation.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use a formal deployment and cutover plan for new interfaces, contract migrations, credential changes, bulk cutover, or changes in system of record.</p>\n        <p><strong>Do not use when:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use environment-specific configuration</li><li>Validate credentials and certificates before go-live</li><li>Sequence producer, contract, consumer, and data migration</li><li>Define entry/exit and rollback criteria</li><li>Run hypercare reconciliation and support handoff</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A release first deploys Salesforce metadata and disabled feature flags, validates Named Credentials in staging, activates consumers, flips the cutover flag, and reconciles the first control totals.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Rollback strategy</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>The ERP replacement cutover deploys new endpoints, migrates External Id values, enables CDC consumers, runs smoke tests, and retains the old adapter for 30 days.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Blue/green</th><td>Moves traffic between complete versions with fast rollback.</td></tr>\n    <tr><th>Canary</th><td>Activates a small controlled audience or record set.</td></tr>\n    <tr><th>Big-bang cutover</th><td>Fast but highest rollback and reconciliation risk.</td></tr>\n    <tr><th>Feature flag</th><td>Controls behavior independently of metadata deployment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Deploying secrets outside the approved credential process</li><li>Activating bidirectional sync before conflict rules</li><li>No cutover owner or rollback trigger</li><li>Skipping sandbox contract compatibility</li><li>No post-cutover reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/versioned-consumers.html\">\n      Versioned consumers\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Rollback strategy and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Rollback strategy controls how integration configuration and data move through environments and how the organization switches, validates, or restores an interface in production. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Rollback strategy?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Rollback strategy preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Rollback strategy not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid activating a producer, endpoint, and consumer independently without dependency sequencing or rollback criteria. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Rollback strategy safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Rollback strategy for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Rollback strategy?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      },
+      {
+        "title": "Versioned consumers",
+        "slug": "deployment/versioned-consumers"
+      }
+    ],
+    "prevTopic": {
+      "title": "Backward compatibility",
+      "slug": "deployment/backward-compatibility"
+    },
+    "nextTopic": {
+      "title": "Blue/green and canary releases",
+      "slug": "deployment/blue-green-and-canary-releases"
+    },
+    "markReviewedKey": "deployment-rollback-strategy",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "deployment-versioned-consumers",
+    "slug": "deployment/versioned-consumers",
+    "relPath": "deployment/versioned-consumers.html",
+    "isSectionOverview": false,
+    "title": "Versioned consumers",
+    "summary": "Versioned consumers is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Integration Deployment and Cutover",
+    "sectionSlug": "deployment",
+    "eyebrow": "Section 25 · Topic 9 of 12",
+    "chips": [
+      "Integration Deployment and Cutover",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Versioned consumers is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Versioned consumers measurable by defining ownership, expected behavior, limits, security, and failure handling within integration deployment and cutover, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Versioned consumers where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Versioned consumers when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Versioned consumers</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Versioned consumers, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Versioned consumers</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Versioned consumers, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Versioned consumers without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/deployment/environment-specific-endpoints.html\">\n      Environment-specific endpoints\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/named-credential-metadata.html\">\n      Named Credential metadata\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/certificate-deployment.html\">\n      Certificate deployment\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/feature-flags.html\">\n      Feature flags\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/release-sequencing.html\">\n      Release sequencing\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/backward-compatibility.html\">\n      Backward compatibility\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/rollback-strategy.html\">\n      Rollback strategy\n    </a>\n    <a class=\"related-link\" href=\"/integrations/deployment/blue-green-and-canary-releases.html\">\n      Blue/green and canary releases\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Versioned consumers and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Versioned consumers is a Salesforce integration integration deployment and cutover control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Versioned consumers?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Versioned consumers preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Versioned consumers not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Versioned consumers when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Versioned consumers safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Versioned consumers for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Versioned consumers?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Environment-specific endpoints",
+        "slug": "deployment/environment-specific-endpoints"
+      },
+      {
+        "title": "Named Credential metadata",
+        "slug": "deployment/named-credential-metadata"
+      },
+      {
+        "title": "Certificate deployment",
+        "slug": "deployment/certificate-deployment"
+      },
+      {
+        "title": "Feature flags",
+        "slug": "deployment/feature-flags"
+      },
+      {
+        "title": "Release sequencing",
+        "slug": "deployment/release-sequencing"
+      },
+      {
+        "title": "Backward compatibility",
+        "slug": "deployment/backward-compatibility"
+      },
+      {
+        "title": "Rollback strategy",
+        "slug": "deployment/rollback-strategy"
+      },
+      {
+        "title": "Blue/green and canary releases",
+        "slug": "deployment/blue-green-and-canary-releases"
+      }
+    ],
+    "prevTopic": {
+      "title": "Blue/green and canary releases",
+      "slug": "deployment/blue-green-and-canary-releases"
+    },
+    "nextTopic": {
+      "title": "Migration cutover",
+      "slug": "deployment/migration-cutover"
+    },
+    "markReviewedKey": "deployment-versioned-consumers",
+    "markReviewedType": "topic"
+  }
+]

@@ -4,10 +4,10 @@
       "id": "agentforce",
       "name": "Agentforce",
       "path": "agentforce",
-      "problemFile": "",
-      "problemSummary": "No problem statement found",
-      "problemContent": "",
-      "fileCount": 113,
+      "problemFile": "problem.md",
+      "problemSummary": "> End-to-end Salesforce Agentforce architecture reference covering the Atlas Reasoning Engine, topic and action boundaries, Prompt Builder grounding, hybrid RAG vector search, Data Cloud unification, ...",
+      "problemContent": "# Agentforce — Principal & Technical Architect Workbook\n\n> End-to-end Salesforce Agentforce architecture reference covering the Atlas Reasoning Engine, topic and action boundaries, Prompt Builder grounding, hybrid RAG vector search, Data Cloud unification, Einstein Trust Layer security, observability, and multi-agent orchestration.\n\n---\n\n## Architectural Premise\n\nEnterprise Agentforce deployments shift deterministic UI/Flow automation into **probabilistic reasoning loops** governed by strict metadata boundaries, grounded context, and trust controls:\n\n1. **Bounded Autonomy via Atlas:** The Atlas Reasoning Engine iteratively evaluates user intent, selects a **Topic** (scope + instructions), and invokes **Actions** (Flow, Apex, Prompt Template, MuleSoft/External Services) inside a multi-step plan-execute-observe loop.\n2. **Grounding Before Generation:** Hallucinations are mitigated not by larger prompts alone, but by deterministic **Context Variables**, **Data Cloud Data Graphs**, and **Hybrid Vector + Keyword RAG** injected through Prompt Builder templates.\n3. **Zero-Retention Trust Perimeter:** All LLM calls traverse the **Einstein Trust Layer** for PII masking, dynamic grounding, toxicity scoring, zero data retention with external model providers, and immutable audit logging.\n\n> 💡 **Principal Architect Rule:** Treat every Agentforce Action like a public API endpoint—enforce `WITH USER_MODE`, idempotency keys, strict input schemas, and explicit confirmation gates before mutating financial, clinical, or order records.\n\n> ⚠️ **Anti-Pattern Warning:** Creating 30+ overlapping Topics with vague descriptions causes intent-routing thrashing in Atlas. Keep Topics mutually exclusive (typically 5–12 per agent) with crisp classification descriptions and deterministic scope instructions.\n\n---\n\n## Workbook Structure\n\nThis workbook (`public/agentforce/parts/`) contains **9 modular technical chapters** plus [README.md](./README.md) spanning fundamentals through enterprise production operations:\n\n| Part | Directory | Core Architectural Focus |\n| --- | --- | --- |\n| **01** | `parts/01-agentforce-fundamentals/` | Agent lifecycle, Einstein Bots vs Agentforce, licensing, component topology, enterprise use cases |\n| **02** | `parts/02-atlas-reasoning/` | Plan-act-observe loop, intent disambiguation, multi-turn state, retry & failure recovery |\n| **03** | `parts/03-topics/` | Topic boundaries, natural-language instructions, entry/exit criteria, anti-patterns at scale |\n| **04** | `parts/04-actions/` | Invocable Apex, Autolaunched Flows, External Services, MuleSoft actions, idempotency & transaction limits |\n| **05** | `parts/05-prompt-builder/` | Record Summary, Sales Email, Field Generation, and Flex templates; versioning & CI/CD |\n| **06** | `parts/06-context-grounding/` | Session/runtime context variables, CRM/Knowledge/Data Cloud grounding, hallucination mitigation |\n| **07** | `parts/07-rag-vector-search/` | Chunking strategies, embeddings, Data Cloud Search Indexes, hybrid BM25 + vector ranking |\n| **08** | `parts/08-data-cloud/` | Unified Individual, Identity Resolution, Data Graphs, Calculated Insights, Zero-Copy grounding |\n| **09** | `parts/09-trust-security/` | Einstein Trust Layer, PII masking, prompt-injection defense, GDPR/HIPAA/SOC2 governance |\n\n---\n\n## Reference Execution & Security Baseline\n\n```json\n{\n  \"agentArchitecture\": {\n    \"reasoningEngine\": \"Atlas\",\n    \"maxActionsPerTurn\": 5,\n    \"groundingSources\": [\"CRM_SOQL_UserMode\", \"DataCloud_DataGraph\", \"VectorSearch_RAG\"],\n    \"trustLayer\": {\n      \"piiMasking\": true,\n      \"zeroDataRetention\": true,\n      \"toxicityThreshold\": \"strict\",\n      \"auditTrail\": \"DataCloud_AuditLog\"\n    },\n    \"actionGuardrails\": {\n      \"enforceUserMode\": true,\n      \"requireConfirmationForDML\": [\"Refund__c\", \"Case_Escalation\", \"Contract_Amendment\"],\n      \"idempotencyHeader\": \"X-Agent-Turn-Id\"\n    }\n  }\n}\n```\n\n## Target Outcomes\n\n- **Architect & CTA Readiness:** Deep-dive Q&A, Mermaid architecture flows, and 50 CTO-level design defense prompts in [README.md](./README.md).\n- **Production Safety:** Repeatable guardrails for multi-agent delegation, token/latency budgets, and regulated industry deployments.\n",
+      "fileCount": 114,
       "categories": {
         "Other": [
           "README",
@@ -131,6 +131,9 @@
         ],
         "Knowledge Transfer": [
           "06-knowledge-grounding"
+        ],
+        "Problem Statement": [
+          "problem"
         ]
       },
       "files": [
@@ -698,6 +701,11 @@
           "name": "12-responsible-ai",
           "path": "agentforce/parts/09-trust-security/12-responsible-ai.md",
           "category": "Other"
+        },
+        {
+          "name": "problem",
+          "path": "agentforce/problem.md",
+          "category": "Problem Statement"
         }
       ]
     },
@@ -801,6 +809,94 @@
       ]
     },
     {
+      "id": "commerce",
+      "name": "Commerce",
+      "path": "commerce",
+      "problemFile": "problem.md",
+      "problemSummary": "> Principal/Technical Architect blueprint for Salesforce Commerce Cloud: B2B & D2C LWR Storefront runtime architecture, Cart & Async Checkout orchestration, Salesforce Order Management (OMS) fulfillme...",
+      "problemContent": "# Commerce Cloud — B2B, D2C & Order Management Architecture Workbook\n\n> Principal/Technical Architect blueprint for Salesforce Commerce Cloud: B2B & D2C LWR Storefront runtime architecture, Cart & Async Checkout orchestration, Salesforce Order Management (OMS) fulfillment, Omnichannel Inventory (OCI), Promotions, and flash-sale CDN performance.\n\n---\n\n## Architectural Premise\n\nSalesforce Commerce architecture splits across **Core-Native Commerce (B2B Commerce & D2C Commerce on LWR)** and **B2C Commerce (Demandware/SFRA/Composable Storefront)**—and enterprise storefronts live or die by checkout latency, inventory accuracy, and post-order ERP orchestration:\n\n1. **Core Commerce on LWR:** Built natively on Salesforce Core (`WebStore`, `Product2`, `BuyerGroup`, `WebCart`), sharing CRM accounts, entitlements, and Experience Cloud LWR—ideal when B2B account hierarchies, negotiated Price Books, and Service Cloud self-service share one Customer 360.\n2. **Async Checkout & External Extensions:** Pricing, tax (Avalara/Vertex), shipping, and payment authorization run through **Salesforce Commerce Extension Points** (`CommerceCartCalculator`, `CommerceTaxExtension`, `CommerceShippingExtension`, `CommercePayments`) backed by **Named Credentials** and **CartAsyncOperation**.\n3. **OMS + Omnichannel Inventory (OCI) Spine:** Never manage high-concurrency warehouse SKU reservation directly in Core `Product2` fields. Decouple inventory reservation into **OCI** (`LocationGroup`, `SafetyStock`) and post-purchase split shipments/returns into **Order Management (`OrderSummary`)**.\n\n> 💡 **Principal Architect Rule:** For **B2B Commerce**, design **Buyer Groups** and **Entitlement Policies** around Account segments (e.g., Gold Distributors vs. Direct OEM) rather than per-account Price Books. Maintaining 5,000 individual Price Books causes search index rebuild bottlenecks and CPQ/Commerce sync drift.\n\n> ⚠️ **Flash-Sale Warning:** Synchronous callouts to external ERP inventory systems on every Product Detail Page (PDP) view or Add-to-Cart action will collapse under peak traffic and exhaust Apex concurrent long-running callout limits (10 concurrent >5s callouts). Cache availability in **OCI** + **CDN/Edge** and reserve strictly at Checkout.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-b2b-vs-d2c-lwr-storefronts.md](./01-b2b-vs-d2c-lwr-storefronts.md) | B2B vs D2C Core LWR vs B2C Composable (SFRA/PWA Kit), `WebStore` & `BuyerGroup` data model, Search Indexing & SEO |\n| **02** | [02-cart-checkout-and-oms-integration.md](./02-cart-checkout-and-oms-integration.md) | `WebCart` lifecycle, Checkout Flow & Extension Providers (`CartExtension`), PCI-compliant Payments, OMS `OrderSummary` & Fulfillment |\n| **03** | [03-inventory-promotions-and-performance.md](./03-inventory-promotions-and-performance.md) | Omnichannel Inventory (OCI) reservations, Promotions stacking & coupon limits, CDN caching, Load Testing & Flash-Sale resilience |\n\n---\n\n## Target Commerce Scale Profile\n\n| Dimension | Enterprise Target |\n| --- | --- |\n| **Catalog & SKUs** | 250,000 active SKUs across 12 regional catalogs & 8 currencies |\n| **Peak Throughput** | 120 orders/minute sustained; 800 Add-to-Cart/sec during seasonal peaks |\n| **Checkout Latency (p95)** | `< 2.5 seconds` end-to-end (Tax + Shipping + Inventory + Payment Auth) |\n| **B2B Complexity** | Parent/Child national accounts, 500-line CSV Quick Order, Net-60 PO & Credit Limit check |\n",
+      "fileCount": 4,
+      "categories": {
+        "Cloud Architecture": [
+          "01-b2b-vs-d2c-lwr-storefronts",
+          "02-cart-checkout-and-oms-integration",
+          "03-inventory-promotions-and-performance"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-b2b-vs-d2c-lwr-storefronts",
+          "path": "commerce/01-b2b-vs-d2c-lwr-storefronts.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "02-cart-checkout-and-oms-integration",
+          "path": "commerce/02-cart-checkout-and-oms-integration.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "03-inventory-promotions-and-performance",
+          "path": "commerce/03-inventory-promotions-and-performance.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "commerce/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "path": "data",
+      "problemFile": "problem.md",
+      "problemSummary": "> Principal/Technical Architect blueprint for Salesforce Data Cloud: Ingestion streams (DLOs), canonical Data Model Objects (DMOs) & Data Spaces, Deterministic/Probabilistic Identity Resolution, real-...",
+      "problemContent": "# Data Cloud — Customer 360, Identity Resolution & Zero-Copy Architecture Workbook\n\n> Principal/Technical Architect blueprint for Salesforce Data Cloud: Ingestion streams (DLOs), canonical Data Model Objects (DMOs) & Data Spaces, Deterministic/Probabilistic Identity Resolution, real-time Data Graphs, Calculated & Streaming Insights, Activations, Zero-Copy Lake Federation, and Credit Governance.\n\n---\n\n## Architectural Premise\n\nSalesforce Data Cloud is **not** a relational transactional database like Core CRM—it is a hyperscale **Lakehouse + Identity + Activation engine** built on Apache Iceberg/Parquet storage and distributed compute, billed on **consumption credits**:\n\n1. **Lakehouse First, Schema via Canonical DMOs:** Raw ingested schemas (**Data Lake Objects / DLOs**) map into Salesforce's standardized **Customer 360 Data Model (DMOs)** (`Individual`, `ContactPointEmail`, `SalesOrder`, `EngagementSignal`) without forcing destructive ETL into Core CRM custom objects.\n2. **Identity Resolution Creates the Unified Golden Record:** Match & Reconciliation rules link disparate CRM, Marketing, Commerce, and POS records into **`Unified Individual`** (`ssot__UnifiedIndividual__dlm`)—and **Data Graphs** pre-join those Unified profiles into sub-100ms JSON payloads for **Agentforce** and personalization.\n3. **Consumption Credit Economics:** Poorly scoped streaming transforms, hourly full-table refreshes, overly broad Identity Resolution fuzzy rules, and chatty Zero-Copy queries rapidly burn millions of Data Cloud credits unless governed tightly.\n\n> 💡 **Principal Architect Rule:** Never ingest raw 5-billion-row clickstream or IoT sensor streams directly into Data Cloud unless actively needed for real-time segmentation or Streaming Insights. Filter, aggregate, and deduplicate upstream in your Cloud Data Warehouse (Snowflake / BigQuery / Databricks) and expose curated gold tables via **Zero-Copy Data Federation**.\n\n> ⚠️ **Cardinality Warning:** Including broad fuzzy match rules without blocking keys (e.g., matching on `LastName` alone or common corporate domains like `gmail.com` / shared family emails) causes **\"Mega-Cluster\" false merges** where thousands of unrelated individuals collapse into a single `UnifiedIndividual`—breaking GDPR isolation and Agentforce grounding.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-ingestion-dlo-dmo-and-data-spaces.md](./01-ingestion-dlo-dmo-and-data-spaces.md) | Connectors (CRM, SFMC, S3, Kafka, Web SDK), Data Streams, DLO → DMO mapping, Batch vs Streaming Transforms, Data Spaces |\n| **02** | [02-identity-resolution-and-data-graphs.md](./02-identity-resolution-and-data-graphs.md) | Rulesets (Exact, Normalized, Fuzzy), Reconciliation Rules, `UnifiedIndividual` link tables, Data Graphs for `<100ms` Agentforce grounding |\n| **03** | [03-calculated-streaming-insights-and-activation.md](./03-calculated-streaming-insights-and-activation.md) | Calculated Insights (SQL/Spark) vs Streaming Insights (sliding windows), Segmentation, Data Actions, Platform Events & SFMC Activations |\n| **04** | [04-zero-copy-federation-and-credit-governance.md](./04-zero-copy-federation-and-credit-governance.md) | Zero-Copy Data Sharing (Snowflake, Databricks, BigQuery, Redshift), Data Cloud One multi-org, Credit optimization & FinOps guardrails |\n\n---\n\n## Target Enterprise Data Cloud Profile\n\n| Dimension | Benchmark Target |\n| --- | --- |\n| **Total Unified Profiles** | 35M `UnifiedIndividual` profiles across 4 source systems |\n| **Monthly Engagement Events** | 400M Web/App SDK + Email + POS events |\n| **Data Spaces** | `Default` (Global Governance) + `NA_Retail`, `EMEA_GDPR`, `Commercial_B2B` |\n| **Real-Time Grounding SLA** | `< 120ms` p95 Data Graph read for Agentforce & Service Console |\n",
+      "fileCount": 5,
+      "categories": {
+        "Cloud Architecture": [
+          "01-ingestion-dlo-dmo-and-data-spaces",
+          "02-identity-resolution-and-data-graphs",
+          "03-calculated-streaming-insights-and-activation",
+          "04-zero-copy-federation-and-credit-governance"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-ingestion-dlo-dmo-and-data-spaces",
+          "path": "data/01-ingestion-dlo-dmo-and-data-spaces.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "02-identity-resolution-and-data-graphs",
+          "path": "data/02-identity-resolution-and-data-graphs.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "03-calculated-streaming-insights-and-activation",
+          "path": "data/03-calculated-streaming-insights-and-activation.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "04-zero-copy-federation-and-credit-governance",
+          "path": "data/04-zero-copy-federation-and-credit-governance.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "data/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
       "id": "experience",
       "name": "Experience",
       "path": "experience",
@@ -851,10 +947,10 @@
       "id": "financial-cloud-us-bank",
       "name": "Financial Cloud Us Bank",
       "path": "financial-cloud-us-bank",
-      "problemFile": "",
-      "problemSummary": "No problem statement found",
-      "problemContent": "",
-      "fileCount": 5,
+      "problemFile": "problem.md",
+      "problemSummary": "> Enterprise Financial Services Cloud (FSC) reference blueprint for a Top-10 US Bank ($500B+ assets, 15M+ customers, 5,000+ branches), unifying retail, wealth, commercial lending, and mortgage on a Hu...",
+      "problemContent": "# Financial Services Cloud — US Bank Architecture Workbook\n\n> Enterprise Financial Services Cloud (FSC) reference blueprint for a Top-10 US Bank ($500B+ assets, 15M+ customers, 5,000+ branches), unifying retail, wealth, commercial lending, and mortgage on a Hub-and-Spoke org with Data Cloud, MuleSoft, and Salesforce Shield.\n\n---\n\n## Architectural Premise\n\nModernizing a Tier-1 US Bank requires balancing real-time Customer 360 advisory with strict regulatory isolation (**SOX, GLBA, CCPA, Basel III, BSA/AML**):\n\n1. **Single Production Hub + API-Led Core Connectivity:** FSC serves as the system of engagement for householding, financial accounts, and loan origination (cutting loan cycles from 45 to 15 days), while core banking ledgers (FIS / Jack Henry) remain systems of record accessed via **MuleSoft Titanium** (`Anypoint MQ` + DataWeave).\n2. **Deterministic Identity & Household Rollups:** Retail, wealth, commercial, and mortgage identities unify in **Data Cloud** using deterministic KYC/tax-ID matching rules, while FSC **Financial Account Roles** and **Account-Contact Relationships (ACR)** drive household balance rollups.\n3. **Defense-in-Depth Compliance:** **Salesforce Shield** (Platform Encryption, Event Monitoring, Field Audit Trail up to 10 years) and **Big Objects** (7-year transaction history retention) enforce non-repudiation and regulatory auditability without exhausting transactional storage.\n\n> 💡 **Principal Architect Rule:** Never replicate 7+ years of high-volume core banking ledger transactions into standard Salesforce custom objects. Keep hot 90-day balances via External Objects / Data Cloud Zero-Copy and archive immutable history in **Big Objects** or Snowflake.\n\n> ⚠️ **Regulatory Warning:** Wealth advisory and commercial lending teams often operate under strict **Chinese Wall / MNPI** compliance rules. Relying solely on Role Hierarchy risks cross-line-of-business leakage—enforce **Compliant Data Sharing (CDS)** and Criteria-Based Sharing on Financial Accounts and Opportunities.\n\n---\n\n## Workbook Contents\n\nThis workbook documents the end-to-end US Bank CoE simulation across [README.md](./README.md) and its architecture modules:\n\n| Artifact | Path | Scope & Key Deliverables |\n| --- | --- | --- |\n| **Executive Overview & CoE Charter** | [README.md](./README.md) | Hub-and-spoke topology, 9-cloud footprint, 10 ADRs, ARB governance, compliance matrix, KPI targets |\n| **Business Case** | [docs/business-case.md](./docs/business-case.md) | ROI drivers, loan origination modernization (45→15 days), operational STP targets (80%) |\n| **Enterprise Architecture** | [architecture/enterprise-architecture.md](./architecture/enterprise-architecture.md) | Multi-line-of-business FSC domain model, Data Cloud CDP, Shield, Zero-Copy lake integration |\n| **Integration Patterns** | [architecture/integration-patterns.md](./architecture/integration-patterns.md) | MuleSoft Experience/Process/System APIs, Platform Events, Plaid/Equifax, core banking sync |\n| **Architect Interview Bank** | [docs/interview-questions-100.md](./docs/interview-questions-100.md) | 100 Principal/CoE Architect questions covering FSC, Shield, LDV, integrations, and governance |\n\n---\n\n## Key Architectural Decisions Summary\n\n| ADR | Decision | Primary Rationale |\n| --- | --- | --- |\n| **ADR-001** | Single Hub Org with Spoke Sandboxes | Unified Customer 360 and simplified CoE release train governance |\n| **ADR-002 / 004** | Data Cloud CDP + Deterministic Identity Resolution | KYC/AML-grade precision across 15M+ customers without probabilistic false merges |\n| **ADR-003 / 007** | MuleSoft API-Led + Platform Events | Decoupled core banking integration with `<500ms` p95 API latency |\n| **ADR-006 / 008** | Big Objects + Zero-Copy Lake Federation | 7-year regulatory transaction retention and fresh Snowflake analytics without ETL duplication |\n| **ADR-010** | Full Salesforce Shield Suite | SOX, GLBA, and FDIC audit compliance with deterministic/probabilistic encryption |\n\n```json\n{\n  \"fscComplianceGuardrails\": {\n    \"customObjectNaming\": \"fsbc_<domain>_<entity>__c\",\n    \"minApexCoverage\": 0.85,\n    \"financialCalcCoverage\": 0.95,\n    \"p95ApiLatencyMs\": 500,\n    \"pageLoadTargetMs\": 2000,\n    \"retention\": {\n      \"fieldAuditTrailYears\": 10,\n      \"bigObjectTransactionsYears\": 7\n    }\n  }\n}\n```\n",
+      "fileCount": 6,
       "categories": {
         "Other": [
           "README",
@@ -862,6 +958,9 @@
           "integration-patterns",
           "business-case",
           "interview-questions-100"
+        ],
+        "Problem Statement": [
+          "problem"
         ]
       },
       "files": [
@@ -889,6 +988,181 @@
           "name": "interview-questions-100",
           "path": "financial-cloud-us-bank/docs/interview-questions-100.md",
           "category": "Other"
+        },
+        {
+          "name": "problem",
+          "path": "financial-cloud-us-bank/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "path": "health",
+      "problemFile": "problem.md",
+      "problemSummary": "> Principal/Technical Architect blueprint for Salesforce Health Cloud: Integrated Care Management & USCDI/FHIR R4 Clinical Data Model (`CarePlan`, `HealthCondition`, `CareObservation`), EHR interopera...",
+      "problemContent": "# Health Cloud — Clinical Data Model, FHIR R4 & HIPAA Security Workbook\n\n> Principal/Technical Architect blueprint for Salesforce Health Cloud: Integrated Care Management & USCDI/FHIR R4 Clinical Data Model (`CarePlan`, `HealthCondition`, `CareObservation`), EHR interoperability (HL7 v2 / FHIR R4 / MuleSoft Accelerator), HIPAA consent governance, Salesforce Shield encryption, and Break-the-Glass emergency access.\n\n---\n\n## Architectural Premise\n\nSalesforce Health Cloud transforms CRM into a **Patient & Member System of Engagement** sitting alongside Electronic Health Records (Epic, Oracle Health/Cerner) and payer claims platforms—where clinical safety, interoperability standards, and HIPAA Minimum Necessary rules dictate every design choice:\n\n1. **Standard Clinical Data Model Over Legacy Care Plan Cases:** Modern Health Cloud runs on **Integrated Care Management** (`CarePlan` + `ClinicalEncounter` + `HealthCondition` + `MedicationStatement` + `CareObservation` mapped directly to FHIR R4 resources) rather than legacy custom `Case` record types.\n2. **EHR Coexistence via FHIR R4 & HL7 v2:** Salesforce is **never** the legal medical record (EHR). Use **MuleSoft Accelerator for Healthcare** to translate HL7 v2 (`ADT`, `ORU`, `ORM`) and **FHIR R4 Bundles** (`Patient`, `Encounter`, `Condition`, `Observation`) into Health Cloud without duplicating 20-year raw lab histories into transactional storage.\n3. **HIPAA Minimum Necessary & Break-the-Glass:** Broad `Public Read/Write` sharing is a HIPAA violation. Combine `Private` OWD, **Compliant Data Sharing (CDS)** / **Care Team** access, **Shield Platform Encryption** (on PHI fields), **Event Monitoring**, and auditable **Break-the-Glass** elevation flows.\n\n> 💡 **Principal Architect Rule:** Model patients as **Person Accounts** (`IsPersonAccount = true`) rather than standard Business Account + Contact pairs, and keep **Code Sets (`CodeSet` / `CodeSetBundle`)** standardized to **ICD-10, SNOMED CT, LOINC, and RxNorm** from Day 1 so FHIR API payloads map cleanly without brittle string translation tables.\n\n> ⚠️ **HIPAA / PHI Warning:** Standard Salesforce Debug Logs, Email-to-Case auto-replies, Sandbox refreshes without **Data Mask**, and unmasked Prompt Builder/LLM calls can inadvertently exfiltrate **ePHI (Electronic Protected Health Information)**. Enforce **Einstein Trust Layer** PII masking, HIPAA BAA coverage, and automated **Salesforce Data Mask** on every non-production sandbox.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-clinical-data-model-and-care-plans.md](./01-clinical-data-model-and-care-plans.md) | Person Accounts & Households, Clinical Data Model (`HealthCondition`, `MedicationStatement`, `CareObservation`), Integrated Care Management (`CarePlan`, `GoalAssignment`, `CareBarrier`), Assessment & SDOH |\n| **02** | [02-fhir-r4-hl7-interoperability.md](./02-fhir-r4-hl7-interoperability.md) | HL7 v2 vs FHIR R4 architecture, MuleSoft Accelerator for Healthcare, FHIR resource mapping, SMART on FHIR, Bulk FHIR & EHR sync boundaries |\n| **03** | [03-hipaa-consent-and-break-glass-security.md](./03-hipaa-consent-and-break-glass-security.md) | HIPAA Security/Privacy Rule mapping, `AuthorizationFormConsent` & Part 2 behavioral health, Shield Platform Encryption, Event Monitoring & Break-the-Glass Apex pattern |\n\n---\n\n## Target Healthcare Enterprise Profile\n\n| Dimension | Benchmark Target |\n| --- | --- |\n| **Patients / Members** | 4.5M Person Accounts across Payer & Provider networks |\n| **Care Coordinators & Clinicians** | 6,000 internal care managers + 2,500 external referral providers |\n| **EHR Integration** | Real-time Epic/Oracle Health ADT admission alerts (`< 15s` SLA) + FHIR R4 care-gap sync |\n| **Compliance Baseline** | HIPAA, HITECH, 42 CFR Part 2, ONC 21st Century Cures Act (USCDI v3) |\n",
+      "fileCount": 4,
+      "categories": {
+        "Cloud Architecture": [
+          "01-clinical-data-model-and-care-plans",
+          "02-fhir-r4-hl7-interoperability",
+          "03-hipaa-consent-and-break-glass-security"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-clinical-data-model-and-care-plans",
+          "path": "health/01-clinical-data-model-and-care-plans.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "02-fhir-r4-hl7-interoperability",
+          "path": "health/02-fhir-r4-hl7-interoperability.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "03-hipaa-consent-and-break-glass-security",
+          "path": "health/03-hipaa-consent-and-break-glass-security.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "health/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "path": "manufacturing",
+      "problemFile": "problem.md",
+      "problemSummary": "> Principal/Technical Architect blueprint for Salesforce Manufacturing Cloud: Run-rate Sales Agreements, Account-Based Forecasting, Rebate Management & Warranty Lifecycle, Connected Assets / IoT telem...",
+      "problemContent": "# Manufacturing Cloud — Sales Agreements, Rebates & ERP Coexistence Workbook\n\n> Principal/Technical Architect blueprint for Salesforce Manufacturing Cloud: Run-rate Sales Agreements, Account-Based Forecasting, Rebate Management & Warranty Lifecycle, Connected Assets / IoT telemetry governance, Partner Dealer Portals, and ERP (SAP/Oracle) coexistence.\n\n---\n\n## Architectural Premise\n\nDiscrete and process manufacturers sell predominantly through **multi-year run-rate supply contracts, global OEM programs, and tiered distributor/dealer networks**—where standard Opportunity-only CRM breaks down:\n\n1. **Run-Rate Predictability (`SalesAgreement`):** Instead of creating 120 monthly Opportunities for recurring automotive/industrial shipments, Manufacturing Cloud models long-term schedules in **`SalesAgreement`** (`Planned` vs. **`Actuals`** synced from ERP invoices/deliveries) fed directly into **Account Manager Targets** and **Account Forecasting**.\n2. **Channel Incentives & Aftermarket Service:** **Rebate Management** (`RebateProgram`, `TransactionJournal`) and **Warranty Lifecycle Management** (`WarrantyTerm`, `AssetWarranty`, `Claim`) transform disconnected dealer spreadsheets into auditable, rule-driven margin and quality loops.\n3. **ERP Coexistence Without Transactional Bloat:** ERP (SAP S/4HANA, Oracle Fusion) remains the system of record for MRP, BOM explosions, shop-floor scheduling, and GL invoicing—while Manufacturing Cloud + **Data Cloud** orchestrate demand planning, dealer collaboration, and proactive asset service.\n\n> 💡 **Principal Architect Rule:** Never synchronize every raw ERP invoice line or high-frequency machine sensor ping into Core `OrderItem` or `Asset` custom objects. Aggregate monthly ERP shipment actuals into **`SalesAgreementProductSchedule`** and offload raw ERP invoice history & IoT telemetry into **Data Cloud** (`Zero-Copy` or `TransactionJournal` batching).\n\n> ⚠️ **Calculation Ceiling Warning:** Running real-time **Data Processing Engine (DPE)** jobs synchronously on `TransactionJournal` inserts during massive month-end ERP invoice loads exhausts DPE concurrency limits. Batch ERP transaction ingestion nightly or via micro-windows and invoke DPE definitions on a controlled schedule.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-sales-agreements-and-account-forecasting.md](./01-sales-agreements-and-account-forecasting.md) | `SalesAgreement` lifecycle, `SalesAgreementProductSchedule` Planned vs Actuals, **Advanced Account Forecasting**, DPE calculation pipelines |\n| **02** | [02-rebates-warranty-and-connected-assets.md](./02-rebates-warranty-and-connected-assets.md) | `RebateProgram` tiers & `TransactionJournal` payouts, **Warranty Lifecycle Management** (`Claim` / `ClaimItem`), **Asset Service Lifecycle** & IoT anomaly alerts |\n| **03** | [03-dealer-portal-and-erp-coexistence.md](./03-dealer-portal-and-erp-coexistence.md) | Partner/Dealer Experience Cloud (`Partner Community` vs `Channel Account`), Lead Distribution, Co-Op MDF, **SAP S/4HANA / Oracle ERP** API & Event coexistence |\n\n---\n\n## Target Manufacturing Enterprise Profile\n\n| Dimension | Benchmark Target |\n| --- | --- |\n| **OEM & Distributor Accounts** | 12,000 OEM accounts + 4,500 global dealers across NA, EMEA, APAC |\n| **Active Sales Agreements** | 35,000 multi-year agreements (~1.8M monthly schedule rows) |\n| **ERP Sync Volume** | 400k daily shipment/invoice lines reconciled into Actuals & Rebate journals |\n| **Installed Connected Assets** | 2.2M serialized industrial equipment units monitored for predictive maintenance |\n",
+      "fileCount": 4,
+      "categories": {
+        "Cloud Architecture": [
+          "01-sales-agreements-and-account-forecasting",
+          "02-rebates-warranty-and-connected-assets",
+          "03-dealer-portal-and-erp-coexistence"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-sales-agreements-and-account-forecasting",
+          "path": "manufacturing/01-sales-agreements-and-account-forecasting.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "02-rebates-warranty-and-connected-assets",
+          "path": "manufacturing/02-rebates-warranty-and-connected-assets.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "03-dealer-portal-and-erp-coexistence",
+          "path": "manufacturing/03-dealer-portal-and-erp-coexistence.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "manufacturing/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "path": "marketing",
+      "problemFile": "problem.md",
+      "problemSummary": "> Principal/Technical Architect blueprint for Salesforce Marketing Cloud: Engagement (SFMC) vs. Account Engagement (Pardot) selection, Data Extensions & Marketing Cloud Connect synchronization, GDPR/C...",
+      "problemContent": "# Marketing Cloud — Engagement, Account Engagement & Consent Architecture Workbook\n\n> Principal/Technical Architect blueprint for Salesforce Marketing Cloud: Engagement (SFMC) vs. Account Engagement (Pardot) selection, Data Extensions & Marketing Cloud Connect synchronization, GDPR/CCPA Consent Management, Journey Builder orchestration, and IP warming deliverability governance.\n\n---\n\n## Architectural Premise\n\nMarketing architecture spans multiple runtimes (Core CRM, Heroku-hosted/AWS-hosted Marketing Cloud Engagement, and Data Cloud), making **identity consistency, sync latency, and consent enforcement** the primary failure modes:\n\n1. **Right Platform for the Buying Motion:** **Marketing Cloud Engagement (SFMC)** excels at high-volume B2C omnichannel messaging (Email, SMS, Push, WhatsApp) backed by relational **Data Extensions**, whereas **Marketing Cloud Account Engagement (Pardot)** excels at B2B lead scoring, grading, and Sales Cloud-tight nurturing.\n2. **Contact Key Discipline:** Creating duplicate `SubscriberKey` / `ContactKey` values (e.g., email address in web forms vs. 18-char `ContactId` from CRM) fragments engagement history, corrupts suppression lists, and inflates billable **Super Message / Contact** tiers.\n3. **Zero-Friction Consent & Deliverability:** Unchecked CRM-to-MC syncs, poorly throttled Journey APIs, and cold dedicated IPs destroy sender reputation and violate GDPR/TCPA/CAN-SPAM mandates.\n\n> 💡 **Principal Architect Rule:** Establish a single **Enterprise `ContactKey` Standard** (18-character Salesforce `ContactId`/`LeadId`, or Data Cloud `UnifiedIndividualId`) on Day 1. Never use raw `Email` as `SubscriberKey` in Marketing Cloud Engagement—email addresses change, break cross-channel SMS/Push stitching, and leak PII into URLs and logs.\n\n> ⚠️ **Sync Warning:** **Marketing Cloud Connect** polls Core CRM every 15 minutes using an API integration user and enforces hard throughput ceilings. Syncing 20M+ Leads/Contacts indiscriminately creates massive `Synchronized Data Extensions` bloat and burns All Contacts billable capacity. Always apply **Boolean Sync Filters** (`Sync_to_MC__c = true`) at the CRM level.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-mc-engagement-vs-pardot-architecture.md](./01-mc-engagement-vs-pardot-architecture.md) | SFMC Engagement vs Account Engagement (Pardot) vs Growth/Advanced (Data Cloud-native), multi-BU topology, Contact Key architecture |\n| **02** | [02-data-extensions-mc-connect-and-consent.md](./02-data-extensions-mc-connect-and-consent.md) | Sendable vs Non-Sendable Data Extensions, Data Designer / Contact Builder, MC Connect throttling, `ConsentManagement` (`ContactPointConsent`) |\n| **03** | [03-journey-orchestration-and-ip-warming.md](./03-journey-orchestration-and-ip-warming.md) | Journey Builder API Events vs Data Cloud Activations, transactional vs commercial sends, dedicated IP warming schedule, DMARC/DKIM/SPF |\n\n---\n\n## Target Marketing Scale Profile\n\n| Dimension | Enterprise Benchmark |\n| --- | --- |\n| **Addressable Marketing Contacts** | 12M B2C Profiles + 800k B2B Prospects |\n| **Monthly Messaging Volume** | 85M Emails, 12M SMS, 25M Mobile Push |\n| **Business Units (BUs)** | 1 Enterprise Parent BU + 6 Regional / Brand Child BUs |\n| **Transactional API SLA** | `< 5 seconds` p95 for OTP / Order Confirmation sends |\n",
+      "fileCount": 4,
+      "categories": {
+        "Cloud Architecture": [
+          "01-mc-engagement-vs-pardot-architecture",
+          "02-data-extensions-mc-connect-and-consent",
+          "03-journey-orchestration-and-ip-warming"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-mc-engagement-vs-pardot-architecture",
+          "path": "marketing/01-mc-engagement-vs-pardot-architecture.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "02-data-extensions-mc-connect-and-consent",
+          "path": "marketing/02-data-extensions-mc-connect-and-consent.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "03-journey-orchestration-and-ip-warming",
+          "path": "marketing/03-journey-orchestration-and-ip-warming.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "marketing/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "path": "sales",
+      "problemFile": "problem.md",
+      "problemSummary": "> Principal/Technical Architect blueprint for Enterprise Sales Cloud: Lead-to-Cash orchestration, Collaborative Forecasting, Enterprise Territory Management (ETM 2.0), CPQ / Revenue Lifecycle Manageme...",
+      "problemContent": "# Sales Cloud — Enterprise Revenue Architecture Workbook\n\n> Principal/Technical Architect blueprint for Enterprise Sales Cloud: Lead-to-Cash orchestration, Collaborative Forecasting, Enterprise Territory Management (ETM 2.0), CPQ / Revenue Lifecycle Management (RLM) pricing architecture, and Large Data Volume (LDV) pipeline scale.\n\n---\n\n## Architectural Premise\n\nSales Cloud looks deceptively simple out of the box (`Lead → Account / Contact / Opportunity → Quote → Order`), yet enterprise B2B revenue organizations routinely hit **sharing recalculation bottlenecks, forecast drift, CPQ timeout limits, and ownership skew** when operating globally:\n\n1. **Revenue Data Integrity Across Lead-to-Cash:** Duplicate leads, un-merged buying groups, and desynchronized Opportunity Line Items (`OpportunityLineItem`) vs. Quote Lines break pipeline attribution and Collaborative Forecasting accuracy.\n2. **Matrix Territory Governance vs. Role Hierarchy:** Global enterprises separate **reporting lines** (Role Hierarchy) from **selling coverage** (Enterprise Territory Management 2.0), creating subtle sharing calculation and forecast-rollup interactions.\n3. **Quote-to-Cash Compute Boundaries:** Complex product bundles, multi-dimensional discounting, and high-line-count quotes (>500 lines) exceed synchronous Apex CPU/heap limits unless offloaded to **RLM / Salesforce Pricing** or asynchronous CPQ calculation pipelines.\n\n> 💡 **Principal Architect Rule:** Separate **who a rep reports to** (Role Hierarchy) from **which accounts a rep covers** (Territory2). Never overload the Role Hierarchy with matrixed overlay teams (SEs, CSMs, Channel Managers) or you will trigger catastrophic sharing-table recalculations on every org chart change.\n\n> ⚠️ **Scale Warning:** Assigning >10,000 child Opportunities, Contacts, or Leads to a single \"Unassigned / Integration\" Account or User creates **Ownership & Lookup Skew**, causing `UNABLE_TO_LOCK_ROW` errors during parallel ERP syncs and territory assignment runs.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-lead-to-cash-and-forecasting.md](./01-lead-to-cash-and-forecasting.md) | Lead conversion architecture, B2B buying groups, Opportunity Splits, Collaborative Forecasting, immutable revenue snapshots |\n| **02** | [02-enterprise-territory-management.md](./02-enterprise-territory-management.md) | ETM 2.0 data model (`Territory2Model`, `ObjectTerritory2Association`), assignment rules, Opportunity territory assignment Apex, forecast rollups |\n| **03** | [03-cpq-bundles-price-rules-and-rlm.md](./03-cpq-bundles-price-rules-and-rlm.md) | CPQ vs Revenue Lifecycle Management (RLM), product bundles, Price Rules vs QCP, large-quote async chunking, Contract/Asset amendment |\n| **04** | [04-high-volume-sales-scale.md](./04-high-volume-sales-scale.md) | LDV indexing, preventing `UNABLE_TO_LOCK_ROW`, Account/Opportunity skew mitigation, Bulk API 2.0 ERP sync, granular locking |\n\n---\n\n## Target Enterprise Profile\n\n| Dimension | Benchmark Target |\n| --- | --- |\n| **Accounts / Contacts** | 5M Accounts, 25M Contacts |\n| **Open & Historical Opportunities** | 12M Opportunities, 45M `OpportunityLineItem` rows |\n| **Active Sales Users & Territories** | 8,500 reps across 1,800 hierarchical territories |\n| **Quote Complexity** | Up to 1,200 quote lines per enterprise deal |\n| **Integration Throughput** | Near-real-time ERP order handoff (<30s SLA) + nightly 500k-record forecast/quota sync |\n",
+      "fileCount": 5,
+      "categories": {
+        "Cloud Architecture": [
+          "01-lead-to-cash-and-forecasting",
+          "02-enterprise-territory-management",
+          "03-cpq-bundles-price-rules-and-rlm",
+          "04-high-volume-sales-scale"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-lead-to-cash-and-forecasting",
+          "path": "sales/01-lead-to-cash-and-forecasting.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "02-enterprise-territory-management",
+          "path": "sales/02-enterprise-territory-management.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "03-cpq-bundles-price-rules-and-rlm",
+          "path": "sales/03-cpq-bundles-price-rules-and-rlm.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "04-high-volume-sales-scale",
+          "path": "sales/04-high-volume-sales-scale.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "sales/problem.md",
+          "category": "Problem Statement"
         }
       ]
     },
@@ -1150,6 +1424,47 @@
       ]
     },
     {
+      "id": "service",
+      "name": "Service",
+      "path": "service",
+      "problemFile": "problem.md",
+      "problemSummary": "> Principal/Technical Architect blueprint for Enterprise Service Cloud: Unified Omni-Channel routing (`PendingServiceRouting`), Messaging for In-App and Web (MIAW), Entitlements & Milestones, Service ...",
+      "problemContent": "# Service Cloud — Omnichannel, SLA & Field Service Architecture Workbook\n\n> Principal/Technical Architect blueprint for Enterprise Service Cloud: Unified Omni-Channel routing (`PendingServiceRouting`), Messaging for In-App and Web (MIAW), Entitlements & Milestones, Service Cloud Voice, and Field Service scheduling optimization with mobile offline sync.\n\n---\n\n## Architectural Premise\n\nModern contact centers and field organizations fail when channels, routing engines, and SLA clocks operate as disconnected silos:\n\n1. **Unified Routing Spine:** Cases, MIAW asynchronous messaging sessions (`MessagingSession`), and Service Cloud Voice calls (`VoiceCall`) must converge on **Omni-Channel** (`PendingServiceRouting` + `Omni-Channel Flow`) rather than legacy Assignment Rules or brittle queue polling.\n2. **Asynchronous Messaging Paradigm (MIAW):** Unlike legacy Live Agent Chat (which drops state on browser disconnect), **Messaging for In-App and Web** persists long-lived conversations (`Conversation`, `MessagingSession`, `MessagingEndUser`), enabling Agentforce AI deflection and seamless human handoff.\n3. **Geospatial & Offline Field Execution:** **Salesforce Field Service (SFS)** separates long-term capacity planning from real-time **Enhanced Scheduling and Optimization (ESO)** while keeping mobile technicians productive offline via **Briefcase Builder** and Lightning Web Components (LWCs).\n\n> 💡 **Principal Architect Rule:** Replace hard-coded Case Assignment Rules with **Omni-Channel Flows** coupled to **Skills-Based Routing**. Only Omni-Channel Flows support dynamic VIP lookup, SLA priority boosting, Agentforce escalation context, and unified capacity across Voice, Messaging, and Case queues.\n\n> ⚠️ **Migration Warning:** Legacy **Salesforce Chat (Live Agent)** is scheduled for retirement in favor of **MIAW**. Do not build new web chat deployments on Live Agent—architect directly on MIAW with Enhanced Omni-Channel and `ConversationContextVariable` handoffs.\n\n---\n\n## Workbook Chapters\n\n| Chapter | File | Focus Areas |\n| --- | --- | --- |\n| **01** | [01-omnichannel-routing-and-miaw.md](./01-omnichannel-routing-and-miaw.md) | Enhanced Omni-Channel (`PendingServiceRouting`, `AgentWork`), Queue vs Skills-Based vs External Routing, MIAW architecture & JWT customer verification |\n| **02** | [02-entitlements-slas-and-service-voice.md](./02-entitlements-slas-and-service-voice.md) | `EntitlementProcess`, `CaseMilestone` business-hours clocks, Auto-Complete Apex triggers, Service Cloud Voice (`BYOT` vs Amazon Connect) & real-time transcription |\n| **03** | [03-field-service-scheduling-and-offline.md](./03-field-service-scheduling-and-offline.md) | SFS object model (`WorkOrder`, `ServiceAppointment`, `ServiceTerritory`, `OperatingHours`), ESO Scheduling Policies, Work Rules, Service Objectives, Mobile Offline Briefcase |\n\n---\n\n## Target Contact Center & Field Benchmark\n\n| Metric | Enterprise Target |\n| --- | --- |\n| **Concurrent Contact Center Agents** | 4,000 agents across Voice, MIAW, and Email-to-Case |\n| **Inbound Case & Messaging Volume** | 1.5M monthly interactions (35% Agentforce AI containment) |\n| **Voice Screen-Pop & Transcript Latency** | `< 800ms` p95 from telephony connect |\n| **Field Technicians** | 6,000 mobile technicians operating in zero-connectivity basements/plants |\n",
+      "fileCount": 4,
+      "categories": {
+        "Cloud Architecture": [
+          "01-omnichannel-routing-and-miaw",
+          "02-entitlements-slas-and-service-voice",
+          "03-field-service-scheduling-and-offline"
+        ],
+        "Problem Statement": [
+          "problem"
+        ]
+      },
+      "files": [
+        {
+          "name": "01-omnichannel-routing-and-miaw",
+          "path": "service/01-omnichannel-routing-and-miaw.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "02-entitlements-slas-and-service-voice",
+          "path": "service/02-entitlements-slas-and-service-voice.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "03-field-service-scheduling-and-offline",
+          "path": "service/03-field-service-scheduling-and-offline.md",
+          "category": "Cloud Architecture"
+        },
+        {
+          "name": "problem",
+          "path": "service/problem.md",
+          "category": "Problem Statement"
+        }
+      ]
+    },
+    {
       "id": "sf-study-pack",
       "name": "Sf Study Pack",
       "path": "sf-study-pack",
@@ -1249,5 +1564,5 @@
       ]
     }
   ],
-  "generated": "2026-12-05T15:31:35.114Z"
+  "generated": "2026-12-16T13:54:30.522Z"
 }

@@ -1,3 +1,23 @@
+const detailInterviewAnswer = (answer, category) => {
+  const implementationDetails = {
+    'Salesforce Fundamentals': 'For implementation, start by confirming the business process, org boundaries, data owners, and users in a sandbox. Choose the smallest native Salesforce feature, document configuration and dependencies, and test with realistic roles and data. Watch for unnecessary customizations, metadata coupling, and sharing gaps. Validate in UAT, then monitor adoption, configuration changes, and support issues after release.',
+    'Data Model & Objects': 'For implementation, model the business entities and cardinalities first, then select standard objects or custom objects and relationships deliberately. Account for record ownership, sharing, reporting, automation, data volume, and future migration needs. Test with representative and edge-case records, verify cascade behavior and rollups, and document the model. Monitor indexing, data quality, orphaned records, and changes that could break integrations.',
+    'Security': 'For implementation, apply least privilege and start from a restrictive Organization-Wide Default. Assign access through Profiles or Permission Sets, Roles, Sharing, and field-level security as each distinct requirement demands. Test with at least one user per persona and also inspect direct URL and API access. Review sharing reports, login history, audits, and quarterly access recertification; remove broad access and document exceptions.',
+    'Apex, LWC, and Flow': 'For implementation, choose the simplest maintainable option: Flow for supported declarative work and bulk-safe Apex or an LWC when code is necessary. Define entry criteria, order of operations, error handling, and bulk behavior before building in a sandbox. Test positive, negative, and large-volume scenarios, including reruns and partial failures. Review debug logs, Flow fault emails, limits, test coverage, and user feedback after deployment.',
+    'External Integrations': 'For implementation, agree on a stable API contract, authentication, data mapping, retry behavior, timeouts, idempotency, and monitoring with the external owner. Use Named Credentials and bulk or event patterns where practical instead of hardcoded endpoints or custom polling. Test success, timeout, duplicate, security, and outage scenarios in a sandbox. Monitor callouts, replay or error queues, audit logs, and reconciliation totals.',
+    'Data and Migration': 'For implementation, profile source data and define a unique key, field mappings, required values, duplicate rules, and rollback plan before loading. Clean and transform data outside Salesforce, then load in batches in a sandbox and reconcile counts and key records. Test validation rules, automation, sharing, and storage impact. Monitor failed rows, duplicate records, integrations, and post-load audit reports.',
+    'Reports & Dashboards': 'For implementation, clarify the decision or metric, report source, filters, grouping, and user security context before adding components. Choose the lightest report or dashboard format that answers the need and avoid running expensive reports as the default view. Validate totals with source data and test running users, dynamic dashboards, and field-level security. Monitor refresh failures, performance, sharing, and metric interpretation.',
+    'Sales, Service & Experience Cloud': 'For implementation, map the end-to-end business process and personas first, then configure the standard Sales, Service, or Experience features that match the workflow. Define ownership, routing, SLAs, sharing, notifications, and data retention; avoid duplicating standard behavior. Test common and exception journeys in a sandbox, including mobile and external users. Validate adoption, case or deal volume, SLAs, permissions, and support operations after release.',
+    'DevOps': 'For implementation, keep metadata and code in version control, use scratch or sandbox environments, peer-review changes, and automate validation and deployment through a CI/CD pipeline. Include tests, data/permission considerations, dependency checks, and rollback or destructive-change plans. Validate the package in a replica before production, then monitor deployment failures, test results, release scope, and post-release defects.',
+    'Agentforce & Data Cloud': 'For implementation, start with a clearly bounded agent or data use case and classify which actions must remain deterministic. Configure permissions, trusted data sources, Topic instructions, actions, and guardrails with least privilege, then test for expected, empty, stale, and adversarial inputs. Validate quality, grounding, security, and latency in Testing Center or a sandbox. Monitor outcomes, errors, prompt and action usage, data quality, and rollback conditions.'
+  };
+
+  const detail = implementationDetails[category]
+    || 'For implementation, capture the business requirement and success criteria, choose the smallest maintainable Salesforce-native solution, and design the data, security, and operations model in a sandbox. Test normal, exception, volume, and failure scenarios with representative data. Validate with UAT and security review, then monitor logs, reports, limits, audit trails, and support metrics; document ownership and rollback steps.';
+
+  return `${answer} ${detail}`;
+};
+
 const noobInterviewQuestions = [
   {
     level: 'Noob',
@@ -342,6 +362,9 @@ const noobInterviewQuestions = [
     answer: 'Salesforce Data Cloud is a hyperscale Customer Data Platform (CDP) built into the Salesforce platform that ingests high-volume data from multiple CRMs, web/mobile apps, data lakes, and ERPs, harmonizes it into a standardized Customer 360 model, resolves duplicate identities into a Unified Individual profile, computes insights/segments, and activates those insights in real time across Sales, Service, Marketing, and Agentforce.',
     followUps: 'How is Data Cloud different from storing every historical event directly in standard Sales Cloud custom objects?'
   }
-]
+].map((item) => ({
+  ...item,
+  answer: detailInterviewAnswer(item.answer, item.category)
+}));
 
 export default noobInterviewQuestions

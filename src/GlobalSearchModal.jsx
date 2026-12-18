@@ -5,6 +5,7 @@ import CASE_STUDIES from './caseStudies.js'
 import { GOVERNOR_LIMITS } from './architectReferenceData.js'
 import { normalizeInterviewCategory } from './interviewQuestionCategories.js'
 import { ROADMAP_TRACKS } from './architectCurriculum.js'
+import blogPosts from './blogPosts.js'
 
 const MAX_PER_GROUP = 4
 const MAX_TOTAL_RESULTS = 20
@@ -15,10 +16,11 @@ const GROUP_META = {
   scenarios: { label: 'CTA Case Studies', badge: 'CTA', tint: 'tint-amber' },
   limits: { label: 'Governor Limits', badge: 'LIM', tint: 'tint-teal' },
   interview: { label: 'Interview Questions', badge: 'INT', tint: 'tint-green' },
+  blog: { label: 'Blog Articles', badge: 'BLOG', tint: 'tint-purple' },
   workbooks: { label: 'Workbooks', badge: 'WBK', tint: 'tint-indigo' }
 }
 
-const GROUP_ORDER = ['roadmap', 'patterns', 'scenarios', 'limits', 'interview', 'workbooks']
+const GROUP_ORDER = ['roadmap', 'patterns', 'scenarios', 'limits', 'interview', 'blog', 'workbooks']
 
 const QUICK_SUGGESTIONS = [
   { label: 'Shield & BYOK', query: 'Shield' },
@@ -160,7 +162,18 @@ export const GlobalSearchModal = ({
       }
     })
 
-    return { roadmap, patterns, scenarios, limits, interview }
+    const blog = blogPosts.map(post => ({
+      id: `blog:${post.slug}`,
+      group: 'blog',
+      title: post.title,
+      subtitle: `${post.category} · ${post.readTime}`,
+      primary: `${post.title} ${post.category}`,
+      secondary: `${post.excerpt} ${post.summary || ''} ${post.sections.map(section => `${section.heading} ${section.paragraphs.join(' ')}`).join(' ')}`,
+      tab: 'blog',
+      intent: { slug: post.slug }
+    }))
+
+    return { roadmap, patterns, scenarios, limits, interview, blog }
   }, [])
 
   // Search across all 6 modules simultaneously as user types
@@ -211,6 +224,7 @@ export const GlobalSearchModal = ({
       scenarios: collectMatches(staticIndexes.scenarios),
       limits: collectMatches(staticIndexes.limits),
       interview: collectMatches(staticIndexes.interview),
+      blog: collectMatches(staticIndexes.blog),
       workbooks: collectMatches(workbookEntries)
     }
 

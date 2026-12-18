@@ -1,0 +1,1358 @@
+[
+  {
+    "id": "salesforce-data-character-encoding",
+    "slug": "salesforce-data/character-encoding",
+    "relPath": "salesforce-data/character-encoding.html",
+    "isSectionOverview": false,
+    "title": "Character encoding",
+    "summary": "Character encoding is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 6 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Character encoding is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Locale, precision, time, encoding, account model, or historical semantics can silently corrupt totals, customer relationships, timestamps, and audit evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use explicit canonical formats and mapping whenever Salesforce and an external system differ in currency, timezone, precision, encoding, identity model, or historical behavior.</p>\n        <p><strong>Do not use when:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define canonical exchange format and precision</li><li>Preserve source values and conversion metadata</li><li>Test daylight-saving, leap, negative, and null values</li><li>Map Person Account and merge behavior explicitly</li><li>Control attachments and character encoding</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>An external gateway sends EUR as integer cents and UTC time. Salesforce stores CurrencyIsoCode, Decimal(16,2), and canonical UTC while mapping display locale per user.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Character encoding</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A global ERP sends ISO currency and UTC timestamps. Salesforce preserves source precision and audit fields while users see local currency and timezone.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Canonical ISO/UTC model</th><td>Stable exchange representation across systems.</td></tr>\n    <tr><th>Salesforce display format</th><td>Correct for users, not necessarily for interchange.</td></tr>\n    <tr><th>Source-native format</th><td>Accurate for one system but brittle across every partner.</td></tr>\n    <tr><th>Typed decimal/integer units</th><td>Avoids floating-point or minor-currency loss.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Comparing timezone strings as text</li><li>Dropping decimal precision</li><li>Using display locale as interchange format</li><li>Implicit currency conversion</li><li>Assuming deletion or merge preserves integration history</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Character encoding and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Character encoding is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Character encoding?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Character encoding preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Character encoding not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Character encoding safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Character encoding for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Character encoding?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Date and datetime behavior",
+      "slug": "salesforce-data/date-and-datetime-behavior"
+    },
+    "nextTopic": {
+      "title": "Large text and attachments",
+      "slug": "salesforce-data/large-text-and-attachments"
+    },
+    "markReviewedKey": "salesforce-data-character-encoding",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-date-and-datetime-behavior",
+    "slug": "salesforce-data/date-and-datetime-behavior",
+    "relPath": "salesforce-data/date-and-datetime-behavior.html",
+    "isSectionOverview": false,
+    "title": "Date and datetime behavior",
+    "summary": "Date and datetime behavior is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 5 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Date and datetime behavior is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Date and datetime behavior measurable by defining ownership, expected behavior, limits, security, and failure handling within special data and salesforce constraints, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Date and datetime behavior where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Date and datetime behavior when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Date and datetime behavior</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Date and datetime behavior, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Date and datetime behavior</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Date and datetime behavior, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Date and datetime behavior without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Date and datetime behavior and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Date and datetime behavior is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Date and datetime behavior?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Date and datetime behavior preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Date and datetime behavior not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Date and datetime behavior when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Date and datetime behavior safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Date and datetime behavior for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Date and datetime behavior?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Decimal precision",
+      "slug": "salesforce-data/decimal-precision"
+    },
+    "nextTopic": {
+      "title": "Character encoding",
+      "slug": "salesforce-data/character-encoding"
+    },
+    "markReviewedKey": "salesforce-data-date-and-datetime-behavior",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-decimal-precision",
+    "slug": "salesforce-data/decimal-precision",
+    "relPath": "salesforce-data/decimal-precision.html",
+    "isSectionOverview": false,
+    "title": "Decimal precision",
+    "summary": "Decimal precision is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 4 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Decimal precision is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Locale, precision, time, encoding, account model, or historical semantics can silently corrupt totals, customer relationships, timestamps, and audit evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use explicit canonical formats and mapping whenever Salesforce and an external system differ in currency, timezone, precision, encoding, identity model, or historical behavior.</p>\n        <p><strong>Do not use when:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define canonical exchange format and precision</li><li>Preserve source values and conversion metadata</li><li>Test daylight-saving, leap, negative, and null values</li><li>Map Person Account and merge behavior explicitly</li><li>Control attachments and character encoding</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>An external gateway sends EUR as integer cents and UTC time. Salesforce stores CurrencyIsoCode, Decimal(16,2), and canonical UTC while mapping display locale per user.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Decimal precision</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A global ERP sends ISO currency and UTC timestamps. Salesforce preserves source precision and audit fields while users see local currency and timezone.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Canonical ISO/UTC model</th><td>Stable exchange representation across systems.</td></tr>\n    <tr><th>Salesforce display format</th><td>Correct for users, not necessarily for interchange.</td></tr>\n    <tr><th>Source-native format</th><td>Accurate for one system but brittle across every partner.</td></tr>\n    <tr><th>Typed decimal/integer units</th><td>Avoids floating-point or minor-currency loss.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Comparing timezone strings as text</li><li>Dropping decimal precision</li><li>Using display locale as interchange format</li><li>Implicit currency conversion</li><li>Assuming deletion or merge preserves integration history</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Decimal precision and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Decimal precision is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Decimal precision?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Decimal precision preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Decimal precision not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Decimal precision safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Decimal precision for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Decimal precision?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Time zones",
+      "slug": "salesforce-data/time-zones"
+    },
+    "nextTopic": {
+      "title": "Date and datetime behavior",
+      "slug": "salesforce-data/date-and-datetime-behavior"
+    },
+    "markReviewedKey": "salesforce-data-decimal-precision",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-field-length-and-storage-limits",
+    "slug": "salesforce-data/field-length-and-storage-limits",
+    "relPath": "salesforce-data/field-length-and-storage-limits.html",
+    "isSectionOverview": false,
+    "title": "Field length and storage limits",
+    "summary": "Field length and storage limits is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 8 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Field length and storage limits is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Field length and storage limits measurable by defining ownership, expected behavior, limits, security, and failure handling within special data and salesforce constraints, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Field length and storage limits where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Field length and storage limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Field length and storage limits</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Field length and storage limits, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Field length and storage limits</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Field length and storage limits, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Field length and storage limits without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Field length and storage limits and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Field length and storage limits is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Field length and storage limits?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Field length and storage limits preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Field length and storage limits not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Field length and storage limits when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Field length and storage limits safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Field length and storage limits for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Field length and storage limits?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Large text and attachments",
+      "slug": "salesforce-data/large-text-and-attachments"
+    },
+    "nextTopic": {
+      "title": "Sharing and ownership",
+      "slug": "salesforce-data/sharing-and-ownership"
+    },
+    "markReviewedKey": "salesforce-data-field-length-and-storage-limits",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-historical-and-as-of-data",
+    "slug": "salesforce-data/historical-and-as-of-data",
+    "relPath": "salesforce-data/historical-and-as-of-data.html",
+    "isSectionOverview": false,
+    "title": "Historical and as-of data",
+    "summary": "Historical and as-of data is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 11 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Historical and as-of data is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Locale, precision, time, encoding, account model, or historical semantics can silently corrupt totals, customer relationships, timestamps, and audit evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use explicit canonical formats and mapping whenever Salesforce and an external system differ in currency, timezone, precision, encoding, identity model, or historical behavior.</p>\n        <p><strong>Do not use when:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define canonical exchange format and precision</li><li>Preserve source values and conversion metadata</li><li>Test daylight-saving, leap, negative, and null values</li><li>Map Person Account and merge behavior explicitly</li><li>Control attachments and character encoding</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>An external gateway sends EUR as integer cents and UTC time. Salesforce stores CurrencyIsoCode, Decimal(16,2), and canonical UTC while mapping display locale per user.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Historical and as-of data</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A global ERP sends ISO currency and UTC timestamps. Salesforce preserves source precision and audit fields while users see local currency and timezone.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Canonical ISO/UTC model</th><td>Stable exchange representation across systems.</td></tr>\n    <tr><th>Salesforce display format</th><td>Correct for users, not necessarily for interchange.</td></tr>\n    <tr><th>Source-native format</th><td>Accurate for one system but brittle across every partner.</td></tr>\n    <tr><th>Typed decimal/integer units</th><td>Avoids floating-point or minor-currency loss.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Comparing timezone strings as text</li><li>Dropping decimal precision</li><li>Using display locale as interchange format</li><li>Implicit currency conversion</li><li>Assuming deletion or merge preserves integration history</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Historical and as-of data and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Historical and as-of data is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Historical and as-of data?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Historical and as-of data preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Historical and as-of data not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Historical and as-of data safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Historical and as-of data for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Historical and as-of data?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Person Accounts",
+      "slug": "salesforce-data/person-accounts"
+    },
+    "nextTopic": {
+      "title": "Merge and deletion behavior",
+      "slug": "salesforce-data/merge-and-deletion-behavior"
+    },
+    "markReviewedKey": "salesforce-data-historical-and-as-of-data",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-large-text-and-attachments",
+    "slug": "salesforce-data/large-text-and-attachments",
+    "relPath": "salesforce-data/large-text-and-attachments.html",
+    "isSectionOverview": false,
+    "title": "Large text and attachments",
+    "summary": "Large text and attachments is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 7 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Large text and attachments is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Locale, precision, time, encoding, account model, or historical semantics can silently corrupt totals, customer relationships, timestamps, and audit evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use explicit canonical formats and mapping whenever Salesforce and an external system differ in currency, timezone, precision, encoding, identity model, or historical behavior.</p>\n        <p><strong>Do not use when:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define canonical exchange format and precision</li><li>Preserve source values and conversion metadata</li><li>Test daylight-saving, leap, negative, and null values</li><li>Map Person Account and merge behavior explicitly</li><li>Control attachments and character encoding</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>An external gateway sends EUR as integer cents and UTC time. Salesforce stores CurrencyIsoCode, Decimal(16,2), and canonical UTC while mapping display locale per user.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Large text and attachments</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A global ERP sends ISO currency and UTC timestamps. Salesforce preserves source precision and audit fields while users see local currency and timezone.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Canonical ISO/UTC model</th><td>Stable exchange representation across systems.</td></tr>\n    <tr><th>Salesforce display format</th><td>Correct for users, not necessarily for interchange.</td></tr>\n    <tr><th>Source-native format</th><td>Accurate for one system but brittle across every partner.</td></tr>\n    <tr><th>Typed decimal/integer units</th><td>Avoids floating-point or minor-currency loss.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Comparing timezone strings as text</li><li>Dropping decimal precision</li><li>Using display locale as interchange format</li><li>Implicit currency conversion</li><li>Assuming deletion or merge preserves integration history</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Large text and attachments and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Large text and attachments is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Large text and attachments?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Large text and attachments preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Large text and attachments not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Large text and attachments safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Large text and attachments for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Large text and attachments?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Character encoding",
+      "slug": "salesforce-data/character-encoding"
+    },
+    "nextTopic": {
+      "title": "Field length and storage limits",
+      "slug": "salesforce-data/field-length-and-storage-limits"
+    },
+    "markReviewedKey": "salesforce-data-large-text-and-attachments",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-locale-formats",
+    "slug": "salesforce-data/locale-formats",
+    "relPath": "salesforce-data/locale-formats.html",
+    "isSectionOverview": false,
+    "title": "Locale formats",
+    "summary": "Locale formats is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 2 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Locale formats is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Locale, precision, time, encoding, account model, or historical semantics can silently corrupt totals, customer relationships, timestamps, and audit evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use explicit canonical formats and mapping whenever Salesforce and an external system differ in currency, timezone, precision, encoding, identity model, or historical behavior.</p>\n        <p><strong>Do not use when:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define canonical exchange format and precision</li><li>Preserve source values and conversion metadata</li><li>Test daylight-saving, leap, negative, and null values</li><li>Map Person Account and merge behavior explicitly</li><li>Control attachments and character encoding</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>An external gateway sends EUR as integer cents and UTC time. Salesforce stores CurrencyIsoCode, Decimal(16,2), and canonical UTC while mapping display locale per user.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Locale formats</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A global ERP sends ISO currency and UTC timestamps. Salesforce preserves source precision and audit fields while users see local currency and timezone.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Canonical ISO/UTC model</th><td>Stable exchange representation across systems.</td></tr>\n    <tr><th>Salesforce display format</th><td>Correct for users, not necessarily for interchange.</td></tr>\n    <tr><th>Source-native format</th><td>Accurate for one system but brittle across every partner.</td></tr>\n    <tr><th>Typed decimal/integer units</th><td>Avoids floating-point or minor-currency loss.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Comparing timezone strings as text</li><li>Dropping decimal precision</li><li>Using display locale as interchange format</li><li>Implicit currency conversion</li><li>Assuming deletion or merge preserves integration history</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Locale formats and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Locale formats is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Locale formats?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Locale formats preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Locale formats not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Locale formats safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Locale formats for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Locale formats?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Multi-currency",
+      "slug": "salesforce-data/multi-currency"
+    },
+    "nextTopic": {
+      "title": "Time zones",
+      "slug": "salesforce-data/time-zones"
+    },
+    "markReviewedKey": "salesforce-data-locale-formats",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-merge-and-deletion-behavior",
+    "slug": "salesforce-data/merge-and-deletion-behavior",
+    "relPath": "salesforce-data/merge-and-deletion-behavior.html",
+    "isSectionOverview": false,
+    "title": "Merge and deletion behavior",
+    "summary": "Merge and deletion behavior is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 12 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Merge and deletion behavior is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Merge and deletion behavior measurable by defining ownership, expected behavior, limits, security, and failure handling within special data and salesforce constraints, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Merge and deletion behavior where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Merge and deletion behavior when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Merge and deletion behavior</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Merge and deletion behavior, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Merge and deletion behavior</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Merge and deletion behavior, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Merge and deletion behavior without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Merge and deletion behavior and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Merge and deletion behavior is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Merge and deletion behavior?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Merge and deletion behavior preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Merge and deletion behavior not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Merge and deletion behavior when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Merge and deletion behavior safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Merge and deletion behavior for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Merge and deletion behavior?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Historical and as-of data",
+      "slug": "salesforce-data/historical-and-as-of-data"
+    },
+    "nextTopic": {
+      "title": "Environment-specific endpoints",
+      "slug": "deployment/environment-specific-endpoints"
+    },
+    "markReviewedKey": "salesforce-data-merge-and-deletion-behavior",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-multi-currency",
+    "slug": "salesforce-data/multi-currency",
+    "relPath": "salesforce-data/multi-currency.html",
+    "isSectionOverview": false,
+    "title": "Multi-currency",
+    "summary": "Multi-currency is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 1 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Multi-currency is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Locale, precision, time, encoding, account model, or historical semantics can silently corrupt totals, customer relationships, timestamps, and audit evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use explicit canonical formats and mapping whenever Salesforce and an external system differ in currency, timezone, precision, encoding, identity model, or historical behavior.</p>\n        <p><strong>Do not use when:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define canonical exchange format and precision</li><li>Preserve source values and conversion metadata</li><li>Test daylight-saving, leap, negative, and null values</li><li>Map Person Account and merge behavior explicitly</li><li>Control attachments and character encoding</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>An external gateway sends EUR as integer cents and UTC time. Salesforce stores CurrencyIsoCode, Decimal(16,2), and canonical UTC while mapping display locale per user.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Multi-currency</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A global ERP sends ISO currency and UTC timestamps. Salesforce preserves source precision and audit fields while users see local currency and timezone.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Canonical ISO/UTC model</th><td>Stable exchange representation across systems.</td></tr>\n    <tr><th>Salesforce display format</th><td>Correct for users, not necessarily for interchange.</td></tr>\n    <tr><th>Source-native format</th><td>Accurate for one system but brittle across every partner.</td></tr>\n    <tr><th>Typed decimal/integer units</th><td>Avoids floating-point or minor-currency loss.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Comparing timezone strings as text</li><li>Dropping decimal precision</li><li>Using display locale as interchange format</li><li>Implicit currency conversion</li><li>Assuming deletion or merge preserves integration history</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Multi-currency and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Multi-currency is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Multi-currency?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Multi-currency preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Multi-currency not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Multi-currency safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Multi-currency for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Multi-currency?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Agentforce actions and grounding",
+      "slug": "industry/agentforce-actions-and-grounding"
+    },
+    "nextTopic": {
+      "title": "Locale formats",
+      "slug": "salesforce-data/locale-formats"
+    },
+    "markReviewedKey": "salesforce-data-multi-currency",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-person-accounts",
+    "slug": "salesforce-data/person-accounts",
+    "relPath": "salesforce-data/person-accounts.html",
+    "isSectionOverview": false,
+    "title": "Person Accounts",
+    "summary": "Person Accounts is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 10 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Person Accounts is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Locale, precision, time, encoding, account model, or historical semantics can silently corrupt totals, customer relationships, timestamps, and audit evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use explicit canonical formats and mapping whenever Salesforce and an external system differ in currency, timezone, precision, encoding, identity model, or historical behavior.</p>\n        <p><strong>Do not use when:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define canonical exchange format and precision</li><li>Preserve source values and conversion metadata</li><li>Test daylight-saving, leap, negative, and null values</li><li>Map Person Account and merge behavior explicitly</li><li>Control attachments and character encoding</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>An external gateway sends EUR as integer cents and UTC time. Salesforce stores CurrencyIsoCode, Decimal(16,2), and canonical UTC while mapping display locale per user.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Person Accounts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A global ERP sends ISO currency and UTC timestamps. Salesforce preserves source precision and audit fields while users see local currency and timezone.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Canonical ISO/UTC model</th><td>Stable exchange representation across systems.</td></tr>\n    <tr><th>Salesforce display format</th><td>Correct for users, not necessarily for interchange.</td></tr>\n    <tr><th>Source-native format</th><td>Accurate for one system but brittle across every partner.</td></tr>\n    <tr><th>Typed decimal/integer units</th><td>Avoids floating-point or minor-currency loss.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Comparing timezone strings as text</li><li>Dropping decimal precision</li><li>Using display locale as interchange format</li><li>Implicit currency conversion</li><li>Assuming deletion or merge preserves integration history</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Person Accounts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Person Accounts is a data representation or Salesforce model concern that determines how values are converted, compared, stored, displayed, or preserved across the integration boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Person Accounts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Person Accounts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Person Accounts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not rely on implicit casts or assume system display defaults. Avoid transmitting raw timestamps or decimal strings without an agreed representation. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Person Accounts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Person Accounts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Person Accounts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Sharing and ownership",
+      "slug": "salesforce-data/sharing-and-ownership"
+    },
+    "nextTopic": {
+      "title": "Historical and as-of data",
+      "slug": "salesforce-data/historical-and-as-of-data"
+    },
+    "markReviewedKey": "salesforce-data-person-accounts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-sharing-and-ownership",
+    "slug": "salesforce-data/sharing-and-ownership",
+    "relPath": "salesforce-data/sharing-and-ownership.html",
+    "isSectionOverview": false,
+    "title": "Sharing and ownership",
+    "summary": "Sharing and ownership is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 9 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Sharing and ownership is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Sharing and ownership measurable by defining ownership, expected behavior, limits, security, and failure handling within special data and salesforce constraints, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Sharing and ownership where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Sharing and ownership when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Sharing and ownership</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Sharing and ownership, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Sharing and ownership</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Sharing and ownership, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Sharing and ownership without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/time-zones.html\">\n      Time zones\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Sharing and ownership and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Sharing and ownership is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Sharing and ownership?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Sharing and ownership preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Sharing and ownership not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Sharing and ownership when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Sharing and ownership safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Sharing and ownership for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Sharing and ownership?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Time zones",
+        "slug": "salesforce-data/time-zones"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      }
+    ],
+    "prevTopic": {
+      "title": "Field length and storage limits",
+      "slug": "salesforce-data/field-length-and-storage-limits"
+    },
+    "nextTopic": {
+      "title": "Person Accounts",
+      "slug": "salesforce-data/person-accounts"
+    },
+    "markReviewedKey": "salesforce-data-sharing-and-ownership",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "salesforce-data-time-zones",
+    "slug": "salesforce-data/time-zones",
+    "relPath": "salesforce-data/time-zones.html",
+    "isSectionOverview": false,
+    "title": "Time zones",
+    "summary": "Time zones is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Special Data and Salesforce Constraints",
+    "sectionSlug": "salesforce-data",
+    "eyebrow": "Section 24 · Topic 3 of 12",
+    "chips": [
+      "Special Data and Salesforce Constraints",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Time zones is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Time zones measurable by defining ownership, expected behavior, limits, security, and failure handling within special data and salesforce constraints, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Time zones where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Time zones when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Time zones</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Time zones, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Time zones</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Time zones, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Time zones without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/multi-currency.html\">\n      Multi-currency\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/locale-formats.html\">\n      Locale formats\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/decimal-precision.html\">\n      Decimal precision\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/date-and-datetime-behavior.html\">\n      Date and datetime behavior\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/character-encoding.html\">\n      Character encoding\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/large-text-and-attachments.html\">\n      Large text and attachments\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/field-length-and-storage-limits.html\">\n      Field length and storage limits\n    </a>\n    <a class=\"related-link\" href=\"/integrations/salesforce-data/sharing-and-ownership.html\">\n      Sharing and ownership\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Time zones and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Time zones is a Salesforce integration special data and salesforce constraints control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Time zones?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Time zones preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Time zones not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Time zones when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Time zones safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Time zones for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Time zones?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Multi-currency",
+        "slug": "salesforce-data/multi-currency"
+      },
+      {
+        "title": "Locale formats",
+        "slug": "salesforce-data/locale-formats"
+      },
+      {
+        "title": "Decimal precision",
+        "slug": "salesforce-data/decimal-precision"
+      },
+      {
+        "title": "Date and datetime behavior",
+        "slug": "salesforce-data/date-and-datetime-behavior"
+      },
+      {
+        "title": "Character encoding",
+        "slug": "salesforce-data/character-encoding"
+      },
+      {
+        "title": "Large text and attachments",
+        "slug": "salesforce-data/large-text-and-attachments"
+      },
+      {
+        "title": "Field length and storage limits",
+        "slug": "salesforce-data/field-length-and-storage-limits"
+      },
+      {
+        "title": "Sharing and ownership",
+        "slug": "salesforce-data/sharing-and-ownership"
+      }
+    ],
+    "prevTopic": {
+      "title": "Locale formats",
+      "slug": "salesforce-data/locale-formats"
+    },
+    "nextTopic": {
+      "title": "Decimal precision",
+      "slug": "salesforce-data/decimal-precision"
+    },
+    "markReviewedKey": "salesforce-data-time-zones",
+    "markReviewedType": "topic"
+  }
+]

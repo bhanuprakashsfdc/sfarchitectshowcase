@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "outbound-apex-http-classes",
+    "slug": "outbound/apex-http-classes",
+    "relPath": "outbound/apex-http-classes.html",
+    "isSectionOverview": false,
+    "title": "Apex HTTP classes",
+    "summary": "Apex HTTP classes is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 5 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Apex HTTP classes is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Apex HTTP classes measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Apex HTTP classes where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Apex HTTP classes when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Apex HTTP classes</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Apex HTTP classes, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Apex HTTP classes</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Apex HTTP classes, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Apex HTTP classes without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Apex HTTP classes and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Apex HTTP classes is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Apex HTTP classes?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Apex HTTP classes preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Apex HTTP classes not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Apex HTTP classes when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Apex HTTP classes safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Apex HTTP classes for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Apex HTTP classes?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Remote Site Settings",
+      "slug": "outbound/remote-site-settings"
+    },
+    "nextTopic": {
+      "title": "Callout limits and timeout settings",
+      "slug": "outbound/callout-limits-and-timeout-settings"
+    },
+    "markReviewedKey": "outbound-apex-http-classes",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-batch-apex-callouts",
+    "slug": "outbound/batch-apex-callouts",
+    "relPath": "outbound/batch-apex-callouts.html",
+    "isSectionOverview": false,
+    "title": "Batch Apex callouts",
+    "summary": "Batch Apex callouts processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 8 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Batch Apex callouts processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It lowers API and callout overhead, controls row locking and governor limits, exposes successful and failed rows, and makes large migrations or nightly synchronization practical.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for migrations, nightly loads, data warehouse synchronization, large account or order updates, and grouped outbound payloads.</p>\n        <p><strong>Do not use when:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use external IDs and source-system keys</li><li>Choose serial or parallel processing based on lock contention</li><li>Keep payload groups within heap, callout, and transaction limits</li><li>Read every failed row or job result</li><li>Reconcile control totals and replay only corrected work</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Bulk API 2.0 uploads 500,000 Account rows and returns a job Id. The operator polls status, downloads failedResults, fixes the source rows, and resubmits only failures.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Batch Apex callouts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A nightly ERP load creates 200,000 order lines. Salesforce uses serial or parallel mode based on parent locks, external IDs for upserts, and reconciliation totals for success and failure.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>REST API</th><td>Low-to-medium synchronous CRUD.</td></tr>\n    <tr><th>Composite API</th><td>Few related operations with reference IDs and optional all-or-none behavior.</td></tr>\n    <tr><th>Bulk API</th><td>Large asynchronous file/job ingestion.</td></tr>\n    <tr><th>Batch Apex</th><td>Salesforce compute for chunked reads, transformations, and grouped callouts.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>One callout per row</li><li>Ignoring failedResults</li><li>Retrying the complete file after partial success</li><li>Using parallel mode for heavily shared parent records</li><li>No source-to-target total reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Batch Apex callouts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Batch Apex callouts processes multiple Salesforce records or operations in a grouped, chunked, or asynchronous workload instead of sending each record as a separate interactive transaction. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Batch Apex callouts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Batch Apex callouts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Batch Apex callouts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid bulk processing when the user waits for an immediate result or when a very small request needs synchronous validation and record-level atomicity. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Batch Apex callouts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Batch Apex callouts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Batch Apex callouts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Continuation",
+      "slug": "outbound/continuation"
+    },
+    "nextTopic": {
+      "title": "Queueable Apex callouts",
+      "slug": "outbound/queueable-apex-callouts"
+    },
+    "markReviewedKey": "outbound-batch-apex-callouts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-callout-limits-and-timeout-settings",
+    "slug": "outbound/callout-limits-and-timeout-settings",
+    "relPath": "outbound/callout-limits-and-timeout-settings.html",
+    "isSectionOverview": false,
+    "title": "Callout limits and timeout settings",
+    "summary": "Callout limits and timeout settings is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 6 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Callout limits and timeout settings is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Callout limits and timeout settings measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Callout limits and timeout settings where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Callout limits and timeout settings when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Callout limits and timeout settings</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Callout limits and timeout settings, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Callout limits and timeout settings</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Callout limits and timeout settings, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Callout limits and timeout settings without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Callout limits and timeout settings and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Callout limits and timeout settings is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Callout limits and timeout settings?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Callout limits and timeout settings preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Callout limits and timeout settings not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Callout limits and timeout settings when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Callout limits and timeout settings safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Callout limits and timeout settings for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Callout limits and timeout settings?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Apex HTTP classes",
+      "slug": "outbound/apex-http-classes"
+    },
+    "nextTopic": {
+      "title": "Continuation",
+      "slug": "outbound/continuation"
+    },
+    "markReviewedKey": "outbound-callout-limits-and-timeout-settings",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-continuation",
+    "slug": "outbound/continuation",
+    "relPath": "outbound/continuation.html",
+    "isSectionOverview": false,
+    "title": "Continuation",
+    "summary": "Continuation is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 7 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Continuation is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Continuation measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Continuation where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Continuation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Continuation</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Continuation, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Continuation</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Continuation, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Continuation without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Continuation and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Continuation is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Continuation?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Continuation preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Continuation not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Continuation when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Continuation safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Continuation for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Continuation?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Callout limits and timeout settings",
+      "slug": "outbound/callout-limits-and-timeout-settings"
+    },
+    "nextTopic": {
+      "title": "Batch Apex callouts",
+      "slug": "outbound/batch-apex-callouts"
+    },
+    "markReviewedKey": "outbound-continuation",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-external-credentials",
+    "slug": "outbound/external-credentials",
+    "relPath": "outbound/external-credentials.html",
+    "isSectionOverview": false,
+    "title": "External Credentials",
+    "summary": "External Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 3 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>External Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>External Credentials</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define External Credentials and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> External Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to External Credentials?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does External Credentials preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should External Credentials not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make External Credentials safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test External Credentials for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor External Credentials?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Named Credentials",
+      "slug": "outbound/named-credentials"
+    },
+    "nextTopic": {
+      "title": "Remote Site Settings",
+      "slug": "outbound/remote-site-settings"
+    },
+    "markReviewedKey": "outbound-external-credentials",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-gateway-and-adapter-pattern",
+    "slug": "outbound/gateway-and-adapter-pattern",
+    "relPath": "outbound/gateway-and-adapter-pattern.html",
+    "isSectionOverview": false,
+    "title": "Gateway and adapter pattern",
+    "summary": "Gateway and adapter pattern is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 12 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Gateway and adapter pattern is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Gateway and adapter pattern measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Gateway and adapter pattern where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Gateway and adapter pattern when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Gateway and adapter pattern</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Gateway and adapter pattern, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Gateway and adapter pattern</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Gateway and adapter pattern, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Gateway and adapter pattern without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Gateway and adapter pattern and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Gateway and adapter pattern is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Gateway and adapter pattern?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Gateway and adapter pattern preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Gateway and adapter pattern not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Gateway and adapter pattern when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Gateway and adapter pattern safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Gateway and adapter pattern for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Gateway and adapter pattern?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Trigger-safe integration patterns",
+      "slug": "outbound/trigger-safe-integration-patterns"
+    },
+    "nextTopic": {
+      "title": "Retry and dead-letter handling",
+      "slug": "outbound/retry-and-dead-letter-handling"
+    },
+    "markReviewedKey": "outbound-gateway-and-adapter-pattern",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-http-callouts",
+    "slug": "outbound/http-callouts",
+    "relPath": "outbound/http-callouts.html",
+    "isSectionOverview": false,
+    "title": "HTTP callouts",
+    "summary": "HTTP callouts is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 1 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>HTTP callouts is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes HTTP callouts measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use HTTP callouts where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid HTTP callouts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for HTTP callouts</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies HTTP callouts, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>HTTP callouts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes HTTP callouts, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using HTTP callouts without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define HTTP callouts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> HTTP callouts is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to HTTP callouts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does HTTP callouts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should HTTP callouts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid HTTP callouts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make HTTP callouts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test HTTP callouts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor HTTP callouts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Mulesoft for Salesforce",
+      "slug": "inbound/mulesoft-for-salesforce"
+    },
+    "nextTopic": {
+      "title": "Named Credentials",
+      "slug": "outbound/named-credentials"
+    },
+    "markReviewedKey": "outbound-http-callouts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-named-credentials",
+    "slug": "outbound/named-credentials",
+    "relPath": "outbound/named-credentials.html",
+    "isSectionOverview": false,
+    "title": "Named Credentials",
+    "summary": "Named Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 2 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Named Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It reduces credential exposure, enforces least privilege, separates environments and users, and gives security teams auditable login and authorization evidence.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for system-to-system APIs, delegated user access, partner portals, certificate or JWT authentication, and integrations that require scoped, renewable access.</p>\n        <p><strong>Do not use when:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use separate identities for people, partners, and systems</li><li>Connect OAuth/SAML/mTLS to the smallest required scope</li><li>Store and rotate certificates or secrets outside source control</li><li>Reject and revoke stale or compromised credentials</li><li>Monitor login, authorization, API, and token failure events</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>A middleware application authenticates with a JWT signed by a controlled certificate, receives a Salesforce access token for one permission set, and calls the order endpoint.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Named Credentials</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A financial services payment platform uses a dedicated API-only user, least-privilege Permission Set, 60-minute access token, certificate rotation, and login-event monitoring.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>OAuth 2.0</th><td>Scoped token authorization for APIs.</td></tr>\n    <tr><th>SAML</th><td>Federated enterprise login and assertion exchange.</td></tr>\n    <tr><th>OpenID Connect</th><td>OAuth plus authenticated identity claims.</td></tr>\n    <tr><th>Mutual TLS</th><td>Transport identity that can complement OAuth for restricted networks.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Logging Authorization headers or refresh tokens</li><li>Using an admin profile as the integration identity</li><li>Sharing credentials across sandboxes and production</li><li>Granting broad object access when field-level or sharing is sufficient</li><li>No certificate or secret expiry owner</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Named Credentials and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Named Credentials controls how an integration identity authenticates, receives authorization, and presents proof to Salesforce or another service. The result is a scoped session or token with an expiry and revocation lifecycle. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Named Credentials?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Named Credentials preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Named Credentials not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid shared passwords, admin profiles, broad scopes, embedded secrets, and long-lived static credentials. Do not use username-password OAuth for a new implementation without a legacy exception. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Named Credentials safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Named Credentials for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Named Credentials?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "HTTP callouts",
+      "slug": "outbound/http-callouts"
+    },
+    "nextTopic": {
+      "title": "External Credentials",
+      "slug": "outbound/external-credentials"
+    },
+    "markReviewedKey": "outbound-named-credentials",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-queueable-apex-callouts",
+    "slug": "outbound/queueable-apex-callouts",
+    "relPath": "outbound/queueable-apex-callouts.html",
+    "isSectionOverview": false,
+    "title": "Queueable Apex callouts",
+    "summary": "Queueable Apex callouts communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 9 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Queueable Apex callouts communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Events and queues isolate availability and latency between systems, support independent consumers, and allow downstream work to resume after outages.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for order status, Opportunity transitions, record changes, inventory updates, multi-consumer notifications, and workflows that tolerate eventual consistency.</p>\n        <p><strong>Do not use when:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Publish after the Salesforce transaction commits</li><li>Define schema, owner, and backward-compatible fields</li><li>Use Replay Id or offsets and an idempotency key</li><li>Expect at-least-once delivery and duplicate events</li><li>Monitor replay lag, queue depth, dead letters, and consumer latency</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce publishes OrderStatusChanged with order External Id, status, timestamp, and correlation Id. ERP, warehouse, and analytics consume the event independently.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Queueable Apex callouts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>A closed-won Opportunity publishes a business event after commit. MuleSoft creates ERP sales orders, billing creates an invoice, and a warehouse service reserves stock.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Platform Event</th><td>Modeled Salesforce business signal with subscriptions and replay.</td></tr>\n    <tr><th>Change Data Capture</th><td>Record-level Salesforce changes such as insert, update, and delete.</td></tr>\n    <tr><th>Queueable callout</th><td>Direct background call for one external system.</td></tr>\n    <tr><th>Kafka or middleware queue</th><td>External durable transport with cross-platform routing and retention.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Publishing before commit</li><li>Using CDC for modeled business intent</li><li>Assuming exactly-once delivery</li><li>Coupling all consumers to one payload</li><li>Ignoring replay and consumer lag limits</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Queueable Apex callouts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Queueable Apex callouts communicates a Salesforce or middleware signal between producer and consumer boundaries. It is designed for asynchronous delivery, fan-out, buffering, replay, or decoupling rather than an immediate database result. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Queueable Apex callouts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Queueable Apex callouts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Queueable Apex callouts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid events for a caller that needs an immediate authoritative result or for a business operation that must atomically commit Salesforce and external database changes. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Queueable Apex callouts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Queueable Apex callouts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Queueable Apex callouts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Batch Apex callouts",
+      "slug": "outbound/batch-apex-callouts"
+    },
+    "nextTopic": {
+      "title": "Scheduled callouts",
+      "slug": "outbound/scheduled-callouts"
+    },
+    "markReviewedKey": "outbound-queueable-apex-callouts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-remote-site-settings",
+    "slug": "outbound/remote-site-settings",
+    "relPath": "outbound/remote-site-settings.html",
+    "isSectionOverview": false,
+    "title": "Remote Site Settings",
+    "summary": "Remote Site Settings is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 4 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Remote Site Settings is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Remote Site Settings measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Remote Site Settings where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Remote Site Settings when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Remote Site Settings</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Remote Site Settings, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Remote Site Settings</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Remote Site Settings, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Remote Site Settings without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/queueable-apex-callouts.html\">\n      Queueable Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Remote Site Settings and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Remote Site Settings is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Remote Site Settings?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Remote Site Settings preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Remote Site Settings not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Remote Site Settings when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Remote Site Settings safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Remote Site Settings for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Remote Site Settings?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      },
+      {
+        "title": "Queueable Apex callouts",
+        "slug": "outbound/queueable-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "External Credentials",
+      "slug": "outbound/external-credentials"
+    },
+    "nextTopic": {
+      "title": "Apex HTTP classes",
+      "slug": "outbound/apex-http-classes"
+    },
+    "markReviewedKey": "outbound-remote-site-settings",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-retry-and-dead-letter-handling",
+    "slug": "outbound/retry-and-dead-letter-handling",
+    "relPath": "outbound/retry-and-dead-letter-handling.html",
+    "isSectionOverview": false,
+    "title": "Retry and dead-letter handling",
+    "summary": "Retry and dead-letter handling makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 13 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Retry and dead-letter handling makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>Networks and queues can lose responses or deliver a message more than once. Stable keys and recovery state prevent duplicate orders, payments, records, or side effects.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use it for orders, payments, events, callouts, batch reprocessing, external IDs, and every operation that may execute more than once.</p>\n        <p><strong>Do not use when:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Use a stable business key across systems</li><li>Persist processing state and original response</li><li>Separate 4xx, 429, 5xx, timeout, and ambiguous outcomes</li><li>Route poison or repeated failures to review</li><li>Compensate only through an approved reversal workflow</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Order ORD-2401 has External_Id__c ORD-2401 and X-Idempotency-Key ORD-2401-V1. Repeated POST calls update or return the original result instead of creating a second order.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Retry and dead-letter handling</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>ERP commits an order but the callout response times out. A retry or replay sends the same key; ERP returns the original confirmation and Salesforce records no duplicate.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Natural upsert</th><td>The target updates by stable External Id.</td></tr>\n    <tr><th>Explicit idempotency key</th><td>Stores key and original result for exact replay.</td></tr>\n    <tr><th>Retry queue</th><td>Automates transient retries but still needs duplicate protection.</td></tr>\n    <tr><th>Compensation</th><td>Reverses or neutralizes a partially completed distributed operation.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Random keys on every retry</li><li>Retrying permanent validation errors</li><li>Replaying an entire batch for one unknown record</li><li>Ignoring timeout ambiguity</li><li>Compensating a completed financial operation without reconciliation</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Retry and dead-letter handling and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Retry and dead-letter handling makes repeated integration execution safe or provides a controlled way to recover from duplicate, timeout, partial, or failed work. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Retry and dead-letter handling?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Retry and dead-letter handling preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Retry and dead-letter handling not be used?",
+        "answer": "<strong>Suggested answer:</strong> Do not blindly retry every error or resend an entire batch when only an ambiguous record is unknown. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Retry and dead-letter handling safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Retry and dead-letter handling for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Retry and dead-letter handling?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Gateway and adapter pattern",
+      "slug": "outbound/gateway-and-adapter-pattern"
+    },
+    "nextTopic": {
+      "title": "Record-triggered Flow",
+      "slug": "declarative/record-triggered-flow"
+    },
+    "markReviewedKey": "outbound-retry-and-dead-letter-handling",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-scheduled-callouts",
+    "slug": "outbound/scheduled-callouts",
+    "relPath": "outbound/scheduled-callouts.html",
+    "isSectionOverview": false,
+    "title": "Scheduled callouts",
+    "summary": "Scheduled callouts is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 10 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Scheduled callouts is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Scheduled callouts measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Scheduled callouts where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Scheduled callouts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Scheduled callouts</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Scheduled callouts, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Scheduled callouts</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Scheduled callouts, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Scheduled callouts without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Scheduled callouts and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Scheduled callouts is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Scheduled callouts?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Scheduled callouts preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Scheduled callouts not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Scheduled callouts when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Scheduled callouts safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Scheduled callouts for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Scheduled callouts?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Queueable Apex callouts",
+      "slug": "outbound/queueable-apex-callouts"
+    },
+    "nextTopic": {
+      "title": "Trigger-safe integration patterns",
+      "slug": "outbound/trigger-safe-integration-patterns"
+    },
+    "markReviewedKey": "outbound-scheduled-callouts",
+    "markReviewedType": "topic"
+  },
+  {
+    "id": "outbound-trigger-safe-integration-patterns",
+    "slug": "outbound/trigger-safe-integration-patterns",
+    "relPath": "outbound/trigger-safe-integration-patterns.html",
+    "isSectionOverview": false,
+    "title": "Trigger-safe integration patterns",
+    "summary": "Trigger-safe integration patterns is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. This page explains fit, Salesforce behavior, failure handling, alternatives, and interview scenarios.",
+    "section": "Salesforce Outbound Integration",
+    "sectionSlug": "outbound",
+    "eyebrow": "Section 4 · Topic 11 of 13",
+    "chips": [
+      "Salesforce Outbound Integration",
+      "Read · Practice · Explain"
+    ],
+    "studyCards": {
+      "what-it-is": "<h2>What it is</h2>\n        <p>Trigger-safe integration patterns is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary.</p>",
+      "why-it-matters": "<h2>Why it matters</h2>\n        <p>It makes Trigger-safe integration patterns measurable by defining ownership, expected behavior, limits, security, and failure handling within salesforce outbound integration, instead of leaving those decisions inside individual code or Flow steps.</p>",
+      "where-to-use-it": "<h2>Where to use it</h2>\n        <p><strong>Use when:</strong> Use Trigger-safe integration patterns where the Salesforce transaction, system of record, volume, latency, security, and recovery requirements demonstrate that this specific mechanism is appropriate.</p>\n        <p><strong>Do not use when:</strong> Avoid Trigger-safe integration patterns when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost.</p>",
+      "salesforce-behavioral-model": "<h2>Salesforce behavioral model</h2>\n        <ul>\n          <li>Define ownership and payload fields for Trigger-safe integration patterns</li><li>Select synchronous, asynchronous, event, or batch execution</li><li>Apply user mode and least-privilege identity</li><li>Use External Id, idempotency, and per-record status</li><li>Add logs, alerts, replay, reconciliation, and an operational runbook</li>\n        </ul>",
+      "simple-example": "<h2>Simple example</h2>\n        <p>Salesforce validates a source record, applies Trigger-safe integration patterns, uses an External Id and correlation Id, and persists or returns the external system status for reconciliation.</p>\n        <div class=\"flow\">\n          <span>Salesforce</span><b>→</b><span>Trigger-safe integration patterns</span><b>→</b><span>External system</span><b>→</b><span>Status and correlation ID</span>\n        </div>",
+      "salesforce-use-case": "<h2>Salesforce use case</h2>\n        <p>In an Opportunity-to-ERP scenario, Salesforce validates stage and entitlement, executes Trigger-safe integration patterns, and reconciles the ERP result before closing the integration outcome.</p>\n        <ul>\n          <li>Validate required fields and sharing using the Salesforce security context.</li>\n          <li>Send only the fields owned or approved for that integration.</li>\n          <li>Return a per-record success, validation, retryable, or permanent status.</li>\n          <li>Record audit and correlation evidence for support and compliance.</li>\n        </ul>",
+      "difference-and-comparison": "<h2>Difference and comparison</h2>\n        <table class=\"compare-table\">\n          <thead><tr><th>Alternative</th><th>How it differs</th></tr></thead>\n          <tbody>\n    <tr><th>Native Salesforce mechanism</th><td>Lowest platform integration effort, but constrained by Salesforce limits and governance.</td></tr>\n    <tr><th>Middleware or iPaaS</th><td>Adds routing, protocol, and operational capabilities, with additional ownership and cost.</td></tr>\n    <tr><th>Custom service</th><td>Offers control but requires build, deployment, security, and support investment.</td></tr></tbody>\n        </table>",
+      "architecture-checklist": "<h2>Architecture checklist</h2>\n        <ul>\n          <li>Direction, system of record, and ownership are documented.</li>\n          <li>Synchronous or asynchronous behavior and latency target are explicit.</li>\n          <li>Payload contract, External Id, and mapping are versioned.</li>\n          <li>Authentication, authorization, secrets, and data residency are approved.</li>\n          <li>Volume, limits, lock contention, throttling, and 24-hour API usage are tested.</li>\n          <li>Duplicate, timeout, partial-success, replay, reconciliation, and compensation behavior are defined.</li>\n          <li>Operators can correlate one end-to-end transaction and find the runbook.</li>\n        </ul>",
+      "common-anti-patterns": "<h2>Common anti-patterns</h2>\n        <ul>\n          <li>Using Trigger-safe integration patterns without a requirement or owner</li><li>Using the same pattern for every interface</li><li>Ignoring Salesforce limits or external outages</li><li>No per-record status or reconciliation</li><li>No support owner and runbook</li>\n        </ul>",
+      "related-integration-topics": "<h2>Related integration topics</h2>\n        <div class=\"related-links\">\n    <a class=\"related-link\" href=\"/integrations/outbound/http-callouts.html\">\n      HTTP callouts\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/named-credentials.html\">\n      Named Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/external-credentials.html\">\n      External Credentials\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/remote-site-settings.html\">\n      Remote Site Settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/apex-http-classes.html\">\n      Apex HTTP classes\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/callout-limits-and-timeout-settings.html\">\n      Callout limits and timeout settings\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/continuation.html\">\n      Continuation\n    </a>\n    <a class=\"related-link\" href=\"/integrations/outbound/batch-apex-callouts.html\">\n      Batch Apex callouts\n    </a></div>"
+    },
+    "interviewQuestions": [
+      {
+        "question": "1. Define Trigger-safe integration patterns and explain why a Salesforce architect would use it.",
+        "answer": "<strong>Suggested answer:</strong> Trigger-safe integration patterns is a Salesforce integration salesforce outbound integration control or mechanism that defines how systems exchange data or coordinate a business outcome across a system boundary. The key decision is whether its transaction, consistency, volume, security, and failure behavior meet the business NFR rather than choosing it by habit."
+      },
+      {
+        "question": "2. An ERP outage occurs during an Opportunity-to-order integration. What change would you make to Trigger-safe integration patterns?",
+        "answer": "<strong>Suggested answer:</strong> Keep the business intent durable in Salesforce or an integration queue, move remote work outside the save transaction, classify retryable and permanent outcomes, and reconcile after recovery. Do not place a blocking callout in a trigger."
+      },
+      {
+        "question": "3. How does Trigger-safe integration patterns preserve Salesforce and external system ownership?",
+        "answer": "<strong>Suggested answer:</strong> Define the authoritative system for each field and record, use External Id or a canonical key, prevent competing edits, and document who may create, update, and correct the target record."
+      },
+      {
+        "question": "4. When should Trigger-safe integration patterns not be used?",
+        "answer": "<strong>Suggested answer:</strong> Avoid Trigger-safe integration patterns when a simpler Salesforce-native or external mechanism meets the requirement with less coupling or operational cost. Select a synchronous, asynchronous, event, virtual, or bulk alternative based on the exact latency, consistency, and volume requirement."
+      },
+      {
+        "question": "5. How would you make Trigger-safe integration patterns safe for retries and duplicates?",
+        "answer": "<strong>Suggested answer:</strong> Use a stable External Id or idempotency key, persist the original outcome, process the same business key once, and classify retries separately from duplicate or ambiguous deliveries."
+      },
+      {
+        "question": "6. How would you test Trigger-safe integration patterns for a production release?",
+        "answer": "<strong>Suggested answer:</strong> Test success, 400/401/403/429/5xx, timeout, ambiguity, duplicate replay, partial success, large payload, schema compatibility, and downstream outage behavior in a representative sandbox."
+      },
+      {
+        "question": "7. What Salesforce limits or platform constraints could break this design?",
+        "answer": "<strong>Suggested answer:</strong> Review callout timeout, callout count, API allocation, heap, SOQL/DML, async job, batch scope, lock, event, and 24-hour delivery limits. Build a load profile before selecting transaction design."
+      },
+      {
+        "question": "8. How would you monitor Trigger-safe integration patterns?",
+        "answer": "<strong>Suggested answer:</strong> Expose correlation and External Id fields, success/failure counters, latency, queue or replay lag, API consumption, retry/dead-letter count, reconciliation exceptions, and runbook links."
+      },
+      {
+        "question": "9. How would you handle a contract or schema change?",
+        "answer": "<strong>Suggested answer:</strong> Version the API or event, add backward-compatible fields, publish contract tests, coordinate consumers, define deprecation and rollback, and never silently change an active producer contract."
+      },
+      {
+        "question": "10. A board reviews this design after a production incident. What evidence should you present?",
+        "answer": "<strong>Suggested answer:</strong> Present requirements and NFRs, an end-to-end sequence, system-of-record mapping, selected mechanism, alternatives, limits, security review, test evidence, runbook, reconciliation dashboard, and root-cause controls."
+      }
+    ],
+    "relatedTopics": [
+      {
+        "title": "HTTP callouts",
+        "slug": "outbound/http-callouts"
+      },
+      {
+        "title": "Named Credentials",
+        "slug": "outbound/named-credentials"
+      },
+      {
+        "title": "External Credentials",
+        "slug": "outbound/external-credentials"
+      },
+      {
+        "title": "Remote Site Settings",
+        "slug": "outbound/remote-site-settings"
+      },
+      {
+        "title": "Apex HTTP classes",
+        "slug": "outbound/apex-http-classes"
+      },
+      {
+        "title": "Callout limits and timeout settings",
+        "slug": "outbound/callout-limits-and-timeout-settings"
+      },
+      {
+        "title": "Continuation",
+        "slug": "outbound/continuation"
+      },
+      {
+        "title": "Batch Apex callouts",
+        "slug": "outbound/batch-apex-callouts"
+      }
+    ],
+    "prevTopic": {
+      "title": "Scheduled callouts",
+      "slug": "outbound/scheduled-callouts"
+    },
+    "nextTopic": {
+      "title": "Gateway and adapter pattern",
+      "slug": "outbound/gateway-and-adapter-pattern"
+    },
+    "markReviewedKey": "outbound-trigger-safe-integration-patterns",
+    "markReviewedType": "topic"
+  }
+]
